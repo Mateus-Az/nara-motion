@@ -4,7 +4,7 @@
 
 Nara Motion é um sistema de movimentação de personagem em terceira pessoa por motion matching para navegador, construído sobre three.js e sem etapa de build. O projeto roda diretamente como módulos ES, combina tomadas capturadas de locomoção, agachamento, ações e armas a 60 Hz, e inclui um visualizador no navegador com 42 rotas de teste programadas além de controle interativo por teclado e mouse.
 
-![Visualizador do Nara Motion](docs/screenshot.jpg)
+![Visualizador do Nara Motion](docs/viewer.jpg)
 
 ## Início rápido
 
