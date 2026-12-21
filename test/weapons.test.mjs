@@ -2,7 +2,7 @@
 // leaves its range, and the barrel stays out of the body.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {Vector3} from 'three'
+import {Quaternion,Vector3} from 'three'
 import {wall} from '../src/app/control.js'
 import {brake,push} from '../src/app/collision.js'
 import {clinical,createStage,outside,ready,sweep} from '../tools/range-of-motion.mjs'
@@ -114,4 +114,19 @@ test('against a wall in control: the shoulders keep their range and the barrel s
       }
     }
   }
+})
+// Running with the pistol the left hand lets go within the first strides, and the
+// gun hand swings with the run instead of riding fixed to the chest.
+test('pistol on the run: the free hand leaves early and the gun swings',{skip},async()=>{
+  const {actor,arms,play,routes,rig}=await createStage(),{Chest}=rig.bones,ahead=[9,-9]
+  let was,fast,alone
+  play(routes.find(r=>r.id==='pistol-run'),t=>{
+    const p=at(actor),speed=was?p.distanceTo(was)*60:0;was=p
+    if(fast===undefined&&speed>2.5)fast=t;if(fast!==undefined&&alone===undefined&&arms.state.solo>.9)alone=t
+    if(t<2.6||t>3.6)return
+    const z=at(arms.guns.pistol.root).sub(at(Chest)).applyQuaternion(Chest.getWorldQuaternion(new Quaternion()).invert()).z
+    ahead[0]=Math.min(ahead[0],z);ahead[1]=Math.max(ahead[1],z)
+  })
+  assert.ok(alone-fast<.3,`the left hand left ${(alone-fast).toFixed(2)} s after 2.5 m/s`)
+  assert.ok(ahead[1]-ahead[0]>.08,`the gun swings ${((ahead[1]-ahead[0])*100).toFixed(1)} cm`)
 })
