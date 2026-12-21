@@ -43,9 +43,12 @@ const atEase={L:[.12,.05,deg(8)],R:[-.12,-.05,deg(-14)]}
 //   support palm. blade: how far the trunk turns its support side ahead.
 // draw: seconds into the gesture when the hand closes, its speed until then, when
 //   both hands hold the weapon ready, and the speed with the weapon in hand.
-// stow: when it is seated, the speed until then and after.
+//   swung: when its weight is off the support leg, if before it is ready.
+// stow: when it is seated, the speed until then and after; when given, the seconds
+//   into it when the weapon sets off and is in, and how it eases in.
 // tempo: how far along the route it is at even moments, so the weapon swings up
-//   and slows down as a weight does.
+//   and slows down as a weight does. The rifle barrel turns at one even pace in
+//   the middle, as slow as the time allows.
 // To the grip the arm goes over `raise`: reached at `raised`, left from `over` on.
 // The route between the two, as parts of it: the weapon first slides by `slide`, in
 //   the frame of its holder, until `slid`, the arm passes through `pass`, between
@@ -86,8 +89,8 @@ export const kinds={
     // in the shoulder and the muzzle down.
     rest:{hold:v(.035,-.19,.165),ready:turn(deg(38),deg(66),deg(27)),elbows:v(.7,-.7,-.1),feet:atEase},
     guard:{at:v(.043,-.022,.148),line:turn(deg(30),deg(17),deg(4.4))},
-    draw:[.46,1.5,1.13,.76],stow:[.77,.86,1.5],off:v(.05,-.09,0),
-    tempo:[0,.03,.09,.145,.19,.23,.275,.325,.378,.435,.505,.605,.74,.87,.96,1],heft:1,aim:2.7,
+    draw:[.46,1.9,1.13,.62],swung:.98,stow:[.77,.74,1.8,0,.67,1],off:v(.05,-.09,0),
+    tempo:[0,.004,.05,.151,.19,.219,.246,.274,.31,.344,.377,.41,.445,.486,.541,.652,.798,.915,.982,.998,1],heft:1,aim:2.7,
     hold:v(-.06,-.11,.275),elbows:{L:v(.4,-.8,.35),R:v(-.4,-.9,-.1)},ready:turn(.30,.63,0),
     slide:v(0,.047,-.07),slid:.284,pass:rightArm(14,116,-122,137,-10,-41,-16),leave:0,passed:.689,join:.249,clear:.6,
     raise:rightArm(68,82,-99,119,-57),raised:.691,over:.305,
