@@ -25,7 +25,9 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
   // their own and turns with steps of their own; they are for nothing else.
   function look(low,sighted){
     const before=context,{goal}=command;sighting=sighted
-    context=library.contextFor(low?'crouched':sighting&&goal>.1?'aimed':'calm',goal)
+    // To the side she steps as she does without a weapon: no aimed take goes there.
+    const aside=Math.abs(Math.sin(Math.atan2(command.x,command.z)-command.facing))>.8
+    context=library.contextFor(low?'crouched':sighting&&goal>.1&&!aside?'aimed':'calm',goal)
     return switched=context!==before
   }
 

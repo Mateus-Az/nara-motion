@@ -7,6 +7,7 @@ import {rigHeight} from './format.js'
 import {clamp,lag,settle,wrap} from './maths.js'
 import {update,worldInto} from './joints.js'
 
+const HELD=.2 // share of the pull she leans into while she keeps facing one way
 const G=9.81,MOST=.42 // rad
 const HALF=.15,GIVE=.3 // s: smoothing of the velocity; how much of the lean the waist gives back in a curve
 
@@ -14,7 +15,7 @@ export function createLean({library,rig,state,sim,command,choice}){
   const {Hips,Spine,Chest,Neck,Head}=rig.bones
   const parent=new Quaternion(),turn=new Quaternion(),ahead=new Vector3(),axis=new Vector3(),hips=new Vector3(),line=new Vector3()
   // free: set by the matcher while nothing but the takes moves her. share: how much the curve owns the lean.
-  const lean={tip:0,free:false,share:0,heading:0},tip={x:0,v:0},vx={x:0,v:0},vz={x:0,v:0},back={x:0,v:0};let trunk=0,release=1,course=null,owned=0,hold=0
+  const lean={tip:0,free:false,faced:false,share:0,heading:0},tip={x:0,v:0},vx={x:0,v:0},vz={x:0,v:0},back={x:0,v:0};let trunk=0,release=1,course=null,owned=0,hold=0
   // Turns a bone about the direction she faces.
   function roll(bone,angle){
     worldInto(bone.parent,parent);axis.copy(ahead).applyQuaternion(parent.invert())
@@ -25,7 +26,8 @@ export function createLean({library,rig,state,sim,command,choice}){
     if(arc)return arc.lean
     if(choice.follow)return clamp(-Math.atan((turning-library.usually[i*3+2])*state.speed/G)*.7,-MOST,MOST)
     const v=Math.hypot(sim.vx,sim.vz),pull=(sim.ax*sim.vz-sim.az*sim.vx)/Math.max(.5,v)+(going?0:v*command.curl(sim.vx,sim.vz,1))
-    return clamp(-Math.atan(pull/G)*.7+library.roll[i],-MOST,MOST)*Math.min(1,state.speed)
+    // Facing one way while she goes another there is no curve to lean into: tipping over would only push the pelvis back.
+    return clamp(-Math.atan(pull/G)*(lean.faced?HELD:.7)+library.roll[i],-MOST,MOST)*Math.min(1,state.speed)
   }
   // The sideways pull of the path played: speed times the rate at which its heading turns.
   // The velocity is smoothed over a step first, or the sway of each stride would rock her.
