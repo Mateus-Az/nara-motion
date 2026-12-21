@@ -74,6 +74,7 @@ export function createMatcher(library,model,rig){
     const f=play.cursor-i,travel=play.travel(i,f,rate)
     const speed=root.step(dt,i,travel,{acting,wall,frame:acting?play.cursor-acting.base:0})
     state.clip=library.nameAt(i)
+    lean.free=free&&!state.turning&&speed>.5
 
     play.pose(i,f)
     breath.step(dt,i,command.goal)
@@ -93,13 +94,13 @@ export function createMatcher(library,model,rig){
     transfer.step(dt,i,going&&!armed&&!rebound&&face===undefined,turning,wrap(command.facing-state.yaw))
     matcher.arms?.pose(dt,state.speed)
     armed=carrying()
-    head.step(dt,armed);crouch.hands(armed);limitArms(rig.bones,armed,acting?0:state.speed,dt)
+    head.step(dt,armed,lean);crouch.hands(armed);limitArms(rig.bones,armed,acting?0:state.speed,dt)
     spinning=!going&&(Math.abs(root.sight)>.3||Math.abs(travel[2])>.6)?.15:Math.max(0,spinning-dt)
     if(state.turning&&!arc)turnPlan.place(dt,matcher.arms?.stance?.target)
     else plant(dt,i,stride,armed)
     if(arc)arc.finish()
     kneel.place(dt,low&&crouch.down>.98&&!acting,command.goal,face,crouch.contacts(locks),matcher.arms)
-    head.bend(dt,free&&!state.turning&&state.speed>.5,turning)
+    head.bend(dt,free&&!state.turning&&state.speed>.5,turning,lean)
     swingArms(dt,i,speed,armed)
     grip(dt,armed)
   }
@@ -166,7 +167,7 @@ export function createMatcher(library,model,rig){
     transfer.reset();turnPlan.reset();kneel.reset();matcher.arms?.reset()
     Object.assign(state,{x,z,yaw,speed:0,vx:0,vz:0});Object.assign(sim,{x,z,vx:0,vz:0,ax:0,az:0,yaw,w:0})
     play.reset();command.reset(yaw);choice.reset();root.reset();feet.reset();breath.reset()
-    head.reset();weight.reset();crouch.reset()
+    head.reset();weight.reset();crouch.reset();lean.reset()
     rig.runClearance=0
     // The first pose is taken standing, even after a crouched run.
     const {low}=matcher
