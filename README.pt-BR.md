@@ -107,6 +107,7 @@ docs/               Documentação de arquitetura e do fluxo de dados
 
 ## Documentação
 
+- [Guia de incorporação](docs/EMBEDDING.md) e [exemplo mínimo jogável](examples/minimal/)
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Dados de movimento e extração](docs/DATA.md)
 - [Como contribuir](CONTRIBUTING.md)

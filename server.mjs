@@ -6,7 +6,7 @@ import path from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 
 const root=path.dirname(fileURLToPath(import.meta.url))
-const allowed=/^\/(index\.html|(src|data|node_modules\/three\/build)\/[\w./-]+)$/
+const allowed=/^\/(index\.html|(src|data|examples|node_modules\/three\/build)\/[\w./-]+)$/
 const types={
   '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
   '.json':'application/json','.bin':'application/octet-stream',
@@ -14,7 +14,7 @@ const types={
 
 // The file behind a URL path, or null when the page has no business with it.
 export function fileFor(pathname){
-  const name=pathname==='/'?'/index.html':pathname
+  const name=pathname.endsWith('/')?pathname+'index.html':pathname
   if(!allowed.test(name)||name.split('/').some(part=>part.startsWith('.'))||!types[path.extname(name)])return null
   return path.join(root,...name.split('/'))
 }

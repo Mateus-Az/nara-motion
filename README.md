@@ -107,6 +107,7 @@ docs/               Architecture and data pipeline documentation
 
 ## Documentation
 
+- [Embedding guide](docs/EMBEDDING.md) and [minimal playable example](examples/minimal/)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Motion data and extraction](docs/DATA.md)
 - [Contributing](CONTRIBUTING.md)
