@@ -34,7 +34,7 @@ const free={Spine:[[-25,58],[-25,25],[-15,15]],Chest:[[-25,38],[-25,25],[-33,33]
   Foot:[[-27,47],[-18,18],[-16,16]]}
 const hip={bend:[-19,118],spread:[-28,43],roll:[-43,43]},knee={bend:[1,139],side:[-7,7],roll:[-11,11]}
 const elbow={bend:[6,143],side:[-1,1],roll:[-78,78]},wrist={bend:[-68,68],side:[-23,23],roll:[-78,78]}
-const shoulder={back:47,cross:47,roll:[-87,67]}
+const shoulder={back:47,cross:47,roll:[-86,65]}
 const within=(x,[least,most])=>clamp(x,least*R,most*R)
 
 // One function per joint: from the turn of the bone against its parent to the nearest one
