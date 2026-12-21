@@ -129,7 +129,7 @@ export function createFeet({library,rig,state,command,locks,transfer,legs,sole,t
       // The ball of the foot is what stays put. The heel is free to roll up.
       bone.getWorldPosition(foot);bone.getWorldQuaternion(turn)
       transfer.foot(foot,n?-1:1)
-      support?.stride(foot,n?-1:1)
+      support?.stride(foot,n?-1:1,turn)
       // Shorten along the travel before measuring the foot for the lock.
       if(stride<1&&state.speed>.1){
         const d=(1-stride)*((foot.x-state.x)*state.vx+(foot.z-state.z)*state.vz)/(state.speed*state.speed)

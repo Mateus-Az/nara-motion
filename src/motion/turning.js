@@ -7,7 +7,7 @@ import {Vector3,Quaternion,MathUtils} from 'three'
 import {body,width,hz} from './format.js'
 import {placeTurn} from './stance.js'
 import {named} from './takes.js'
-import {grip} from './pace.js'
+import {grip,pace as speeds} from './pace.js'
 import {wrap} from './maths.js'
 import {at} from './joints.js'
 
@@ -17,6 +17,10 @@ const approach=(x,y,d)=>x+clamp(y-x,-d,d)
 const along=y=>new Vector3(Math.sin(y),0,Math.cos(y))
 const left=y=>new Vector3(Math.cos(y),0,-Math.sin(y))
 const yaw=q=>{const f=new Vector3(0,0,1).applyQuaternion(q);return Math.atan2(f.x,f.z)}
+// Heading of a boot from its lateral axis, unaffected by toe-down pitch.
+const footYaw=q=>{const x=across.clone().applyQuaternion(q);return Math.atan2(-x.z,x.x)}
+// Soft cap: exact up to a, smoothly bounded by a + b.
+const softCap=(x,a,b)=>Math.abs(x)<=a?x:Math.sign(x)*(a+b*Math.tanh((Math.abs(x)-a)/b))
 const station=.116 // m: height of the ankle over a flat sole
 const FASTEST=5.25 // rad/s: how fast she steps round
 const PAIR=Math.PI/2 // rad: how far one pair of steps turns
@@ -27,6 +31,8 @@ const ball=.133,sole=.070
 // How far the ankle comes ahead and up as the boot rolls over the ball by p.
 const roll=p=>ball*(1-Math.cos(p))+sole*Math.sin(p)
 const rise=p=>p>0?ball*Math.sin(p)-sole*(1-Math.cos(p)):-.045*Math.sin(p)
+// Smooth excess above k, zero at u = 0 and strictly increasing.
+const excess=(u,k,s)=>s*Math.log((1+Math.exp((u-k)/s))/(1+Math.exp(-k/s)))
 
 // How a foot in the air covers its way in the turning takes, by side, direction
 // and time in flight, as fractions from exactly 0 to 1.
@@ -66,7 +72,8 @@ export function createTurn(B,state,locks,library){
   let base,pair,closing,transfer,reseat,next,waiting,load,offset
   // The running arc. forefoot: the feet are held by the metatarsal, also through the
   // straight run that follows, since the take has its own pairs of contacts.
-  let running,forefoot,pace,wide,lead,compression,bank
+  let running,forefoot,pace,takeSpeed,carry,torso,wide,lead,compression,bank,stepDt=1/60
+  const free=[{yaw:0,w:0,set:false},{yaw:0,w:0,set:false}]
   // Before a turn: a run that starts on a bend, and after it: the take may have the body back.
   let launch,straight,resume
   function reset(boot){
@@ -77,7 +84,8 @@ export function createTurn(B,state,locks,library){
       for(const l of locks)l.shift.addScaledVector(d,lead)
       pivotAt(boot)
     }
-    running=forefoot=false;pace=wide=lead=compression=0
+    running=forefoot=false;pace=takeSpeed=carry=torso=wide=lead=compression=0
+    for(const f of free){f.yaw=f.w=0;f.set=false}
     last=undefined;active=state.turning=resume=reseat=false
     time=quiet=mouse=rate=load=run=waiting=straight=bank=0;flick=launch=false
   }
@@ -93,7 +101,8 @@ export function createTurn(B,state,locks,library){
     base=state.yaw;closing=false;transfer=0
     heading=state.yaw;goal=heading+wrap(ask-heading)
     center=new Vector3(state.x,0,state.z)
-    speed=state.speed;time=quiet=load=rate=0
+    speed=state.speed;carry=speed;torso=0;time=quiet=load=rate=0
+    for(const f of free){f.yaw=f.w=0;f.set=false}
     if(running){
       if(!forefoot)pivotAt(metatarsal)
       forefoot=true
@@ -130,6 +139,7 @@ export function createTurn(B,state,locks,library){
   // A single abrupt key change still uses the captured cut and brake.
   // Only follow a rotating command, or an explicit look on the spot.
   function read(dt,x,z,face,arms,boot){
+    stepDt=dt
     const v=Math.hypot(x,z),ask=face??(v>.1?Math.atan2(x,z):undefined)
     const delta=ask===undefined?0:last===undefined?active?wrap(ask-goal):0:wrap(ask-last)
     last=ask
@@ -141,8 +151,9 @@ export function createTurn(B,state,locks,library){
     if(running&&resume){
       // Only the contact calibration survives. No heading, pose or timing
       // correction remains, and neither foot lock needs to be restarted.
-      const ahead=lead
+      const ahead=lead,kept=free.map(f=>({...f}))
       reset();last=ask;forefoot=true;lead=ahead
+      for(let k=0;k<2;k++)Object.assign(free[k],kept[k])
       return false
     }
     if(active&&(resume||face===undefined&&Math.abs(delta)>.4||run>.1&&v<.1&&speed>1.8)){
@@ -192,11 +203,15 @@ export function createTurn(B,state,locks,library){
       advance(dt,false)
       const load=smooth(Math.abs(rate)*speed,0,4)
       compression+=(.036*load-compression)*(1-Math.exp(-dt/.1))
-      wide+=(.04*smooth(Math.abs(rate)+Math.abs(goal-heading),0,1.5)-wide)*(1-Math.exp(-dt/.065))
+      wide+=(.04*smooth(Math.abs(rate)+Math.abs(goal-heading)*smooth(time,.025,.11),0,1.5)-wide)*(1-Math.exp(-dt/.065))
       // Reserve room for extension before toe-off, especially in the jog
       // where the same foot has to carry her for longer.
       const jog=smooth(speed,2,2.9)*(1-smooth(run,2.9,4.6))
       lead+=(.06+.02*jog-lead)*(1-Math.exp(-dt/.075))
+      // Swing height drops quickly with braking and recovers with the next push-off.
+      carry+=(speed-carry)*(1-Math.exp(-dt/(speed<carry?.035:.14)))
+      const wantTorso=clamp((goal-heading)*.4,-.28,.28)
+      torso+=(wantTorso-torso)*(1-Math.exp(-dt/.055))
     }
     return true
   }
@@ -213,9 +228,12 @@ export function createTurn(B,state,locks,library){
     speed=approach(speed,accelTo,(speed>accelTo?5:4)*dt)
     if(!run&&speed<.08)speed=0
     const hurry=!speed&&Math.abs(mouse)>6?smooth(Math.abs(gap),.6,1.2):0
-    const limit=Math.min(sighted?FASTEST+1.3*hurry:3.25,grip/Math.max(.6,speed))
+    const limit=Math.min(sighted?FASTEST+1.3*hurry:running?2.65:3.25,grip/Math.max(.6,speed))
     const accel=running||speed>1.8?12:38
-    const w=Math.min(limit,Math.sqrt(2*accel*Math.abs(gap)),Math.abs(gap)/dt)
+    // Let eyes and chest lead before the feet redirect, then ease yaw rate into the exit.
+    const onset=running?smooth(time,.025,.11):1
+    const brake=running?Math.min(Math.sqrt(2*accel*Math.abs(gap)),Math.abs(gap)/.14):Math.sqrt(2*accel*Math.abs(gap))
+    const w=Math.min(limit*onset,brake,Math.abs(gap)/dt)
     rate=approach(rate,Math.sign(gap)*w,accel*dt)
     let turn=rate*dt
     if(turn*gap>=0&&Math.abs(turn)>=Math.abs(gap)){turn=gap;rate=turn/dt}
@@ -237,13 +255,19 @@ export function createTurn(B,state,locks,library){
   }
   function travel(dt,sim,sighted,lx,lz){
     if(running){
+      if(Math.abs(torso)>1e-4){
+        B.Spine.quaternion.multiply(new Quaternion().setFromAxisAngle(up,torso*.2))
+        B.Chest.quaternion.multiply(new Quaternion().setFromAxisAngle(up,torso*.8))
+      }
       // Rotate the take's velocity by the mid-frame bearing. Shorten its
       // travel by the same factor as the stride, keeping the side sway.
       const a=heading-rate*dt*.5,c=Math.cos(a),s=Math.sin(a),k=speed/pace
       const vx=k*(lx*c+lz*s),vz=k*(lz*c-lx*s)
       center.x+=vx*dt;center.z+=vz*dt
+      // Lead the gaze immediately, backing off once head.js adds its own rate-based lead.
+      const gaze=clamp(clamp((goal-heading)*.5,-.34,.34)-.14*rate,-.34,.34)
       Object.assign(state,{x:center.x,z:center.z,yaw:heading,vx,vz,speed:Math.hypot(vx,vz)})
-      Object.assign(sim,{x:center.x,z:center.z,yaw:heading,w:rate,vx,vz,ax:0,az:0})
+      Object.assign(sim,{x:center.x,z:center.z,yaw:heading+gaze,w:rate,vx,vz,ax:0,az:0})
       return
     }
     advance(dt,sighted)
@@ -261,21 +285,65 @@ export function createTurn(B,state,locks,library){
   function playback(i,own){
     const v=Math.max(1.8,Math.hypot(library.usually[i*3],library.usually[i*3+1])||own)
     const tempo=clamp(speed/v,.94,1.05)
-    pace=v*tempo
+    takeSpeed=v;pace=v*tempo
     return tempo
   }
-  // The ankle still follows the take in height, pitch and phase. Compress
-  // travel near the ground more than at the top of the backswing.
-  function stride(p,side){
+  // Compress both reach and air lift to match the real speed through the arc,
+  // and relax the backswing toe-down pitch so the ankle stays aligned with the shin.
+  function stride(p,side,q){
     const d=along(state.yaw)
     if(running){
-      const shorten=Math.max(0,1-speed/pace)*(1-.5*smooth(p.y,.19,.52))
+      const shorten=Math.max(0,1-speed/pace)*(1-.25*smooth(p.y,.19,.52))
       p.addScaledVector(d,-shorten*p.clone().sub(center).dot(d))
+      const floor=speeds.walk*.85
+      const ratio=clamp((carry-floor)/Math.max(.5,takeSpeed-floor),0,1)
+      const lift=.26+.74*ratio*ratio
+      const above=Math.max(0,p.y-station)
+      if(above>0&&lift<1){
+        p.y=station+above-(1-lift)*excess(above,.05,.02)
+        if(q){
+          const fwd=new Vector3(0,0,1).applyQuaternion(q)
+          const pitch=Math.asin(clamp(-fwd.y,-1,1))
+          const ease=(1-lift)*smooth(above,.05,.16)*.5
+          if(pitch>0&&ease>1e-4){
+            const axis=across.clone().applyQuaternion(q)
+            q.premultiply(new Quaternion().setFromAxisAngle(axis,-pitch*ease))
+          }
+        }
+      }
       p.addScaledVector(left(heading),wide*side)
     }
     p.addScaledVector(d,lead)
   }
   function clearance(){
+    // Pivot gently on the ball as the heel unloads, then bound free-foot yaw speed and acceleration.
+    const bankAxis=along(state.yaw)
+    for(const [k,l] of locks.entries()){
+      const banked=new Quaternion().setFromAxisAngle(bankAxis,l.bank).multiply(l.flat)
+      const poseYaw=footYaw(banked),f=free[k]
+      if(l.on||!f.set){
+        if(running&&l.on){
+          const rollOff=smooth(l.goal.y,station+.014,station+.052)
+          if(rollOff>0){
+            const points=yaw(l.flat)
+            l.yaw=wrap(l.yaw+wrap(points-l.yaw)*(1-Math.exp(-stepDt/.075))*rollOff)
+            l.twist=.5*Math.tanh(wrap(l.yaw-points)/.5)
+          }
+        }
+        const curYaw=wrap(poseYaw+l.twist)
+        f.w=f.set?clamp(wrap(curYaw-f.yaw)/stepDt,-3,3):0
+        f.yaw=curYaw;f.set=true
+      }else if(running||Math.abs(wrap(f.yaw-poseYaw))>.005){
+        const maxW=running?clamp(Math.abs(rate)+.55,2.2,3.0):2.8
+        const gap=wrap(poseYaw-f.yaw),want=clamp(gap/stepDt,-maxW,maxW)
+        f.w=approach(f.w,want,55*stepDt)
+        const step=f.w*stepDt
+        f.yaw=step*gap>0&&Math.abs(step)>=Math.abs(gap)?poseYaw:wrap(f.yaw+step)
+        const rel=softCap(wrap(f.yaw-poseYaw),.44,.06)
+        f.yaw=wrap(poseYaw+rel)
+        l.twist=rel
+      }
+    }
     const [l,r]=locks
     if(l.on&&r.on)return
     // Check the forefeet as well as the ankles. In flight both legs can
@@ -291,7 +359,8 @@ export function createTurn(B,state,locks,library){
     // At take-off both systems see the same stride with no load left
     // to transfer. Keep the cursor, ankle offsets and their velocities.
     resume=quiet>.1&&Math.abs(rate)<.05&&Math.abs(goal-heading)<.01&&
-      Math.abs(speed-run)<.02&&wide<.005&&compression<.004&&!locks.some(l=>l.on||l.down)
+      Math.abs(speed-run)<.02&&wide<.005&&compression<.004&&
+      Math.abs(torso)<.008&&!locks.some(l=>l.on||l.down)
   }
   // Retain the pitch, roll and a little of the captured counter-rotation.
   function pelvis(){
