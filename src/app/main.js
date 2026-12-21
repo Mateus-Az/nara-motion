@@ -20,6 +20,7 @@ let playing=true,rate=1,after='all',drivenFor=0
 const page=createInterface({
   pick(id){setAfter('repeat');watch(byId(id));play(true)}, // picking one movement means studying it
   control:drive,
+  push(){control.knock();canvas.focus({preventScroll:true})},
   restart(){control.active?drive(true):watch(playback.route)},
   step(){if(!control.active){play(false);advance(1/60)}},
   play,

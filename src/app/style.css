@@ -27,8 +27,9 @@ h1{font-size:15px;font-weight:600;letter-spacing:.01em}
 #begin{grid-area:begin;padding:0 12px 12px}
 #control{width:100%;padding:10px;background:var(--bone);color:#1b1c1b;font-size:15px;font-weight:600}
 #control:hover{background:#fff}
-.driving #control{background:var(--raised);color:var(--text)}
-.driving #control:hover{background:#3a3b38}
+.driving #control,#push{background:var(--raised);color:var(--text)}
+.driving #control:hover,#push:hover{background:#3a3b38}
+#push{width:100%;margin-top:8px;padding:8px}
 #needs{display:none;color:var(--quiet);font-size:13px}
 #browse{grid-area:list;min-height:0;display:flex;flex-direction:column}
 #filter{

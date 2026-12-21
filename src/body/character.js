@@ -14,6 +14,7 @@ import {createActions} from '../motion/actions.js'
 import {width} from '../motion/format.js'
 import {events} from '../motion/action-bank.js'
 import {createPlant} from '../motion/obstacle.js'
+import {createRagdoll} from '../ragdoll/ragdoll.js'
 
 // The boot was one rigid block. A toe bone at the ball lets the sole roll.
 function addToes(rig){
@@ -104,11 +105,16 @@ export function createBuilt(data,ranges){
   // The added bones read the finished pose, so they come after arms and feet.
   // The hand on an obstacle is solved after the feet and before twist bones and fingers.
   const plant=createPlant(rig),hands=createFreeHands(rig,actor,mesh)
-  matcher.step=(dt,...command)=>{
+  const move=(dt,...command)=>{
     step(dt,...command);plant(matcher,dt);rig.drive(dt,!!matcher.arms&&matcher.arms.state.phase!=='away');hands.step(matcher.arms,dt)
   }
-  matcher.reset=(...place)=>{rig.plant=null;reset(...place);rig.drive();hands.reset();hands.step(matcher.arms,0)}
-  matcher.actions=createActions(library,matcher)
+  const stand=(...place)=>{rig.plant=null;reset(...place);rig.drive();hands.reset();hands.step(matcher.arms,0)}
+  // Knocked down, the ragdoll has the skeleton to itself. It gives it back standing.
+  const ragdoll=matcher.ragdoll=createRagdoll({rig,actor,matcher,move,stand})
+  matcher.step=(dt,...command)=>{if(ragdoll.phase)ragdoll.step(dt);else{move(dt,...command);ragdoll.watch(dt)}}
+  matcher.reset=(...place)=>{ragdoll.forget();stand(...place)}
+  const actions=matcher.actions=createActions(library,matcher),{fire}=actions
+  actions.fire=(what,option)=>!ragdoll.phase&&(what==='knockdown'?ragdoll.knock(option):fire(what,option))
   return {actor,rig,wear,library,matcher}
 }
 // Two banks of takes as one.

@@ -291,7 +291,8 @@ gather(boneMatY,skinWeight.y,lead,dqr,dqd);
 gather(boneMatZ,skinWeight.z,lead,dqr,dqd);
 gather(boneMatW,skinWeight.w,lead,dqr,dqd);
 for(int i=0;i<4;i++)if(skinWeightB[i]>0.)gather(getBoneMatrix(skinIndexB[i]),skinWeightB[i],lead,dqr,dqd);
-boneMatX=boneMatY=boneMatZ=boneMatW=gathered(dqr,dqd);`
+// three sums these over the first four weights alone, and what is missing from one pulls the skin towards the origin of the mesh.
+boneMatX=boneMatY=boneMatZ=boneMatW=gathered(dqr,dqd)*(1./dot(skinWeight,vec4(1.)));`
 const bend=s=>{
   s.vertexShader=s.vertexShader.replace('#include <skinning_pars_vertex>',
     '#include <skinning_pars_vertex>'+rigid).replace('#include <skinbase_vertex>',blend)

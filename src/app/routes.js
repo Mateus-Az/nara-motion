@@ -62,6 +62,8 @@ export const groups=[
     {id:'evade-double',dur:3.6,cmd:steps([.8,stop],[.95,go(D,.96)],[2,stop],[2.15,go(A,.96)]),at:[[.85,'evade'],[2.05,'evade']]},
     {id:'evade-back',dur:2.8,cmd:()=>stop,at:[[.8,'evade']]},
     {id:'vault',dur:4.4,obstacle:barrier,cmd:steps([3.2,go(W,sprint)]),at:[[1.17,'vault']]},
+    {id:'knockdown',dur:8.2,cmd:()=>stop,at:[[1,'knockdown']]},
+    {id:'knockdown-running',dur:9.4,cmd:steps([2,go(W,sprint)]),at:[[2,'knockdown']]},
   ]],
   ['weapons',[
     {id:'rifle',dur:5,cmd:()=>stop,at:[[.6,'rifle'],[2.9,'stow']]},
