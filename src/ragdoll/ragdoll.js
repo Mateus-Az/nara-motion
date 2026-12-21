@@ -91,6 +91,13 @@ export function createRagdoll({rig,actor,matcher,move,stand}){
       at:o===nearest?v().copy(point).sub(o.p).applyQuaternion(q.copy(o.q).conjugate()):v(),force:v().copy(impulse).multiplyScalar(share/shove)})
     return true
   }
+  // The shove of a route or a key, high on the chest and a little off its middle. Towards `yaw`, or
+  // without one from the front when she stands and from behind when she goes.
+  function knock(yaw){
+    const {vx,vz,speed}=state,going=speed>1.5,to=yaw??(going?Math.atan2(vx,vz):state.yaw+Math.PI)
+    B.Chest.getWorldPosition(p)
+    return hit({point:v().set(p.x+.05*Math.cos(state.yaw),p.y+.08,p.z-.05*Math.sin(state.yaw)),impulse:v().set(Math.sin(to),0,Math.cos(to)).multiplyScalar(going?60:75)})
+  }
 
   // What is left of her muscles: they hold for a moment and give way; the arms and the neck last longest.
   function giveWay(t){
@@ -222,6 +229,6 @@ export function createRagdoll({rig,actor,matcher,move,stand}){
     present(dt)
   }
   // `stay`: she does not get up until it is cleared.
-  const ragdoll={hit,fall:()=>!phase&&start(),step,watch,forget(){frames=0;phase=null},stay:false,bodies,joints,get phase(){return phase}}
+  const ragdoll={hit,knock,fall:()=>!phase&&start(),step,watch,forget(){frames=0;phase=null},stay:false,bodies,joints,get phase(){return phase}}
   return ragdoll
 }

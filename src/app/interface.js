@@ -84,6 +84,7 @@ export function createInterface(on){
     press(b,visible);on.show(b.dataset.value,visible)
   }
   $('control').onclick=()=>on.control(!driving)
+  $('push').onclick=()=>on.push()
   $('play').onclick=()=>on.play(!playing)
   $('restart').onclick=()=>on.restart()
   $('step').onclick=()=>on.step()
@@ -118,7 +119,7 @@ export function createInterface(on){
     driving(value){
       driving=value
       document.body.classList.toggle('driving',value)
-      $('browse').hidden=value;$('keys').hidden=!value;$('step').disabled=value
+      $('browse').hidden=value;$('keys').hidden=$('push').hidden=!value;$('step').disabled=value
       refresh()
     },
     read({speed,state,feet,take,time,length}){

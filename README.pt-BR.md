@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Nara Motion é um sistema de movimentação de personagem em terceira pessoa por motion matching para navegador, construído sobre three.js e sem etapa de build. O projeto roda diretamente como módulos ES, combina tomadas capturadas de locomoção, agachamento, ações e armas a 60 Hz, e inclui um visualizador no navegador com 42 rotas de teste programadas além de controle interativo por teclado e mouse.
+Nara Motion é um sistema de movimentação de personagem em terceira pessoa por motion matching para navegador, construído sobre three.js e sem etapa de build. O projeto roda diretamente como módulos ES, combina tomadas capturadas de locomoção, agachamento, ações e armas a 60 Hz, e inclui um visualizador no navegador com 44 rotas de teste programadas além de controle interativo por teclado e mouse.
 
 ![Visualizador do Nara Motion](docs/viewer.jpg)
 
@@ -17,7 +17,7 @@ npm install
 npm start
 ```
 
-Abra `http://127.0.0.1:8737` em um navegador desktop. Use a barra lateral para reproduzir qualquer uma das 42 rotas de teste ou clique no botão de controle para conduzir a personagem diretamente.
+Abra `http://127.0.0.1:8737` em um navegador desktop. Use a barra lateral para reproduzir qualquer uma das 44 rotas de teste ou clique no botão de controle para conduzir a personagem diretamente.
 
 ## Controles
 
@@ -33,6 +33,7 @@ No modo de controle interativo:
 | `Q` / `E` | Esquivar à esquerda / à direita |
 | `S` + `Q` ou `E` | Esquivar para trás |
 | `V` | Deslizar durante a corrida |
+| `H` | Derrubar a personagem |
 | `1` | Sacar ou guardar fuzil |
 | `2` | Sacar ou guardar pistola |
 | Botão direito do mouse | Mirar (saca o fuzil se estiver desarmada) |
@@ -48,7 +49,7 @@ No modo de controle interativo:
 - **Travamento de pés**: Sinais de contato em cada quadro prendem os pés apoiados ao chão e resolvem o comprimento das pernas para que o pé permaneça no lugar durante o apoio e se solte ao sair do chão.
 - **Limites articulares**: Braços, punhos, ombros e cabeça ficam restritos a amplitudes anatômicas, com desaceleração próxima ao limite de cada faixa.
 - **Manuseio de armas**: Saque, guarda, mira, disparo, recarga, recuo diante de paredes e posicionamento das duas mãos para fuzil e pistola, aplicados sobre a locomoção e o agachamento.
-- **42 rotas de teste**: Sequências programadas que cobrem marchas, direções, curvas, agachamento, saltos, esquivas, deslize, transposição de obstáculo e armas, usadas tanto no visualizador quanto na suíte automatizada de testes.
+- **44 rotas de teste**: Sequências programadas que cobrem marchas, direções, curvas, agachamento, saltos, esquivas, deslize, transposição de obstáculo, quedas e armas, usadas tanto no visualizador quanto na suíte automatizada de testes.
 
 ## Como usar na sua própria cena three.js
 
@@ -75,8 +76,9 @@ function animate(dt) {
 Controles opcionais disponíveis em `character.matcher`:
 
 - `character.matcher.low = true` para agachar.
-- `character.matcher.actions.fire('jump')` (também `'slide'`, `'evade'`, `'vault'`).
+- `character.matcher.actions.fire('jump')` (também `'slide'`, `'evade'`, `'vault'`, `'knockdown'`).
 - `character.matcher.arms.fire('rifle')` (também `'pistol'`, `'aim'`, `'fire'`, `'lower'`, `'reload'`, `'stow'`).
+- `character.matcher.ragdoll.hit({point, impulse})` para derrubá-la com um golpe seu, em metros e N s no mundo. Ela cai, fica imóvel e se levanta sozinha.
 - `character.matcher.reset()` para retornar à origem e ao estado inicial.
 
 Como `loadBuilt()` resolve `data/*.bin` e `data/*.json` em relação a `src/body/character.js` via `fetch`, sirva os arquivos do repositório por HTTP (ou passe os bancos `Float32Array` já carregados diretamente para `createBuilt(data, ranges)` em Node.js).
@@ -87,9 +89,10 @@ Como `loadBuilt()` resolve `data/*.bin` e `data/*.json` em relação a `src/body
 index.html          Página de entrada do visualizador no navegador
 server.mjs          Servidor HTTP estático local (padrão 127.0.0.1:8737)
 src/
-  app/              Loop do visualizador, entrada de teclado/mouse, câmera, palco e 42 rotas
+  app/              Loop do visualizador, entrada de teclado/mouse, câmera, palco e 44 rotas
   body/             Esqueleto, manequim, ossos procedurais e carregador da personagem
   motion/           Motion matcher, formato de pose, inercialização, travamento de pés, limites e ações
+  ragdoll/          Queda com peso, repouso e volta à posição de pé
   suit/             Geometria procedural do traje, capacete e mochila
   weapons/          Geometria de fuzil e pistola, máquina de estados das armas e resolução das mãos
 data/               Bancos binários de poses a 60 Hz (.bin) e metadados (.json)

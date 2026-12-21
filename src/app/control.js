@@ -10,7 +10,7 @@ export const block={...barrier,x:3.2,z:5}
 export const wall={x:-6,z:4,width:.3,depth:10,height:2.6,base:0}
 
 export function createControl({actor,matcher},stage,view,canvas,{leave}){
-  const {arms}=matcher,held=new Set()
+  const {arms,ragdoll}=matcher,held=new Set()
   const stowed=arms.state.phase // she starts with both weapons put away
   let active=false,walking=false,crouching=false,aiming=false,firing=false
 
@@ -31,7 +31,14 @@ export function createControl({actor,matcher},stage,view,canvas,{leave}){
     arms.fire('stow')
   }
 
+  // Over she goes, away from the camera.
+  function knock(){
+    if(!active||!matcher.actions.fire('knockdown',view.yaw+Math.PI))return
+    crouching=aiming=firing=false
+  }
+
   function step(dt){
+    if(ragdoll.phase){matcher.low=false;matcher.step(dt,0,0);return false}
     const {state}=matcher,armed=aiming||firing
     // Beside the block its end counts as a wall. In front of it the matcher
     // itself leaves her room for the vault.
@@ -49,7 +56,7 @@ export function createControl({actor,matcher},stage,view,canvas,{leave}){
   // Right button aims, left fires while aiming; alone, the left one only turns the camera.
   canvas.addEventListener('contextmenu',e=>e.preventDefault())
   for(const type of ['mousedown','mouseup'])canvas.addEventListener(type,e=>{
-    if(!active)return
+    if(!active||ragdoll.phase)return
     const was=aiming;aiming=!!(e.buttons&2)
     const shoot=aiming&&!!(e.buttons&1)
     if(aiming&&!was&&arms.state.phase===stowed)arms.fire('rifle')
@@ -70,12 +77,14 @@ export function createControl({actor,matcher},stage,view,canvas,{leave}){
     if(e.ctrlKey||e.metaKey||e.altKey)return
     if(sides[e.code]||e.code==='Space')e.preventDefault()
     held.add(e.code)
+    if(e.code==='Escape')return leave()
+    if(ragdoll.phase)return
     if(e.repeat||actionKey(e.code,held,matcher,block))return
     if(e.code==='KeyC')crouching=!crouching
     if(e.code==='Digit1')draw('rifle')
     if(e.code==='Digit2')draw('pistol')
     if(e.code==='KeyR')arms.fire('reload')
-    if(e.code==='Escape')leave()
+    if(e.code==='KeyH')knock()
   })
-  return {start,stop,step,held,get active(){return active}}
+  return {start,stop,step,knock,held,get active(){return active}}
 }

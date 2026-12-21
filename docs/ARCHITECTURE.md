@@ -77,6 +77,31 @@ locked before anything is added to it, and hands come last.
 Modules are closures: `createX({...})` takes what it reads and returns what others
 may call. Their own state stays inside, and a `reset` clears it.
 
+## Knocked down
+
+`matcher.ragdoll`, from `src/ragdoll`, takes the skeleton over when `hit({point, impulse})`,
+`knock()` or `fall()` is called, and gives it back once she stands. Until then `matcher.step`
+runs the ragdoll and none of the steps above, and every other action is refused. `phase` says where she is:
+
+1. **falling.** `body.js` cuts her into 16 rigid segments with human masses, spheres of flesh and
+   the joint ranges; `solver.js` moves them with XPBD at 600 steps a second. They start with the
+   pose and the speed of the last two frames. For a third of a second her muscles hold, then only
+   the arms and the neck do, reaching for the floor. A weapon in her hands stays in the firing one.
+2. **down.** She moved less than 5 cm/s for a fifth of a second. The pose is frozen, so nothing trembles.
+3. **gathering.** `rise.js` picks the captured take that begins nearest to how she lies, and her
+   muscles draw the same body towards its first frame.
+4. **rising.** The take plays at 1.3 times its speed, on the floor she lies on. The matcher
+   already runs unseen where the take ends, out of the walls. In the last second the pose blends
+   into that of the matcher while the feet get there in two steps, so she is let go without a jump.
+
+| Module | Owns |
+| --- | --- |
+| `solver.js` | segments, joints, contacts, friction; knows nothing of a skeleton |
+| `body.js` | masses, spheres, joint ranges, what the muscles ask on the way down |
+| `pose.js` | reading and writing a whole pose |
+| `rise.js`, `getup-bank.js` | the choice of a take, its playback, the hand over |
+| `ragdoll.js` | the phases, what hangs on her, keeping her out of the floor |
+
 ## The data
 
 Each bank in `data/` is a pair. `name.bin` is a `Float32Array` of rows, one per frame
@@ -97,7 +122,8 @@ A row is `width` (84) numbers:
 | 82-83 | 1 while the left and the right foot bear weight |
 
 `poses` holds locomotion, `crouch` crouched takes, `actions` events, and `weapons`
-the gestures of the arms, which the search never sees.
+the gestures of the arms, which the search never sees. `getup` is not in the search either:
+its takes stay in one floor frame, the place where she ends up standing, and columns 79-81 are 0.
 
 ## Adding a take
 

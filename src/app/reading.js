@@ -9,7 +9,7 @@ function wordFor({speed,gain,turn},backward){
   return speed>3.6?'running':speed>2?'jogging':'walking'
 }
 
-export function createReading({state}){
+export function createReading({state,ragdoll}){
   const m={speed:0,gain:0,turn:0}
   let yaw=0,word='idle',next='',held=0
   return {
@@ -21,7 +21,7 @@ export function createReading({state}){
       m.speed+=(state.speed-m.speed)*k
       m.gain+=((m.speed-before)/dt-m.gain)*k
       m.turn+=(spin-m.turn)*k
-      const now=wordFor(m,state.vx*Math.sin(state.yaw)+state.vz*Math.cos(state.yaw)<-.2)
+      const now=ragdoll.phase?'down':wordFor(m,state.vx*Math.sin(state.yaw)+state.vz*Math.cos(state.yaw)<-.2)
       // A word has to last a moment before it replaces the other one.
       held=now===next?held+dt:0;next=now
       if(held>.1)word=now

@@ -113,7 +113,8 @@ export function createBuilt(data,ranges){
   const ragdoll=matcher.ragdoll=createRagdoll({rig,actor,matcher,move,stand})
   matcher.step=(dt,...command)=>{if(ragdoll.phase)ragdoll.step(dt);else{move(dt,...command);ragdoll.watch(dt)}}
   matcher.reset=(...place)=>{ragdoll.forget();stand(...place)}
-  matcher.actions=createActions(library,matcher)
+  const actions=matcher.actions=createActions(library,matcher),{fire}=actions
+  actions.fire=(what,option)=>!ragdoll.phase&&(what==='knockdown'?ragdoll.knock(option):fire(what,option))
   return {actor,rig,wear,library,matcher}
 }
 // Two banks of takes as one.
