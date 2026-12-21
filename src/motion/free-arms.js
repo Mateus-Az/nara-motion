@@ -16,6 +16,7 @@ const HINGE=[8,12] // degrees an elbow gives sideways
 // Free arms in a run, in degrees, as measured on runners between 2.6 and 4.7 m/s:
 // elbow folded 85 to 130, upper arm 5 to 28 out from the trunk, wrist in line.
 const runner={out:[12,24],fold:100,elbow:[100,106],wrist:[6,16],palm:[15,38]}
+const walker={elbow:[48,58]}
 // How much of the wrist is decided here and not by the take.
 export const lead={L:0,R:0}
 
@@ -54,15 +55,15 @@ function pump(bones,s,run){
 // The speed of a take jumps at each change, the arms may not: two lags in a row.
 const gait=[0,0]
 export const resetGait=()=>{gait[0]=gait[1]=lead.L=lead.R=0}
-export function limitArms(bones,armed=false,speed=0,dt=0){
+export function limitArms(bones,armed=false,speed=0,dt=0,relax=0){
   bones.Chest.getWorldQuaternion(chest)
   const k=lag(dt,.11)
-  gait[0]+=((armed?0:clamp(speed-1.7,0,1))-gait[0])*k;gait[1]+=(gait[0]-gait[1])*k
+  gait[0]+=((armed||relax?0:clamp(speed-1.7,0,1))-gait[0])*k;gait[1]+=(gait[0]-gait[1])*k
   const run=gait[1]>.002?gait[1]:0,part=run*run*(3-2*run);lead.L=lead.R=part
   if(run)for(const s of ['L','R'])pump(bones,s,part)
-  for(const s of ['L','R'])limitArm(bones['UpperArm'+s],bones['Forearm'+s],bones['Hand'+s],s,armed,part)
+  for(const s of ['L','R'])limitArm(bones['UpperArm'+s],bones['Forearm'+s],bones['Hand'+s],s,armed,part,armed?0:relax)
 }
-function limitArm(U,F,H,s,armed,run){
+function limitArm(U,F,H,s,armed,run,relax=0){
   const readUpper=()=>{F.getWorldPosition(elbow);H.getWorldPosition(hand);upper.copy(elbow).sub(shoulder).normalize()}
   const readFore=()=>fore.copy(hand).sub(elbow).normalize()
   U.getWorldPosition(shoulder);readUpper()
@@ -70,7 +71,9 @@ function limitArm(U,F,H,s,armed,run){
   const behind=asin(upper.dot(dir)),swing=behind-ease(behind,range.armBack)
   if(swing>1e-4){axis.crossVectors(dir,upper).normalize();rotate(U,axis,swing);readUpper()}
   readFore()
-  const bend=acos(upper.dot(fore)),safe=ease(bend,range.elbow),open=bend-(safe+run*(ease(safe,runner.elbow)-safe))
+  const bend=acos(upper.dot(fore)),safe=ease(bend,range.elbow)
+  const calm=relax?safe+relax*(ease(safe,walker.elbow)-safe):safe
+  const open=bend-(calm+run*(ease(calm,runner.elbow)-calm))
   if(open>1e-4){axis.crossVectors(fore,upper).normalize();rotate(F,axis,open)}
   // A blend of forearm rotations can leave the elbow hinge.
   if(!armed){

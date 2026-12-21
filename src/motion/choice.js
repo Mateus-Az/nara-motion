@@ -4,6 +4,7 @@ import {body,width,hz,featureCount} from './format.js'
 import {clamp,wrap,lag} from './maths.js'
 import {original} from './takes.js'
 import {reserved} from './library.js'
+import {createSlowDown} from './slow-down.js'
 
 const HOLD=.5 // s: how long a take is kept on an unchanged command
 const LOW_FADE=.21 // s: half-life of a cut when crouched
@@ -14,7 +15,8 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
   // follow: the whole take that plays goes where the command goes, so she goes where it goes.
   // usual: its velocity (side, ahead) and turn over a stride. course: how far off its path the
   // command points. contact: which feet it has down, as bits.
-  const choice={follow:false,usual:[0,0,0],course:0,contact:0}
+  const choice={follow:false,usual:[0,0,0],course:0,contact:0,relaxing:0}
+  const slowDown=createSlowDown({library,play,state,command,crouch,turnPlan})
   let since=0,context=0,switched=false,sighting=false,astray=false,spent=false,misfit=0,standing=0
   let raised=0,strides=0,hopAfter=4,luck=7,lastLanding=-1,waited='',tempo=1
   const chance=()=>luck=luck*16807%2147483647
@@ -90,6 +92,9 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     // The hand is closing on the weapon or letting it go: the body underneath keeps its take.
     const phase=arms?.state.phase;raised=(arms?.state.aim??0)>0?raised+dt:0
     const waiting=library.waiting(at)
+    const slowing=slowDown.step(dt,at,contact,{acting,armed,sighted})
+    choice.relaxing=slowDown.relaxing
+    if(slowing)return
 
     if(acting)return
     const {arc}=turnPlan
@@ -161,6 +166,7 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     const {going,goal,turning,low}=command,[side,ahead]=choice.usual,{arc}=turnPlan
     const own=Math.hypot(data[i*width+body+3],data[i*width+body+4]),now=Math.hypot(sim.vx,sim.vz)
     const wanted=arc?arc.playback(i,own)
+      :slowDown.active?1
       :sight&&state.speed<.4&&!going?1+clamp(Math.abs(sight)-.4,0,.6)
       :goal>.1&&choice.follow?clamp(goal/Math.hypot(side,ahead),.95,1.05)
       :goal>.1&&own>.6&&now>.6?clamp(now/own,.88,low?1.45:1.22):1
@@ -170,6 +176,7 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     return tempo
   }
   function reset(){
+    slowDown.reset();choice.relaxing=0
     since=1;context=strides=standing=raised=0;hopAfter=4;luck=7;lastLanding=-1;waited='';tempo=1
   }
   // An event ended: look for a take at once.

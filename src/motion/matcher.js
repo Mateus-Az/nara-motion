@@ -94,7 +94,7 @@ export function createMatcher(library,model,rig){
     transfer.step(dt,i,going&&!armed&&!rebound&&face===undefined,turning,wrap(command.facing-state.yaw))
     matcher.arms?.pose(dt,state.speed)
     armed=carrying()
-    head.step(dt,armed,lean);crouch.hands(armed);limitArms(rig.bones,armed,acting?0:state.speed,dt)
+    head.step(dt,armed,lean);crouch.hands(armed);limitArms(rig.bones,armed,acting?0:state.speed,dt,choice.relaxing)
     spinning=!going&&(Math.abs(root.sight)>.3||Math.abs(travel[2])>.6)?.15:Math.max(0,spinning-dt)
     if(state.turning&&!arc)turnPlan.place(dt,matcher.arms?.stance?.target)
     else plant(dt,i,stride,armed)
