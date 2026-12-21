@@ -20,16 +20,19 @@ export function createPoser(rig){
     for(const s of 'LR')pose.q['UpperArm'+s].premultiply(B['Clavicle'+s].quaternion)
     return pose
   }
-  // The bones that motion does not own read the pose once it is there; the fingers they would move stay as given.
-  function write(pose,dt){
+  function write(pose){
     const {Hips}=B,parent=Hips.parent
     parent.updateWorldMatrix(true,false)
     for(const n of names)B[n].quaternion.copy(pose.q[n])
     parent.worldToLocal(Hips.position.copy(pose.hips));Hips.quaternion.premultiply(parent.getWorldQuaternion(q).invert())
     for(const s of 'LR')B['UpperArm'+s].quaternion.premultiply(q.copy(B['Clavicle'+s].quaternion).invert())
-    rig.drive(dt,true)
+    Hips.updateMatrixWorld(true)
+  }
+  // The bones that motion does not own read the pose once it is there; the fingers they would move stay as given.
+  function finish(pose){
+    rig.drive(undefined,true) // at once: no share of the last pose of the matcher in shoulders and hands
     for(const n of late)B[n].quaternion.copy(pose.q[n])
     for(const s of 'LR')B['Hand'+s].updateMatrixWorld(true)
   }
-  return {read,write}
+  return {read,write,finish}
 }

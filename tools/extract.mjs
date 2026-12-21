@@ -7,6 +7,7 @@
 // poses     poses.bin, poses.json     cmu/ Male1/ Male2/ Female1/ (.bvh), and when it
 //                                     exists kimodo/kimodo.json
 // crouch    crouch.bin, crouch.json   cmu/, the takes listed in crouch-takes.json
+// getup     getup.bin, getup.json     cmu/, the takes listed in `risen` below
 // weapons   weapons.bin, weapons.json kimodo/kimodo.json, made by kimodo.py. Not mirrored:
 //                                     a weapon has a side
 //
@@ -19,13 +20,14 @@ import {Matrix4,Quaternion,Vector3} from 'three'
 import {createRig} from '../src/body/rig.js'
 import {bones,body,width,hz} from '../src/motion/format.js'
 import {arm as wristRange,ease} from '../src/motion/limits.js'
+import {createSegments} from '../src/ragdoll/body.js'
 import {read,resample} from './bvh.mjs'
 
 const [bank,dir,target]=process.argv.slice(2),here=new URL('.',import.meta.url)
-if(!['poses','crouch','weapons'].includes(bank)||!dir){
-  console.error('usage: node tools/extract.mjs poses|crouch|weapons <captures folder> [output folder]');process.exit(1)
+if(!['poses','crouch','getup','weapons'].includes(bank)||!dir){
+  console.error('usage: node tools/extract.mjs poses|crouch|getup|weapons <captures folder> [output folder]');process.exit(1)
 }
-const gestures=bank==='weapons',low=bank==='crouch',data=target?pathToFileURL(target+'/'):new URL('../data/',here)
+const gestures=bank==='weapons',lying=bank==='getup',low=bank==='crouch'||lying,data=target?pathToFileURL(target+'/'):new URL('../data/',here)
 const v=(...a)=>new Vector3(...a),Y=v(0,1,0),rad=Math.PI/180,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
 const rig=createRig(),bind={}
 for(const [n,b] of Object.entries(rig.bones)){const p=b.getWorldPosition(v());p.y+=1.633;bind[n]=p}
@@ -603,7 +605,7 @@ const whole={'38_03':[.3,5.9]}
 const plain=new Set([...list(82,[11,12,13]),'113_25',...list(16,[15,16,21,22,31,47,58]),...list(35,[1,2,5,10,15])])
 // One man who sneaks, looks about and ducks, and one who walks crouched, back too. [name, take, from, to] in seconds.
 const crouched=JSON.parse(readFileSync(new URL('crouch-takes.json',here)))
-for(const subject of low?[...new Set(crouched.map(c=>c[1].split('_')[0]))]:[]){
+for(const subject of low&&!lying?[...new Set(crouched.map(c=>c[1].split('_')[0]))]:[]){
   const files=readdirSync(dir+'/cmu').filter(f=>f.startsWith(subject+'_')).sort(),takes=files.map(f=>read(dir+'/cmu/'+f,true))
   const cal=calibrate(takes.map(t=>t.poses),[takes[0].rest])
   report(['CMU',subject,files.length],cal)
@@ -611,6 +613,125 @@ for(const subject of low?[...new Set(crouched.map(c=>c[1].split('_')[0]))]:[]){
     const id=`CMU ${take} crouch_${name}`,{poses}=takes[files.indexOf(take+'.bvh')]
     store(id,aside(add(id,poses.slice(Math.round(from*hz),Math.round(to*hz)),cal,'part',1.2,longer),way),0)
   }
+}
+// Getting up from the floor. No heading, no speed of a floor frame and no gait to measure here: the
+// whole take stays in one frame, that of where she stands at the end. [name, take, from, to] in seconds.
+const risen=[['down_0','140_01',1,4.7],['down_1','140_02',1.4,5.1],['up_0','140_08',.9,5.2],['up_1','140_09',.6,4.7],
+  ['side_0','140_03',.8,6.1],['side_1','140_04',1.3,7.2]]
+const {bodies:segments,joints:hinges}=createSegments(n=>rig.bones[n].quaternion.clone())
+function rise(name,poses,cal){
+  performer=name.match(/^CMU \d+/)[0]
+  const scale=(thigh+shin)/cal.leg,end=poses.at(-1),facing=median(headings(poses).slice(-20)),inv=yawQ(-facing),touch=soles(poses)
+  const middle=bind.ThighL.clone().add(bind.ThighR).multiplyScalar(.5).sub(bind.Hips),from=end.LeftFoot.p.clone().add(end.RightFoot.p).multiplyScalar(.5).setY(0)
+  const late={L:[],R:[]}
+  let rows=poses.map((p,i)=>{
+    const at=id=>p[id].p.clone().sub(from).applyQuaternion(inv).multiplyScalar(scale),dir=(a,b)=>at(b).sub(at(a))
+    const {hips,chest,head,waist,nape}=column(p,inv,cal),world={Hips:hips,Chest:chest,Head:head,Spine:evenly(hips,chest,waist),Neck:evenly(chest,head,nape)}
+    const seat=at('LeftUpLeg').add(at('RightUpLeg')).multiplyScalar(.5).sub(middle.clone().applyQuaternion(hips))
+    for(const [side,s,k] of sides){
+      const t=dir(side+'UpLeg',side+'Leg'),l=dir(side+'Leg',side+'Foot'),foot=world['Foot'+s]=p[side+'Foot'].q.clone().multiply(cal.foot[side]).premultiply(inv)
+      // The axis the knee folds about; a leg that is straight or folded shut has only its foot to tell.
+      const axis=t.clone().cross(l).divideScalar(t.length()*l.length()),sure=Math.min(1,Math.max(0,(axis.length()-.12)/.3))
+      axis.normalize().multiplyScalar(sure).addScaledVector(v(1,0,0).applyQuaternion(foot),1-sure)
+      world['Thigh'+s]=limb(t,t.clone().cross(axis));world['Shin'+s]=limb(l,l.clone().cross(axis))
+      const arm=dir(side+'Arm',side+'ForeArm'),[upper,lower]=armFrames(arm,dir(side+'ForeArm',side+'Hand'),chest,
+        v(0,0,1).applyQuaternion(p[side+'Arm'].q.clone().multiply(cal.roll[s]).premultiply(inv)))
+      world['UpperArm'+s]=upper;world['Forearm'+s]=lower
+      world['Clavicle'+s]=shrug(arm.normalize().applyQuaternion(chest.clone().invert()),k,0).premultiply(chest)
+      world['Hand'+s]=lower.clone().multiply(wrist(level(lower,handOf(p,side).clone().multiply(cal.hand[s]).premultiply(inv)),s))
+    }
+    const row=bones.flatMap(([bone,parent])=>{
+      const q=world[bone].clone();if(parent)q.premultiply(world[parent].clone().invert());return q.toArray()
+    })
+    return [...row,...seat.toArray(),0,0,0,touch.Left[i],touch.Right[i]]
+  })
+  store(name,filter(limited(grounded(limited(filter(rows,2)),poses,scale)),1.5),0)
+}
+// Every joint of a row within the range it has when she falls.
+function limited(rows){
+  const to=new Quaternion(),turned=new Quaternion()
+  for(const r of rows)for(const [n,{limit}] of Object.entries(hinges)){
+    const k=ids.indexOf(n)*4,neck=ids.indexOf('Neck')*4;turned.fromArray(r,k)
+    if(n==='Head')turned.premultiply(new Quaternion().fromArray(r,neck))
+    if(limit(turned,to))(n==='Head'?to.premultiply(new Quaternion().fromArray(r,neck).invert()):to).toArray(r,k)
+  }
+  return rows
+}
+// The neck is added to the skeleton later, see addNeck in character.js.
+const joint={...Object.fromEntries(Object.entries(rig.bones).map(([n,b])=>[n,b.position])),Neck:v(0,.171,-.001),Head:v(0,.075,0)}
+// Every bone of a row in its floor frame.
+function bodyOf(r){
+  const q={},p={}
+  for(const [k,[n,parent]] of bones.entries()){
+    q[n]=new Quaternion().fromArray(r,k*4);p[n]=parent?(joint[n]??v()).clone():v(r[body],r[body+1],r[body+2])
+    if(parent){p[n].applyQuaternion(q[parent]).add(p[parent]);q[n].premultiply(q[parent])}
+  }
+  return {q,p}
+}
+const squat=.39 // m from hip to ankle: 123 degrees at the knee
+const own=v(),limbs=['L','R'].flatMap(s=>[['Thigh','Shin','Foot'],['UpperArm','Forearm','Hand']].map(l=>l.map(n=>n+s)))
+// How high the flesh of some segments is over the floor. Toes bend, so their tip does not count.
+const height=({q,p},list)=>Math.min(...list.flatMap(n=>segments[n].balls.filter(b=>!b.tip).map(({at,r})=>own.copy(at).add(segments[n].mid).applyQuaternion(q[n]).add(p[n]).y-r)))
+// Somebody else's flesh was on the floor. The trunk comes down to it or up from it as a whole,
+// and hands and feet follow with their own joints. What carried weight stays where it was.
+function grounded(rows,poses,scale){
+  const trunk=Object.keys(segments).filter(n=>!/Hand|Foot|Forearm/.test(n)),ends=limbs.map(l=>l[2])
+  const shift=smooth(rows.map(r=>{
+    const c=bodyOf(r),low=height(c,trunk),t=Math.min(1,Math.max(0,(.13-low)/.08));return -(low*t+(1-t)*Math.min(low,height(c,ends)))
+  }),4)
+  rows.forEach((r,i)=>r[body+1]+=shift[i])
+  // Markers fold the legs of a deep squat further than legs fold: there the pelvis stays higher.
+  const room=smooth(rows.map(r=>{
+    const {q,p}=bodyOf(r);if(height({q,p},trunk)<.04)return 0
+    return Math.max(0,...['L','R'].map(s=>{
+      const a=p['Foot'+s],b=p['Thigh'+s],flat=Math.hypot(a.x-b.x,a.z-b.z);return a.y<.2?Math.sqrt(Math.max(0,squat*squat-flat*flat))-(b.y-a.y):0
+    }))
+  }),6)
+  // Hands and feet stay where they were.
+  const at=rows.map(bodyOf);rows.forEach((r,i)=>r[body+1]+=room[i])
+  for(const [upper,lower,end] of limbs){
+    const joints=poses.map(p=>p[(end.endsWith('L')?'Left':'Right')+(end.startsWith('Foot')?'ToeBase':'Hand')].p)
+    // Low and slow in the capture: it carries weight.
+    const on=firm(joints.map((p,i)=>{const j=Math.min(i+1,joints.length-1);return p.y*scale<.085&&joints[j].distanceTo(joints[Math.max(0,j-1)])*hz<.25?1:0}))
+    const spot=c=>own.set(...(end.startsWith('Foot')?[0,-.09,.1]:[0,.08,0])).applyQuaternion(c.q[end]).add(c.p[end]).clone(),move=rows.map(()=>null)
+    for(let i=0;i<on.length;i++)if(on[i]){
+      // One that creeps has moved on after a few centimetres.
+      const first=spot(at[i]);let e=i;while(on[e+1]&&spot(at[e+1]).setY(0).distanceTo(first.setY(0))<.06)e++
+      const mid=v();for(let j=i;j<=e;j++)mid.add(spot(at[j]));mid.divideScalar(e-i+1)
+      for(let j=i;j<=e;j++)move[j]=mid.clone().sub(spot(at[j])).setY(-height(at[j],[end]))
+      i=e
+    }
+    // In between only what would be under the floor comes up.
+    for(let i=0,last=null;i<move.length;i++)if(move[i])last=i;else{
+      let e=i;while(e<move.length&&!move[e])e++
+      const a=move[last]??v(),b=move[e]??v()
+      for(let j=i;j<e;j++){
+        const t=Math.min(1,(j-i+1)/12),u=Math.min(1,(e-j)/12),g=x=>x*x*(3-2*x)
+        move[j]=a.clone().multiplyScalar(last===null?0:1-g(t)).add(b.clone().multiplyScalar(e===move.length?0:1-g(u)))
+        move[j].y=Math.max(move[j].y,-height(at[j],[end]))
+      }
+      i=e-1
+    }
+    const [x,y,z]=['x','y','z'].map(k=>smooth(move.map(m=>m[k]),2)),l1=joint[lower].length(),l2=joint[end].length()
+    rows.forEach((r,i)=>{
+      const {q,p}=at[i],line=p[end].clone().add(v(x[i],y[i]-room[i],z[i])).sub(p[upper]),d=Math.min(line.length(),(l1+l2)*.999);line.normalize()
+      const front=v(0,0,end.startsWith('Foot')?1:-1),pole=p[lower].clone().sub(p[upper]);pole.addScaledVector(line,-pole.dot(line))
+      const bent=Math.min(1,pole.length()/.05);pole.normalize().multiplyScalar(bent).addScaledVector(front.clone().applyQuaternion(q[upper]),1-bent)
+      pole.addScaledVector(line,-pole.dot(line)).normalize()
+      const c=(l1*l1+d*d-l2*l2)/(2*l1*d),elbow=line.clone().multiplyScalar(l1*c).addScaledVector(pole,l1*Math.sqrt(Math.max(0,1-c*c))),rest=line.clone().multiplyScalar(d).sub(elbow)
+      // Turned by the least that brings them there, so the roll of each stays its own.
+      const turn=(n,to)=>new Quaternion().setFromUnitVectors(Y.clone().applyQuaternion(q[n]),to.normalize()).multiply(q[n]),u=turn(upper,elbow),f=turn(lower,rest)
+      const put=(n,w,parent)=>parent.clone().invert().multiply(w).toArray(r,ids.indexOf(n)*4)
+      put(upper,u,q[bones.find(b=>b[0]===upper)[1]]);put(lower,f,u);put(end,q[end],f)
+    })
+  }
+  return rows
+}
+if(lying){
+  const files=[...new Set(risen.map(r=>r[1]))],takes=files.map(f=>read(dir+'/cmu/'+f+'.bvh',true)),cal=calibrate(takes.map(t=>t.poses),[takes[0].rest])
+  report(['CMU',140,files.length],cal)
+  for(const [name,take,from,to] of risen)
+    rise(`CMU ${take} getup_${name}`,takes[files.indexOf(take)].poses.slice(Math.round(from*hz),Math.round(to*hz)),cal)
 }
 const cmu=gestures||low?[]:[...Object.keys(waits),...Object.keys(whole),...gait,...plain,...list(127,[3,4,9],to(11,18),[20]),
   ...list(69,[16,18],to(20,33),[34])]

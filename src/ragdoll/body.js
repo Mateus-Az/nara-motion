@@ -53,11 +53,20 @@ function ball(rest,[bend,side,roll]){
 }
 function hipJoint(rest,s){
   const back=rest.clone().invert()
+  // Bend and spread say little for a thigh far out of its range, so it first comes back the
+  // shortest way towards the middle of it: 50 degrees bent, 8 out. `up`, `out`: from there, more of each.
+  const [cb,sb,cs,ss]=[Math.cos(50*R),Math.sin(50*R),Math.cos(8*R),Math.sin(8*R)]
+  const middle=v(s*ss,-cs*cb,cs*sb),up=v(0,sb,cb),aside=v(s*cs,ss*cb,-ss*sb)
+  function near(d){
+    const c=d.dot(middle),x=d.dot(up),z=d.dot(aside),sine=Math.hypot(x,z);if(sine<1e-6)return
+    const angle=Math.atan2(sine,c),a=clamp(x/sine*angle,-1.21,1.19),b=clamp(z/sine*angle,-.63,.63),far=Math.hypot(a,b)
+    if(Math.abs(far-angle)>1e-9)d.copy(middle).multiplyScalar(Math.cos(far)).addScaledVector(up,Math.sin(far)*a/far).addScaledVector(aside,Math.sin(far)*b/far)
+  }
   return (turned,out)=>{
-    dir.copy(Y).applyQuaternion(turned)
+    dir.copy(Y).applyQuaternion(turned);near(dir)
     const bend=Math.atan2(dir.z,-dir.y),spread=Math.asin(clamp(dir.x*s,-1,1)),own=rollOf(moved.multiplyQuaternions(back,turned))
     const x=within(bend,hip.bend),z=within(spread,hip.spread),r=s*within(own*s,hip.roll)
-    if(x===bend&&z===spread&&r===own)return false
+    if(x===bend&&z===spread&&r===own&&dir.distanceToSquared(front.copy(Y).applyQuaternion(turned))<1e-12)return false
     dir.set(Math.sin(z)*s,-Math.cos(z)*Math.cos(x),Math.cos(z)*Math.sin(x)).applyQuaternion(back)
     out.setFromUnitVectors(Y,dir).multiply(vector.setFromAxisAngle(Y,r)).premultiply(rest);return true
   }
@@ -122,7 +131,7 @@ export function createSegments(rest){
     Object.assign(body,{name,mid,mass})
     // The front of the foot goes with the toes.
     if(kind(name)==='Foot')for(const [i,k] of body.balls.entries())if(balls[i][2]>.14)k.tip='Toe'+name.at(-1)
-    if(parent)joints[name]={name,a:bodies[parent],b:body,at:v(),to:v(),aim:Q(),from:Q(),strength:0,torque,damping}
+    if(parent)joints[name]={name,a:bodies[parent],b:body,at:v(),to:v(),aim:Q(),from:Q(),goal:Q(),strength:0,torque,damping}
   }
   for(const n of ['Spine','Chest','Head'])joints[n].limit=ball(rest(n),free[n])
   for(const [side,s] of [['L',1],['R',-1]]){

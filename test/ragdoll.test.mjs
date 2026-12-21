@@ -13,9 +13,10 @@ const falls={
   'pushed back':[0,[3,0,-75]],'pushed ahead':[0,[3,0,75]],'pushed to the side':[0,[75,0,5]],'at a run':[4.6,[0,0,60]],
   'stopped at a jog':[2.9,[20,0,-60]],'legs give way':[0,null],'against a wall':[0,[3,0,-90],[wall]],
 }
-function start(name){
-  const [speed,push,boxes=[]]=falls[name];ragdoll.stay=true;m.reset();arms.walls.length=0;arms.walls.push(...boxes)
-  for(let i=0;i<100;i++)m.step(1/60,0,speed)
+function start(name,{gun,stay}={stay:true}){
+  const [speed,push,boxes=[]]=falls[name];ragdoll.stay=!!stay;m.reset();arms.walls.length=0;arms.walls.push(...boxes)
+  if(gun)arms.fire(gun)
+  for(let i=0;i<(gun?150:100);i++)m.step(1/60,0,speed)
   if(push)ragdoll.hit({point:at('Chest').add(new Vector3(.05,.08,0)),impulse:new Vector3(...push)});else ragdoll.fall()
 }
 const mean=read=>{let sum=0,all=0;for(const o of Object.values(bodies)){sum+=o.mass*read(o);all+=o.mass}return sum/all}
@@ -29,6 +30,11 @@ function depth(boxes){
   return deep
 }
 
+const inRange=when=>{
+  for(const [s,set] of Object.entries(read()))for(const [n,x] of Object.entries(set))
+    assert.ok(x>clinical[n][0]-3&&x<clinical[n][1]+3,`${n} ${s} at ${x} degrees, ${when} s`)
+}
+
 for(const name of Object.keys(falls))test(`${name}: bones, joints and floor hold, and she comes to rest`,()=>{
   start(name)
   const boxes=falls[name][2]??[],joint=({at,to,a,b})=>at.clone().applyQuaternion(a.q).add(a.p).distanceTo(to.clone().applyQuaternion(b.q).add(b.p))
@@ -38,8 +44,7 @@ for(const name of Object.keys(falls))test(`${name}: bones, joints and floor hold
     assert.ok(depth(boxes)<.01,`${depth(boxes)} m deep at ${i/60} s`)
     for(const [a,b,length] of bones)assert.ok(Math.abs(at(a).distanceTo(at(b))/length-1)<.01,`${a} to ${b} at ${i/60} s`)
     for(const j of Object.values(joints))assert.ok(joint(j)<.01,`${j.name} is ${joint(j)} m out of joint at ${i/60} s`)
-    for(const [s,set] of Object.entries(read()))for(const [n,x] of Object.entries(set))
-      assert.ok(x>clinical[n][0]-3&&x<clinical[n][1]+3,`${n} ${s} at ${x} degrees, ${i/60} s`)
+    inRange(i/60)
   }
   assert.ok(rested&&rested<4,`still moving after ${rested||4} s`)
   assert.ok(at('Hips').y<.3&&at('Head').y<.4)
@@ -66,4 +71,34 @@ test('a fall at a run goes on with the momentum of the run',()=>{
   assert.ok(Math.abs(mean(o=>o.v.z)-vz)<.6,`${mean(o=>o.v.z)} against ${vz} m/s`)
   for(let i=0;i<6;i++)m.step(1/60,0,0)
   assert.ok(Math.abs((mean(o=>o.p.z)-from)/.1-vz)<.6)
+})
+
+// How deep the shown body is in the floor. The front of a foot goes with its toes.
+function sunk(){
+  let deep=0
+  for(const o of Object.values(bodies))for(const {at,r,tip} of o.balls){
+    const p=at.clone().add(o.mid);if(tip)p.sub(B[tip].position)
+    deep=Math.max(deep,r-p.applyMatrix4(B[tip||o.name].matrixWorld).y)
+  }
+  return deep
+}
+for(const [name,gun] of [...Object.keys(falls).map(n=>[n]),['pushed back','rifle'],['pushed ahead','pistol']])test(`${name}${gun?' with a '+gun:''}: she gets up and stands as the matcher has her`,()=>{
+  start(name,{gun})
+  const shown=Object.keys(B).filter(n=>/^(Hips|Chest|Head|(UpperArm|Forearm|Hand|Thigh|Shin|Foot)[LR])$/.test(n)),places=()=>shown.map(at)
+  let was=places(),step=null,free=0,down=false
+  for(let i=1;i<=600&&free<30;i++){
+    const before=ragdoll.phase;m.step(1/60,0,0);down||=before==='down'
+    const now=places(),moved=now.map((p,k)=>p.clone().sub(was[k]))
+    if(down){
+      // A jump is a step unlike the one before it.
+      for(const [k,p] of moved.entries())assert.ok(p.distanceTo(step[k])<.03,`${shown[k]} jumps ${p.distanceTo(step[k])} m at ${i/60} s, ${ragdoll.phase}`)
+      if(ragdoll.phase!==before&&!ragdoll.phase)for(const [k,p] of moved.entries())assert.ok(p.length()<.02,`${shown[k]} moves ${p.length()} m as she is let go`)
+      inRange(i/60);assert.ok(sunk()<.01,`${sunk()} m deep at ${i/60} s, ${ragdoll.phase}`)
+    }
+    if(down&&!ragdoll.phase)free++
+    was=now;step=moved
+  }
+  assert.ok(free>=30,'she is still '+ragdoll.phase)
+  assert.ok(at('Head').y>1.4&&m.state.speed<.05&&arms.state.kind===(gun??arms.state.kind)&&(arms.state.phase!=='away')===!!gun)
+  assert.ok(Math.hypot(m.state.x-at('Hips').x,m.state.z-at('Hips').z)<.15)
 })

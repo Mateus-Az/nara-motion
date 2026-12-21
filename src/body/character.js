@@ -105,12 +105,14 @@ export function createBuilt(data,ranges){
   // The added bones read the finished pose, so they come after arms and feet.
   // The hand on an obstacle is solved after the feet and before twist bones and fingers.
   const plant=createPlant(rig),hands=createFreeHands(rig,actor,mesh)
-  const ragdoll=matcher.ragdoll=createRagdoll(rig,actor,matcher)
-  matcher.step=(dt,...command)=>{
-    if(ragdoll.phase)return ragdoll.step(dt)
-    step(dt,...command);plant(matcher,dt);rig.drive(dt,!!matcher.arms&&matcher.arms.state.phase!=='away');hands.step(matcher.arms,dt);ragdoll.watch(dt)
+  const move=(dt,...command)=>{
+    step(dt,...command);plant(matcher,dt);rig.drive(dt,!!matcher.arms&&matcher.arms.state.phase!=='away');hands.step(matcher.arms,dt)
   }
-  matcher.reset=(...place)=>{ragdoll.forget();rig.plant=null;reset(...place);rig.drive();hands.reset();hands.step(matcher.arms,0)}
+  const stand=(...place)=>{rig.plant=null;reset(...place);rig.drive();hands.reset();hands.step(matcher.arms,0)}
+  // Knocked down, the ragdoll has the skeleton to itself. It gives it back standing.
+  const ragdoll=matcher.ragdoll=createRagdoll({rig,actor,matcher,move,stand})
+  matcher.step=(dt,...command)=>{if(ragdoll.phase)ragdoll.step(dt);else{move(dt,...command);ragdoll.watch(dt)}}
+  matcher.reset=(...place)=>{ragdoll.forget();stand(...place)}
   matcher.actions=createActions(library,matcher)
   return {actor,rig,wear,library,matcher}
 }

@@ -5,8 +5,8 @@
 import {Quaternion,Vector3} from 'three'
 
 const v=()=>new Vector3(),step=1/600,gravity=9.81
-const leave=3,part=.1 // m/s: the fastest way out of a contact, and how fast what overlaps in the first pose comes apart
 const swiftest=30 // rad/s: how fast a joint out of its range comes back
+const leave=3,part=.1 // m/s: the fastest way out of a contact, and how fast what overlaps in the first pose comes apart
 const a=v(),b=v(),c=v(),d=v(),n=v(),arm=v(),pull=v(),spot=v(),rel=new Quaternion(),goal=new Quaternion(),turn=new Quaternion()
 
 // `inertia` about the axes of the segment, `balls` are {at,r}: its flesh, from its centre of mass.
