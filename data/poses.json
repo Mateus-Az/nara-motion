@@ -2,7 +2,8 @@
  "source": [
   "CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu",
   "Open Motion Project, ACCAD, The Ohio State University, CC BY 3.0",
-  "Generated with NVIDIA Kimodo and NVIDIA MotionBricks"
+  "Generated with NVIDIA Kimodo and NVIDIA MotionBricks",
+  "The 100STYLE Dataset, Ian Mason, Sebastian Starke and Taku Komura, 2022, CC BY 4.0"
  ],
  "ranges": [
   [
@@ -2934,247 +2935,175 @@
    200
   ],
   [
-   "Female1 strafe_b22step",
-   138934,
-   139107,
-   0
-  ],
-  [
-   "Female1 strafe_b22step mirrored",
-   139107,
-   139280,
-   0
-  ],
-  [
-   "Female1 strafe_b22",
-   139280,
-   139612,
-   0
-  ],
-  [
-   "Female1 strafe_b22 mirrored",
-   139612,
-   139944,
-   0
-  ],
-  [
-   "Female1 strafe_b23step",
-   139944,
-   140075,
-   0
-  ],
-  [
-   "Female1 strafe_b23step mirrored",
-   140075,
-   140206,
-   0
-  ],
-  [
-   "Female1 strafe_b23",
-   140206,
-   140586,
-   0
-  ],
-  [
-   "Female1 strafe_b23 mirrored",
-   140586,
-   140966,
-   0
-  ],
-  [
-   "Female1 strafe_c24step",
-   140966,
-   141073,
-   0
-  ],
-  [
-   "Female1 strafe_c24step mirrored",
-   141073,
-   141180,
-   0
-  ],
-  [
-   "Female1 strafe_c25step",
-   141180,
-   141287,
-   0
-  ],
-  [
-   "Female1 strafe_c25step mirrored",
-   141287,
-   141394,
-   0
-  ],
-  [
-   "Female1 strafe_c24slow",
-   141394,
-   141586,
-   0
-  ],
-  [
-   "Female1 strafe_c24slow mirrored",
-   141586,
-   141778,
-   0
-  ],
-  [
-   "Female1 strafe_c25slow",
-   141778,
-   141986,
-   0
-  ],
-  [
-   "Female1 strafe_c25slow mirrored",
-   141986,
-   142194,
-   0
-  ],
-  [
    "Female1 diag45_b01",
-   142194,
-   142568,
+   138934,
+   139308,
    0
   ],
   [
    "Female1 diag45_b01 mirrored",
-   142568,
-   142942,
+   139308,
+   139682,
    0
   ],
   [
    "Female1 diag45_b02",
-   142942,
-   143272,
+   139682,
+   140012,
    0
   ],
   [
    "Female1 diag45_b02 mirrored",
-   143272,
-   143602,
+   140012,
+   140342,
    0
   ],
   [
    "Female1 diag45_b03",
-   143602,
-   144060,
+   140342,
+   140800,
    0
   ],
   [
    "Female1 diag45_b03 mirrored",
-   144060,
-   144518,
+   140800,
+   141258,
    0
   ],
   [
    "Female1 diag135_b04",
-   144518,
-   144958,
+   141258,
+   141698,
    0
   ],
   [
    "Female1 diag135_b04 mirrored",
-   144958,
-   145398,
+   141698,
+   142138,
    0
   ],
   [
    "Female1 diag135_b05",
-   145398,
-   146090,
+   142138,
+   142830,
    0
   ],
   [
    "Female1 diag135_b05 mirrored",
-   146090,
-   146782,
+   142830,
+   143522,
    0
   ],
   [
    "Female1 diag135_b06",
-   146782,
-   147272,
+   143522,
+   144012,
    0
   ],
   [
    "Female1 diag135_b06 mirrored",
-   147272,
-   147762,
+   144012,
+   144502,
    0
   ],
   [
    "MB switch_c25slow_51_0.3",
-   147762,
-   147952,
+   144502,
+   144692,
    0
   ],
   [
    "MB switch_c25slow_51_0.3 mirrored",
-   147952,
-   148142,
+   144692,
+   144882,
    0
   ],
   [
    "MB switch_c25slow_57_0.3",
-   148142,
-   148330,
+   144882,
+   145070,
    0
   ],
   [
    "MB switch_c25slow_57_0.3 mirrored",
-   148330,
-   148518,
+   145070,
+   145258,
    0
   ],
   [
    "MB switch_c25slow_63_0.3",
-   148518,
-   148694,
+   145258,
+   145434,
    0
   ],
   [
    "MB switch_c25slow_63_0.3 mirrored",
-   148694,
-   148870,
+   145434,
+   145610,
    0
   ],
   [
    "MB switch_c25slow_69_0.3",
-   148870,
-   149034,
+   145610,
+   145774,
    0
   ],
   [
    "MB switch_c25slow_69_0.3 mirrored",
-   149034,
-   149198,
+   145774,
+   145938,
    0
   ],
   [
    "MB switch_c25slow_75_0.3",
-   149198,
-   149350,
+   145938,
+   146090,
    0
   ],
   [
    "MB switch_c25slow_75_0.3 mirrored",
-   149350,
-   149502,
+   146090,
+   146242,
    0
   ],
   [
    "MB switch_c25slow_81_0.3",
-   149502,
-   149642,
+   146242,
+   146382,
    0
   ],
   [
    "MB switch_c25slow_81_0.3 mirrored",
-   149642,
-   149782,
+   146382,
+   146522,
    0
+  ],
+  [
+   "100STYLE strafe_long_walk",
+   146522,
+   148699,
+   2105
+  ],
+  [
+   "100STYLE strafe_long_walk mirrored",
+   148699,
+   150876,
+   2105
+  ],
+  [
+   "100STYLE strafe_long_run",
+   150876,
+   152309,
+   1361
+  ],
+  [
+   "100STYLE strafe_long_run mirrored",
+   152309,
+   153742,
+   1361
   ]
  ],
- "count": 149782,
+ "count": 153742,
  "loops": [
   [
    "Male1_B6_WalkBackwards",

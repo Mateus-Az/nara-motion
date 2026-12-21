@@ -55,6 +55,7 @@ Expected subfolders inside the captures folder:
 
 - `cmu/` for CMU BVH files (scaled from CMU units, `0.056444` m, `ZYX` Euler order).
 - `Male1/`, `Male2/`, `Female1/` for ACCAD BVH files (centimetres to metres, `ZXY` Euler order).
+- `100style/` for `Neutral_ID.bvh`, `Neutral_SW.bvh` and `Neutral_SR.bvh` of 100STYLE (centimetres to metres, `YXZ` Euler order).
 - `kimodo/kimodo.json` for takes produced by `tools/kimodo.py`.
 
 The first argument picks the bank:

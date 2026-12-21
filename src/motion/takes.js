@@ -17,7 +17,7 @@ export const named={
   long:/ long_(?!mb_(curve|aim))/,
   straightRun:/ long_mb_run(\d\d)_/,
   // Takes that are followed whole instead of being searched every few frames.
-  whole:/ whole_| long_mb_| mb_(eight|arc)_/,
+  whole:/ whole_| long_mb_| mb_(eight|arc)_| strafe_long_/,
   // A reversal at a run with real braking steps.
   pivot:/RunBackwardsTurnRunForward/,
   // Takes with one narrow use (see `reserved` in library.js).
@@ -25,6 +25,7 @@ export const named={
   turnAbout:/Back\w*Turn|TurnAround|TurnChange/,
   slowDown:/RunToWalk/,
   zigzag:/ mb_zigzag_/,
+  changeSide:/ switch_/,
   // Turning steps, sampled for the rhythm of a foot in the air.
   turningStep:/ mb_turn_/,
   // Crouched and staying where she is.

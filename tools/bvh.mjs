@@ -5,10 +5,14 @@ import {hz} from '../src/motion/format.js'
 
 const v=(...xyz)=>new Vector3(...xyz),rad=Math.PI/180
 
+// What the joints of 100STYLE are called in the other captures. Its back has four joints between hips and neck.
+const styled=[['Spine','Chest'],['Spine1','Chest4'],...['Left','Right'].flatMap(s=>
+  [['Shoulder','Collar'],['Arm','Shoulder'],['ForeArm','Elbow'],['Hand','Wrist'],['UpLeg','Hip'],['Leg','Knee'],['Foot','Ankle'],['ToeBase','Toe']].map(([a,b])=>[s+a,s+b]))]
+
 // `cmu`: files in inches, with other channels and the rest pose as first frame.
 export function read(file,cmu){
   const [header,body]=readFileSync(file,'utf8').split(/\bMOTION\s+/),unit=cmu?.056444:.01
-  const stack=[],list=[];let cur,ch=0
+  const stack=[],list=[],style=/JOINT Chest4/.test(header);let cur,ch=0
   for(const line of header.split(/\r?\n/)){
     const [tag,id,...a]=line.trim().split(/\s+/)
     if(tag==='ROOT'||tag==='JOINT'){cur={id,parent:stack.at(-1),at:ch,o:v()};list.push(cur)}
@@ -17,7 +21,7 @@ export function read(file,cmu){
     else if(tag==='}')stack.pop()
     else if(tag==='OFFSET'&&cur)cur.o.set(+id,+a[0],+a[1]).multiplyScalar(unit)
     else if(tag==='CHANNELS'){
-      if(!a.join(' ').endsWith(cmu?'Zrotation Yrotation Xrotation':'Zrotation Xrotation Yrotation'))throw Error(file);ch+=+id
+      if(!a.join(' ').endsWith(style?'Yrotation Xrotation Zrotation':cmu?'Zrotation Yrotation Xrotation':'Zrotation Xrotation Yrotation'))throw Error(file);ch+=+id
     }
   }
   const lines=body.trim().split(/\r?\n/),fps=Math.round(1/+lines[1].split(':')[1]),e=new Euler()
@@ -26,12 +30,13 @@ export function read(file,cmu){
     for(const b of list){
       const q=new Quaternion(),p=v()
       if(!b.end){
-        const k=b.parent?b.at:3;q.setFromEuler(cmu?e.set(x[k+2]*rad,x[k+1]*rad,x[k]*rad,'ZYX'):e.set(x[k+1]*rad,x[k+2]*rad,x[k]*rad,'ZXY'))
+        const k=b.parent?b.at:3;q.setFromEuler(style?e.set(x[k+1]*rad,x[k]*rad,x[k+2]*rad,'YXZ'):cmu?e.set(x[k+2]*rad,x[k+1]*rad,x[k]*rad,'ZYX'):e.set(x[k+1]*rad,x[k+2]*rad,x[k]*rad,'ZXY'))
       }
       if(b.parent){const a=pose[b.parent.id];p.copy(b.o).applyQuaternion(a.q).add(a.p);q.premultiply(a.q)}
       else p.fromArray(x).multiplyScalar(unit)
       pose[b.id]={p,q}
     }
+    if(style){const mid=pose.Chest2.q;Object.assign(pose,Object.fromEntries(styled.map(([a,b])=>[a,pose[b]])));pose.Spine={p:pose.Spine.p,q:mid}}
     if(cmu){pose.NeckLow=pose.Neck;pose.Neck=pose.Neck1}
     return pose
   }

@@ -9,7 +9,7 @@ import {createSearch} from './search.js'
 // Tags of the rows no search looks at. Below them, a tag is the number of a context.
 const EVENT=253,WAITING=254
 // Takes with one narrow use, as bits: a search leaves out those the moment does not call for.
-export const reserved={turnOnTheSpot:1,turnAbout:2,slowDown:4,zigzag:8}
+export const reserved={turnOnTheSpot:1,turnAbout:2,slowDown:4,zigzag:8,changeSide:16}
 
 const footSpan=.09 // m: how far apart, front to back, two feet still stand side by side
 const index=Object.fromEntries(bones.map(([n],i)=>[n,i]))
@@ -134,19 +134,24 @@ export function createLibrary(data,ranges,rig){
 
   // Takes kept whole are followed, not searched. Their usual velocity and turn over a
   // stride (side, ahead, yaw rate) say where they go.
-  const whole=flags(),usually=new Float32Array(n*3)
-  for(const [name,a,b,loop] of ranges)if(named.whole.test(name))for(let i=a;i<b;i++){
-    whole[i]=1;if(!loop)last[i]=b-Math.round(2.1*hz)
+  // `drift`: the same of every take, for the search to compare with a command to the side.
+  const whole=flags(),usually=new Float32Array(n*3),drift=new Float32Array(n*3)
+  for(const [name,a,b,loop] of ranges)if(!named.event.test(name))for(let i=a;i<b;i++){
+    if(named.whole.test(name)){whole[i]=1;if(!loop)last[i]=b-Math.round(2.1*hz)}
     const stop=loop?a+loop:b
-    for(let c=0;c<3;c++)for(let j=-21;j<=21;j+=3){
-      usually[i*3+c]+=data[(loop?a+(i-a+j+9*loop)%loop:clamp(i+j,a,stop-1))*width+body+3+c]/15
+    // Two side steps, opening and closing, take twice as long as a stride ahead.
+    const wide=sideways[i]?2:1
+    for(let c=0;c<3;c++)for(let j=-21*wide;j<=21*wide;j+=3*wide){
+      drift[i*3+c]+=data[(loop?a+(i-a+j+9*loop)%loop:clamp(i+j,a,stop-1))*width+body+3+c]/15
     }
+    if(whole[i])for(let c=0;c<3;c++)usually[i*3+c]=drift[i*3+c]
   }
   // A penalty for entering just before the take bends another way, slows or ends.
   const brevity=new Float32Array(n).fill(1)
   for(const [,a,b,loop] of ranges)if(whole[a]&&!loop)for(let i=a;i<b;i++){
     let j=i
-    while(j<b-hz&&Math.abs(usually[j*3+2]-usually[i*3+2])<.6&&Math.abs(usually[j*3+1]/usually[i*3+1]-1)<.2)j+=6
+    const pace=Math.hypot(usually[i*3],usually[i*3+1])
+    while(j<b-hz&&Math.abs(usually[j*3+2]-usually[i*3+2])<.6&&Math.hypot(usually[j*3]-usually[i*3],usually[j*3+1]-usually[i*3+1])<.2*pace)j+=6
     brevity[i]=1+8*Math.exp(-(j-i)/hz/3)
   }
 
@@ -170,7 +175,7 @@ export function createLibrary(data,ranges,rig){
   }
 
   const rows={data,ranges,n,begin,end,period,last,feature,tag,contexts,rest,level,crouchedStill,roll,sideways,
-    long,land,stretches,whole,usually,brevity,reserve,pivot,turned,footYaw,down}
+    long,land,stretches,whole,usually,drift,brevity,reserve,pivot,turned,footYaw,down}
   return {...rows,...createSearch(rows),contextFor,contextId,
     waits,waiting:i=>tag[i]===WAITING,stand:ranges.find(([name])=>named.stand.test(name))[1]+20,
     firstEvent:ranges.find(([name])=>named.event.test(name))?.[1]??n,

@@ -11,7 +11,7 @@ const CHUNK=32
 
 export function createSearch(rows){
   const {data,ranges,n,begin,end,period,last,feature,tag,contexts,rest,crouchedStill,sideways,
-    long,land,stretches,whole,usually,brevity,reserve,pivot,turned,footYaw,down}=rows
+    long,land,stretches,whole,usually,drift,brevity,reserve,pivot,turned,footYaw,down}=rows
 
   // The scale comes from the calm forward takes alone: adding waiting, crouched or
   // sideways ones must not change how she walks.
@@ -87,19 +87,27 @@ export function createSearch(rows){
   //   steady         the command has not changed and she already does what it asks
   //   fresh          the command changed in this very frame
   //   astray, spent  the current take goes elsewhere, or has no turn left to give
+  //   toward         the direction asked for, from her own, to the left
   //   without        reserved takes to leave out, as bits
-  function search(query,current,{goal,bend,calm,still,kind,also,steady,fresh,astray,spent,without}){
+  function search(query,current,{goal,bend,calm,still,kind,also,steady,fresh,astray,spent,without,toward}){
     const low=contexts[kind]==='crouched'
+    // Asked to go to one side, a take that goes ahead, back, slower or stays is no answer, however alike the pose.
+    const across=goal>.3&&Math.abs(Math.sin(toward))>.8&&contexts[kind]==='calm'
     // Coming to a stop, and not already stepping sideways: a sideways take is for going sideways.
-    const stopping=goal<.5&&current>=0&&!sideways[current]
+    const stopping=goal<.5&&!across&&current>=0&&!sideways[current]
     // Running and asked to go back: of all reversals prefer the take with braking steps.
     const reversing=goal>2.3&&(pivot[current]||feature[current*featureCount+14]>2&&query[26]<(-.45-centre[26])*gain[26])
     const maxBend=bends(goal)-.1
     // On a command that stays, a whole take that goes that fast and bends about that much comes
     // before any other, and an endless cycle beats a passage through a take.
-    const serves=i=>Math.abs(goal/usualSpeed[i]-1)<.12&&Math.abs(bend-usually[i*3+2])<maxBend
+    const serves=i=>Math.abs(goal/usualSpeed[i]-1)<(sideways[i]?.25:.12)&&Math.abs(bend-usually[i*3+2])<maxBend
     const fit=i=>whole[i]&&steady?(serves(i)?.1*brevity[i]*(1+((bend-usually[i*3+2])/.07)**2):3):period[i]||long[i]?1-.6*calm:1+.5*calm
-    const factor=i=>(reversing&&pivot[i]?.32:1)*fit(i)*(rest[i]?1:1+still)*(reserve[i]&without?8:1)
+    const course=i=>{
+      if(!across)return 1
+      const s=drift[i*3],a=drift[i*3+1],d=Math.abs(wrap(Math.atan2(s,a)-toward))
+      return 1+6*Math.max(0,d-.3)+6*Math.max(0,Math.abs(goal/Math.max(.1,Math.hypot(s,a))-1)-.25)
+    }
+    const factor=i=>(reversing&&pivot[i]?.32:1)*course(i)*fit(i)*(rest[i]?1:1+still)*(reserve[i]&without?8:1)
     // Crouched, a take must leave room for half a stride, also when she stays in it, and a
     // stationary take that shuffles does not count as a way to go somewhere.
     const suitable=i=>{
@@ -117,7 +125,7 @@ export function createSearch(rows){
       if(cost<=0)return {best,cost}
     }
     const curBegin=current>=0?begin[current]:-1,minGoal=.24*goal
-    const spLo=goal/1.120001,spHi=goal/.879999,bdLo=bend-maxBend-1e-6,bdHi=bend+maxBend+1e-6
+    const bdLo=bend-maxBend-1e-6,bdHi=bend+maxBend+1e-6
     const calmLong=1-.6*calm,calmOther=1+.5*calm,nonRest=1+still
     const scanTags=also&&also!==kind?[kind,also]:[kind]
     for(let ti=0;ti<scanTags.length;ti++){
@@ -139,7 +147,8 @@ export function createSearch(rows){
         const restMin=c.hasRest?1:nonRest
         let minFit,constFit=false
         if(c.whole&&steady){
-          if(goal>0&&c.maxSpeed>spLo&&c.minSpeed<spHi&&c.maxBend>bdLo&&c.minBend<bdHi){
+          const off=(c.sideways?.25:.12)+1e-6
+          if(goal>0&&c.maxSpeed>goal/(1+off)&&c.minSpeed<goal/(1-off)&&c.maxBend>bdLo&&c.minBend<bdHi){
             const db=bend<c.minBend?c.minBend-bend:bend>c.maxBend?bend-c.maxBend:0
             minFit=Math.min(3,.1*c.minBrevity*(1+(db/.07)**2))
           }else{minFit=3;constFit=true}
@@ -157,7 +166,7 @@ export function createSearch(rows){
           if(lb>=lim)continue
         }
         const sameTake=current>=0&&c.a===curBegin&&(!c.period||c.long)
-        const constG=constFit&&(c.allRest||!c.hasRest)
+        const constG=!across&&constFit&&(c.allRest||!c.hasRest)
         let lastFactor=constG?gMin:0,limit=constG?cost/gMin:Infinity
         for(let i=c.from;i<hi;i++){
           if(low){
@@ -169,7 +178,7 @@ export function createSearch(rows){
             const l=c.period,d=l?(i-current+1.5*l)%l-.5*l:i-current
             if(d>-40&&d<13)continue
           }
-          const g=constG?lastFactor:base*(constFit?minFit:fit(i))*(rest[i]?1:nonRest)
+          const g=constG?lastFactor:base*course(i)*(constFit?minFit:fit(i))*(rest[i]?1:nonRest)
           if(g!==lastFactor){lastFactor=g;limit=cost/g}
           const s=distance(query,i,limit)*g
           if(s<cost||(s===cost&&i<best)){cost=s;limit=cost/g;best=i}

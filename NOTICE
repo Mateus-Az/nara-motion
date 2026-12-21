@@ -12,11 +12,16 @@ https://accad.osu.edu/research/motion-lab/mocap-system-and-data
 Licensed under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 Changes: trimmed, mirrored, filtered, retargeted to this project's skeleton, resampled to 60 Hz.
 
+The 100STYLE Dataset, Ian Mason, Sebastian Starke and Taku Komura, 2022
+https://www.ianxmason.com/100style/, https://zenodo.org/records/8127870
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: side steps of the Neutral style only, trimmed, mirrored, chained, filtered, retargeted to this project's skeleton.
+
 Generated motion: NVIDIA Kimodo and NVIDIA MotionBricks
 Licensed by NVIDIA Corporation under the NVIDIA Open Model License / NVIDIA Open Model Agreement.
 NVIDIA does not claim ownership of the outputs. No model, weight or skeleton file of NVIDIA is distributed here.
 Kimodo's text encoder is built with Meta Llama 3.
-Some generated takes follow the timing or key poses of takes from the two databases above.
+Some generated takes follow the timing or key poses of takes from the CMU and ACCAD databases above.
 
 three.js, https://threejs.org
 Copyright three.js authors. MIT License. Installed from npm, not included in this repository.

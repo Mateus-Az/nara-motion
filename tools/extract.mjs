@@ -493,25 +493,27 @@ function cycle(rows,name){
 // to landing, in the order in which each best follows the last, and closed once
 // at the very end. No step is averaged, mirrored or repeated, so the differences
 // between them are the ones the person made.
-function chain(name,takes){
+// `side`: steps to the left, not ahead.
+function chain(name,takes,side){
+  const along=side?body+3:body+4,off=side?body+4:body+3
   const pieces=[],
     lands=takes.map(rows=>{
       const land=[]
       for(let i=4;i<rows.length-4;i++)for(const s of [0,1])if(rows[i][width-2+s]&&!rows[i-1][width-2+s]&&land.at(-1)?.s!==s)
         land.push({i,s});return land
     })
-  const pace=(rows,a,b)=>{let s=0;for(let i=a;i<b;i++)s+=rows[i][body+4];return s/(b-a)}
+  const pace=(rows,a,b)=>{let s=0;for(let i=a;i<b;i++)s+=rows[i][along];return s/(b-a)}
   const usual=median(takes.flatMap((rows,t)=>lands[t].slice(1).map((l,k)=>pace(rows,lands[t][k].i,l.i))));let run=0
   for(const [t,rows] of takes.entries()){
-    const land=lands[t],good=(a,b)=>b.i-a.i>.2*hz&&b.i-a.i<.75*hz&&Math.abs(pace(rows,a.i,b.i)/usual-1)<.17
+    const land=lands[t],good=(a,b)=>b.i-a.i>.2*hz&&b.i-a.i<(side?1:.75)*hz&&Math.abs(pace(rows,a.i,b.i)/usual-1)<(side?.4:.17)
     for(let k=0;k<land.length-1;run++){
       let e=k;while(e+1<land.length&&good(land[e],land[e+1]))e++
       // Whole, or without its first or last step, so that a left landing meets a left one.
       for(const [a,b] of [[k,e],[k+1,e],[k,e-1],[k+1,e-1]])if(b>a){
         const cut=rows.slice(land[a].i,land[b].i+2).map(r=>[...r]),n=cut.length-1,mean=x=>cut.slice(0,n).reduce((s,r)=>s+r[x],0)/n
         // Straight ahead, seen over whole strides: a single step does swing aside.
-        if(b-a>1){const turn=mean(body+5),drift=mean(body+3);for(const r of cut){r[body+5]-=turn;r[body+3]-=drift}}
-        pieces.push({run,cut,n,from:land[a].s,to:land[b].s,steps:b-a,speed:mean(body+4)})
+        if(b-a>1){const turn=mean(body+5),drift=mean(off);for(const r of cut){r[body+5]-=turn;r[off]-=drift}}
+        pieces.push({run,cut,n,from:land[a].s,to:land[b].s,steps:b-a,speed:mean(along)})
       }
       k=Math.max(e,k+1)
     }
@@ -547,7 +549,7 @@ function chain(name,takes){
   const n=one.length
   // Where two takes meet, the other foot may have left the floor a little sooner in one.
   for(const c of [width-2,width-1]){const on=one.map(r=>r[c]),l=firm([...on,...on,...on]);one.forEach((r,i)=>r[c]=l[n+i])}
-  for(const x of [body+3,body+5]){const m=one.reduce((s,r)=>s+r[x],0)/n;for(const r of one)r[x]-=m}
+  for(const x of [off,body+5]){const m=one.reduce((s,r)=>s+r[x],0)/n;for(const r of one)r[x]-=m}
   const closed=filter(one,.9,true),all=[]
   // Closing moved her feet a little under her: she travels as the planted ones ask.
   const ask=closed.map((r,i)=>{
@@ -639,6 +641,21 @@ for(const actor of gestures||low?[]:['Male1','Male2','Female1']){
     const n=f.slice(0,-4).replace(/_A0?4_Look.*/,' idle_look_0'),look=/idle/.test(n)
     if(look?looks[actor]:actor!=='Female1')add(n,look?sets[i].slice(0,looks[actor]*hz):sets[i],cal,/_B[56]_WalkBackwards$/.test(n),2)
   })
+}
+// Side steps of 100STYLE, walked and run, all of them turned to go left: the leading foot opens, the other closes.
+if(existsSync(dir+'/100style')&&!gestures&&!low){
+  const get=(name,from,to)=>read(`${dir}/100style/${name}.bvh`).poses.slice(from,to),still=get('Neutral_ID',655,1555)
+  const sets=[['walk','Neutral_SW',354,5730],['run','Neutral_SR',340,3066]].map(([n,...cut])=>[n,get(...cut)])
+  const cal=calibrate([still,...sets.map(s=>s[1])],still);report(['100STYLE',sets.length+1],cal)
+  for(const [name,poses] of sets){
+    const rows=add('100STYLE strafe_long',poses,cal,'part',1),x=smooth(rows.map(r=>r[body+3]),30),z=smooth(rows.map(r=>r[body+4]),30)
+    const top=median(x.map(Math.abs)),list=[];let a=0
+    for(let j=0;j<=rows.length;j++)if(j===rows.length||Math.abs(x[j])<.6*top||Math.abs(z[j])>.4*Math.abs(x[j])||x[j]*x[a]<0){
+      if(j-a>=1.6*hz)list.push(x[a]>0?rows.slice(a,j):rows.slice(a,j).map(mirror))
+      a=j+1
+    }
+    chain('100STYLE strafe_long_'+name,list,true)
+  }
 }
 // Generated with Kimodo: one consistent performer, fast running included.
 if(existsSync(dir+'/kimodo/kimodo.json')&&!low){

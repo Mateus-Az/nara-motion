@@ -36,7 +36,7 @@ export function createCommand(state,sim){
     reversal:null,rebound:0,     // a reversal under way, and seconds in which it still shows
     low:false,
   }
-  let way=NaN,wayRate=0,owed=0,rested=0,asked=0,askedFace,aslant=0,aim=0,bendSide=0,lastX=0,lastZ=0
+  let way=NaN,wayRate=0,owed=0,rested=0,asked=0,askedFace,aim=0,bendSide=0,lastX=0,lastZ=0
 
   // A heading that turns no faster than feet can, and slower steps while she is behind.
   // A key is a decision and goes through whole; a command that swings is followed.
@@ -55,12 +55,7 @@ export function createCommand(state,sim){
     const slow=face===undefined?clamp(1-(Math.abs(owed)-.35)*.45,.35,1):1
     const c=Math.cos(wrap(way-ask))*slow,s=Math.sin(wrap(way-ask))*slow
     if(face===undefined)return [x*c+z*s,z*c-x*s,undefined]
-    // No side-stepping take fits a sight held ahead: walking sideways the pelvis turns half way
-    // to the path and the chest stays on the target. Crouched there are takes for it.
-    const across=speed>.1?wrap(Math.atan2(x,z)-face):0
-    const wide=clamp((32-Math.abs(Math.abs(across)*57.3-90))/15,0,1)*clamp((speed-.3)/.15,0,1)*(command.low?0:1)
-    aslant+=(Math.sign(across)*wide*Math.PI/4-aslant)*lag(dt,.18)
-    return [x*c+z*s,z*c-x*s,way+aslant]
+    return [x*c+z*s,z*c-x*s,way]
   }
 
   // Reads the command of this frame. `arc`: a running turn that steers by itself.
@@ -150,7 +145,7 @@ export function createCommand(state,sim){
     }
   }
   function reset(yaw){
-    way=NaN;askedFace=undefined;aim=yaw;wayRate=aslant=bendSide=lastX=lastZ=0
+    way=NaN;askedFace=undefined;aim=yaw;wayRate=bendSide=lastX=lastZ=0
     Object.assign(command,{reversal:null,rebound:0,sideHeld:9,turning:0,bend:0})
   }
   return Object.assign(command,{read,step,predict,curl,reset})

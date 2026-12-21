@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `CMU` | CMU Graphics Lab Motion Capture Database | Free to use and to include in products. The data itself must not be resold, even converted. |
 | `Male1`, `Male2`, `Female1` | Open Motion Project, ACCAD, The Ohio State University | CC BY 3.0 |
+| `100STYLE` | The 100STYLE Dataset, Mason, Starke and Komura, 2022 | CC BY 4.0 |
 | `Kimodo`, and all of `weapons` | Generated with NVIDIA Kimodo or MotionBricks | NVIDIA claims no ownership of the outputs |
 | `MB` | Generated with NVIDIA MotionBricks | NVIDIA claims no ownership of the outputs |
 

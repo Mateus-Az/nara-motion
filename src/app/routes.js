@@ -13,7 +13,7 @@ const bend=(speed,rate)=>t=>{const a=rate(t);return go([Math.sin(a),-Math.cos(a)
 
 // The weapon against a wall: up to it aimed, along it, away.
 const wall={x:0,z:3.8,width:6,depth:.3,height:2.6,base:0}
-const alongWall=steps([1.2,stop],[3.3,go(W,1.1)],[5.6,go(D,.6)],[7.2,go(S,1)])
+const alongWall=steps([1.2,stop],[3.3,go(W,1.1)],[5.6,go(D,1.1)],[7.2,go(S,1)])
 // A heading that goes round 180 degrees in 0.4 s, the way a mouse flick asks it.
 const flick=speed=>t=>t>5?stop:bend(speed,u=>Math.PI*Math.min(1,Math.max(0,u-1.8)/.4))(t)
 

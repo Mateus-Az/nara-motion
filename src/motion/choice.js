@@ -46,9 +46,9 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
       goal,bend:turning,calm,still:goal<.1?clamp((.9-state.speed)/.6,0,1):0,
       kind:context,also:!going&&sighting?library.contextId('aimedTurn'):0,
       steady:fresh>.4&&going&&Math.hypot(x-state.vx,z-state.vz)<.2*goal+.1,
-      fresh:fresh===0,astray,spent,
+      fresh:fresh===0,astray,spent,toward:wrap(Math.atan2(x,z)-state.yaw),
       without:(state.speed>.7?reserved.turnOnTheSpot:0)|(reversal||!going||Math.abs(wrap(facing-state.yaw))>2?0:reserved.turnAbout)
-        |(going?0:reserved.slowDown)|(command.sideHeld>.6?reserved.zigzag:0),
+        |(going?0:reserved.slowDown)|(command.sideHeld>.6?reserved.zigzag:0)|(state.vx*x+state.vz*z<-.1*goal?0:reserved.changeSide),
     })
     if(reversal&&best>=0&&library.pivot[best]&&!library.pivot[i])best=library.entry(best,state.yaw,Math.atan2(x,z))
     cut(i,best)
@@ -81,7 +81,7 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     const [side,ahead,bend]=choice.usual=[0,1,2].map(k=>library.usually[at*3+k])
     const course=choice.course=wrap(Math.atan2(command.x,command.z)-state.yaw-Math.atan2(side,ahead))
     // A whole take is played as it is. Only a new command, or one it cannot serve, ends it.
-    astray=Math.abs(course)>.7||Math.abs(turning-bend)>library.bends(goal)||Math.abs(goal/Math.max(.1,Math.hypot(side,ahead))-1)>.2
+    astray=Math.abs(course)>.7||Math.abs(turning-bend)>library.bends(goal)||Math.abs(goal/Math.max(.1,Math.hypot(side,ahead))-1)>(library.sideways[at]?.35:.2)
     misfit=astray?changed||reversal?1:misfit+dt:0
     const follow=choice.follow=!acting&&library.whole[at]&&going&&!changed&&!reversal&&misfit<.3&&!sighted
     const contact=down(at,0)+2*down(at,1),landed=(contact&~choice.contact)>0;choice.contact=contact
@@ -168,6 +168,7 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     const wanted=arc?arc.playback(i,own)
       :slowDown.active?1
       :sight&&state.speed<.4&&!going?1+clamp(Math.abs(sight)-.4,0,.6)
+      :goal>.3&&library.whole[i]&&library.sideways[i]?clamp(goal/Math.hypot(side,ahead),.8,1.35)
       :goal>.1&&choice.follow?clamp(goal/Math.hypot(side,ahead),.95,1.05)
       :goal>.1&&own>.6&&now>.6?clamp(now/own,.88,low?1.45:1.22):1
     // A cut into a curved take can change the rate twice in three frames.
