@@ -1,0 +1,22 @@
+Nara Motion
+Source code: Apache License 2.0, see LICENSE.
+Motion data in data/: NOT covered by the Apache license. Each source keeps its own terms, below and in data/README.md.
+
+CMU Graphics Lab Motion Capture Database, http://mocap.cs.cmu.edu
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+Changes: trimmed, mirrored, filtered, retargeted to this project's skeleton, resampled to 60 Hz.
+
+Open Motion Project by ACCAD / The Ohio State University
+https://accad.osu.edu/research/motion-lab/mocap-system-and-data
+Licensed under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+Changes: trimmed, mirrored, filtered, retargeted to this project's skeleton, resampled to 60 Hz.
+
+Generated motion: NVIDIA Kimodo and NVIDIA MotionBricks
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License / NVIDIA Open Model Agreement.
+NVIDIA does not claim ownership of the outputs. No model, weight or skeleton file of NVIDIA is distributed here.
+Kimodo's text encoder is built with Meta Llama 3.
+Some generated takes follow the timing or key poses of takes from the two databases above.
+
+three.js, https://threejs.org
+Copyright three.js authors. MIT License. Installed from npm, not included in this repository.

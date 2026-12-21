@@ -1,0 +1,135 @@
+/* The panels have the tone of the haze behind the floor, so the picture has no
+   frame. Colour is kept for left and right, the same two as on the body. */
+:root{
+  color-scheme:dark;
+  --panel:#1f201f; --raised:#2d2e2c; --line:#3b3c39;
+  --text:#dcdad2; --quiet:#a3a39b; --bone:#e6e2d6;
+  --left:#8fb0c2; --right:#cfa283;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{
+  height:100vh;height:100dvh;overflow:hidden;
+  display:grid;grid-template:"head main" auto "begin main" auto "list main" 1fr / 252px minmax(0,1fr);
+  background:var(--panel);color:var(--text);
+  font:14px/1.4 system-ui,sans-serif;
+}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;border-radius:4px;padding:5px 9px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--bone);outline-offset:1px}
+canvas:focus-visible{outline:0}
+.loading [inert]{opacity:.35}
+
+/* Left column: what to watch, or how to play. */
+#head{grid-area:head;display:flex;align-items:center;justify-content:space-between;padding:12px 12px 10px 18px}
+h1{font-size:15px;font-weight:600;letter-spacing:.01em}
+#begin{grid-area:begin;padding:0 12px 12px}
+#control{width:100%;padding:10px;background:var(--bone);color:#1b1c1b;font-size:15px;font-weight:600}
+#control:hover{background:#fff}
+.driving #control{background:var(--raised);color:var(--text)}
+.driving #control:hover{background:#3a3b38}
+#needs{display:none;color:var(--quiet);font-size:13px}
+#browse{grid-area:list;min-height:0;display:flex;flex-direction:column}
+#filter{
+  margin:0 12px 8px;padding:6px 9px;
+  background:#171817;border:1px solid var(--line);border-radius:4px;
+}
+#filter::placeholder{color:var(--quiet);opacity:1}
+#routes{overflow-y:auto;padding:0 12px 16px;scrollbar-width:thin;scrollbar-color:#4a4b48 transparent}
+#routes h2{position:sticky;top:0;padding:8px 6px 3px;background:var(--panel);color:var(--quiet);font-size:12px;font-weight:500}
+#routes button{display:block;width:100%;padding:4px 6px;text-align:left;line-height:1.35}
+#routes button:hover{background:#282927}
+#routes button[aria-current=true]{background:var(--raised);color:#fff;box-shadow:inset 2px 0 var(--bone)}
+#none{padding:4px 18px;color:var(--quiet)}
+#keys{grid-area:list;min-height:0;overflow-y:auto;padding:4px 18px 16px;font-size:13px}
+#keys dl{padding:9px 0;border-top:1px solid var(--line)}
+#keys div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:3px 0;align-items:baseline}
+#keys dt{color:var(--quiet)}
+#keys dd{margin:0}
+kbd{
+  display:inline-block;min-width:20px;margin-right:2px;padding:0 5px;
+  font:inherit;font-size:12px;text-align:center;color:var(--bone);background:var(--raised);border-radius:3px;
+}
+
+/* Right column: how to look above, the character, time below. */
+main{grid-area:main;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#tools{display:flex;flex-wrap:wrap;gap:4px 26px;padding:9px 14px 9px 8px}
+.choice{display:flex;gap:1px}
+.choice button{color:var(--quiet);white-space:nowrap}
+.choice button:hover{color:#fff}
+.choice button[aria-pressed=true]{background:var(--raised);color:#fff}
+#stage{position:relative;overflow:hidden;background:#292a29}
+#picture{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#picture:active{cursor:grabbing}
+.loading #picture{visibility:hidden}
+#caption{
+  position:absolute;left:18px;top:14px;right:18px;pointer-events:none;
+  text-shadow:0 0 3px #1f201f,0 0 8px #1f201f; /* a wall may stand behind the words */
+}
+#title{font-size:25px;font-weight:500;line-height:1.2;letter-spacing:-.01em;color:#f3f1ea;text-wrap:balance}
+#reading{display:flex;flex-direction:column;margin-top:6px;color:#b9b9b0;font-variant-numeric:tabular-nums}
+#pace{color:var(--text);font-size:17px}
+#state{color:var(--text)}
+#take,#rate{
+  position:absolute;bottom:10px;color:#c3c3ba;font-size:12px;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 3px #1f201f;pointer-events:none;
+}
+#take{left:18px}
+#rate{right:14px}
+#rate.slow{color:var(--text)}
+#names{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#names span{
+  position:absolute;padding:3px 6px;transform:translate(14px,-50%);
+  background:#1f201fe0;border-radius:3px;color:var(--bone);font-size:12px;line-height:1;white-space:nowrap;
+}
+#names [data-at=before]{transform:translate(calc(-100% - 14px),-50%)}
+#names [data-at=middle]{transform:translate(-50%,-50%)}
+.left,#names .left{color:var(--left)}
+.right,#names .right{color:var(--right)}
+
+footer{padding:8px 14px 10px}
+#strip{display:grid;grid-template:14px 11px 11px / 16px 1fr;font-size:11px;line-height:11px}
+#strip .left{grid-area:2/1}
+#strip .right{grid-area:3/1}
+#footfall{grid-area:1/2/4/3;width:100%;height:38px;display:block}
+#transport{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.icon{display:grid;place-items:center;width:34px;height:32px;padding:0}
+.icon:not(:disabled):hover{background:var(--raised)}
+.icon svg{width:16px;height:16px;fill:currentColor}
+#play{background:var(--raised)}
+#play[data-playing=true] .go,#play[data-playing=false] .hold{display:none}
+#clock{min-width:112px;margin:0 14px 0 10px;font-variant-numeric:tabular-nums}
+#after{margin-left:auto}
+.driving #after{visibility:hidden}
+
+@media (prefers-reduced-motion:no-preference){
+  button{transition:background-color .12s,color .12s}
+  #keys:not([hidden]),#browse:not([hidden]){animation:swap .16s ease-out}
+  @keyframes swap{from{opacity:0}}
+}
+
+/* Short windows keep the keys in view without scrolling. */
+@media (max-height:760px){#keys div{padding:1.5px 0}#keys dl{padding:6px 0}}
+
+@media (pointer:coarse){#needs{display:block;margin-top:8px}}
+@media (max-width:760px){
+  body{grid-template:"head" auto "main" minmax(0,1fr) "begin" auto "list" 31dvh / minmax(0,1fr)}
+  #head{padding:8px 8px 4px 14px}
+  #control{display:none}
+  .driving #control{display:block}
+  #needs{display:block;margin:0;padding:4px 2px 0}
+  #tools{gap:2px 14px;padding:2px 6px 6px}
+  #tools button{padding:7px 6px;font-size:13px}
+  /* The words get a strip of their own above her. */
+  #caption{left:14px;top:8px;text-shadow:none}
+  #title{font-size:19px}
+  #reading{flex-direction:row;align-items:baseline;gap:12px;margin:0;font-size:13px}
+  #pace{font-size:14px}
+  #take{display:none}
+  #picture,#names{inset:58px 0 0;height:calc(100% - 58px)}
+  footer{padding:6px 10px 2px}
+  #clock{margin:0 6px}
+  #speed button{padding:5px 6px}
+  #routes button{padding:7px 6px}
+}

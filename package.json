@@ -1,0 +1,26 @@
+{
+  "name": "nara-motion",
+  "version": "0.1.0",
+  "description": "Motion-matched third-person character movement for the browser, built on three.js",
+  "keywords": [
+    "motion-matching",
+    "character-animation",
+    "locomotion",
+    "inverse-kinematics",
+    "three.js",
+    "webgl"
+  ],
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  }
+}

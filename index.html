@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nara Motion</title>
+<meta name="description" content="A motion-matched character in the browser: watch scripted routes or take control.">
+<!-- Two footprints, one after the other. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23292a29'/%3E%3Cg fill='%238fb0c2'%3E%3Cellipse cx='11' cy='15' rx='3.6' ry='5'/%3E%3Cellipse cx='11.6' cy='24' rx='2.5' ry='2.8'/%3E%3C/g%3E%3Cg fill='%23cfa283'%3E%3Cellipse cx='21' cy='8.5' rx='3.6' ry='5'/%3E%3Cellipse cx='20.4' cy='17.5' rx='2.5' ry='2.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="./src/app/style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body class="loading">
+
+<header id="head" inert>
+  <h1 data-say="page.title">Nara Motion</h1>
+  <div id="language" class="choice" role="group" data-name="language.pick">
+    <button data-value="en" lang="en" aria-label="English">EN</button>
+    <button data-value="pt" lang="pt-BR" aria-label="Português">PT</button>
+  </div>
+</header>
+
+<div id="begin" inert>
+  <button id="control" data-say="control.start">Take control</button>
+  <p id="needs" data-say="control.needs">Taking control needs a keyboard and a mouse.</p>
+</div>
+
+<nav id="browse" data-name="routes.title" inert>
+  <input id="filter" type="search" data-name="routes.filter" autocomplete="off" spellcheck="false">
+  <div id="routes"></div>
+  <p id="none" data-say="routes.none" role="status" hidden></p>
+</nav>
+
+<section id="keys" data-name="control.keys" hidden>
+  <dl>
+    <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd data-say="keys.move"></dd></div>
+    <div><dt><kbd>Shift</kbd></dt><dd data-say="keys.run"></dd></div>
+    <div><dt><kbd>Alt</kbd></dt><dd data-say="keys.walk"></dd></div>
+    <div><dt><kbd>C</kbd></dt><dd data-say="keys.crouch"></dd></div>
+  </dl>
+  <dl>
+    <div><dt><kbd data-say="key.space"></kbd></dt><dd data-say="keys.jump"></dd></div>
+    <div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd data-say="keys.evade"></dd></div>
+    <div><dt><kbd>S</kbd>+<kbd>Q</kbd></dt><dd data-say="keys.back"></dd></div>
+    <div><dt><kbd>V</kbd></dt><dd data-say="keys.slide"></dd></div>
+  </dl>
+  <dl>
+    <div><dt><kbd>1</kbd><kbd>2</kbd></dt><dd data-say="keys.weapons"></dd></div>
+    <div><dt data-say="key.right"></dt><dd data-say="keys.aim"></dd></div>
+    <div><dt data-say="key.left"></dt><dd data-say="keys.fire"></dd></div>
+    <div><dt><kbd>R</kbd></dt><dd data-say="keys.reload"></dd></div>
+  </dl>
+  <dl>
+    <div><dt data-say="key.drag"></dt><dd data-say="keys.camera"></dd></div>
+    <div><dt data-say="key.wheel"></dt><dd data-say="keys.zoom"></dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd data-say="keys.leave"></dd></div>
+  </dl>
+</section>
+
+<main>
+  <div id="tools" inert>
+    <div id="camera" class="choice" role="group" data-name="camera.title">
+      <button data-value="quarter" data-name="camera.quarter.long">¾</button>
+      <button data-value="side" data-say="camera.side"></button>
+      <button data-value="back" data-say="camera.back"></button>
+      <button data-value="front" data-say="camera.front"></button>
+      <button data-value="feet" data-say="camera.feet"></button>
+    </div>
+    <div id="body" class="choice" role="group" data-name="body.title">
+      <button data-value="mannequin" data-say="body.mannequin"></button>
+      <button data-value="suit" data-say="body.suit"></button>
+    </div>
+    <div id="show" class="choice" role="group" data-name="show.title">
+      <button data-value="skeleton" data-say="show.skeleton" aria-pressed="false"></button>
+      <button data-value="contacts" data-say="show.contacts" aria-pressed="false"></button>
+      <button data-value="names" data-say="show.names" aria-pressed="false"></button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <canvas id="picture" tabindex="-1" role="img" data-name="page.canvas"></canvas>
+    <div id="names" hidden></div>
+    <div id="caption">
+      <h2 id="title" aria-live="polite" data-say="page.loading">Loading 60 MB of motion…</h2>
+      <p id="reading"><span id="pace"></span><span id="state"></span><span id="feet"></span></p>
+    </div>
+    <p id="take"></p>
+    <p id="rate"></p>
+  </div>
+
+  <footer inert>
+    <div id="strip" aria-hidden="true">
+      <span class="left" data-say="foot.left"></span><span class="right" data-say="foot.right"></span>
+      <canvas id="footfall"></canvas>
+    </div>
+    <div id="transport">
+      <button id="play" class="icon">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M4 2.5v11l9-5.5z"/><path class="hold" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
+      </button>
+      <button id="restart" class="icon" data-name="play.restart">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h2v11H3zM13 2.5v11L6 8z"/></svg>
+      </button>
+      <button id="step" class="icon" data-name="play.step">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5h2v11h-2zM3 2.5v11L10 8z"/></svg>
+      </button>
+      <output id="clock" aria-live="off"></output>
+      <div id="speed" class="choice" role="group" data-name="play.speed">
+        <button data-value="1">1×</button><button data-value="0.5">½×</button><button data-value="0.25">¼×</button>
+      </div>
+      <div id="after" class="choice" role="group" data-name="play.after">
+        <button data-value="repeat" data-say="play.repeat"></button><button data-value="all" data-say="play.all"></button>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="./src/app/main.js"></script>
+</body>
+</html>
