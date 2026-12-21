@@ -154,8 +154,8 @@ export function createMatcher(library,model,rig){
   // Last, the hands onto the weapon, over what the body ended up doing.
   function grip(dt,armed){
     const {arms,acting,low}=matcher;if(!arms)return
-    // A standing stance cannot use a foot above the hips as ground.
-    if(acting?.vault&&!armed&&!state.contact.left&&!state.contact.right)arms.grip(dt)
+    // A standing stance cannot use a foot above the hips as ground, nor lift hips that are on it.
+    if(acting?.kind===events.slide||acting?.vault&&!armed&&!state.contact.left&&!state.contact.right)arms.grip(dt)
     else if(low||crouch.down)arms.grip(dt,{
       ...state,want:9,feet:null,lowBlend:crouch.blend,lowPlant:crouch.planted,contact:{...state.contact},
     })

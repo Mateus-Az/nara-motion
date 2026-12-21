@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Vector3} from 'three'
 import {createStage} from '../tools/range-of-motion.mjs'
+import {skin} from '../tools/skinning.mjs'
 import {ahead,barrier} from '../src/motion/obstacle.js'
 import {actionKey} from '../src/app/input.js'
 
@@ -128,6 +129,43 @@ test('sliding lowers hip and hand and leans the trunk back',()=>{
     if(hips.y<.42&&pos('Chest').z<hips.z-.05&&Math.min(pos('Middle01L').y,pos('Middle01R').y)<.16)frames++
   }),['slide_run'])
   assert.ok(frames>=10,String(frames))
+})
+
+test('she sits on the floor through a slide and rises over a planted foot, on both sides',()=>{
+  let mesh;rig.model.traverse(o=>{if(o.isSkinnedMesh&&o.visible)mesh=o})
+  const {skinIndex:J,skinWeight:W}=mesh.geometry.attributes,drawn={}
+  // The strongest bone of each point of the skin.
+  const owner=Array.from({length:J.count},(_,i)=>{
+    let k=0;for(let c=1;c<4;c++)if(W.getComponent(i,c)>W.getComponent(i,k))k=c
+    return mesh.skeleton.bones[J.getComponent(i,k)].name
+  })
+  const hand=s=>RegExp('^(Hand|Wrist|(Index|Middle|Ring|Little|Thumb)\\d+)'+s),parts={seat:/^(Hips|Glute|Groin)/,L:hand('L'),R:hand('R')}
+  const groups=Object.entries(parts).map(([name,own])=>[name,owner.flatMap((n,i)=>own.test(n)?[i]:[])])
+  const sides=new Set()
+  for(const [speed,phase] of [[4.6,0],[4.6,20],[2.9,0],[2.9,20]]){
+    m.reset()
+    const run=()=>{m.step(1/60,0,speed);rig.model.parent.updateMatrixWorld(true)}
+    for(let i=0;i<90+phase;i++)run()
+    assert.ok(m.actions.fire('slide'))
+    const {mirror}=m.acting,folded=mirror?'R':'L';sides.add(mirror)
+    let seated=0,rising=false
+    for(let i=0;m.acting;i++){
+      run()
+      const {y}=pos('Hips'),why=`${speed} m/s, ${folded} folded, frame ${i}`
+      if(y<.15){
+        seated++;if(i%3)continue
+        const {pos:p}=skin(mesh,drawn),low={all:Infinity}
+        for(let k=1;k<p.length;k+=3)low.all=Math.min(low.all,p[k])
+        for(const [name,own] of groups)low[name]=own.reduce((least,k)=>Math.min(least,p[k*3+1]),Infinity)
+        assert.ok(low.all>-.01&&low.all<.01&&low.seat<.02&&low[folded]<.015,why+' '+JSON.stringify(low))
+      }else if(seated&&!rising&&y>.165){
+        rising=true
+        assert.ok(m.locks.find(l=>l.s===folded).on,why+': no foot to rise on')
+      }
+    }
+    assert.ok(seated>=40&&rising,`${speed} m/s: seated for ${seated} frames`)
+  }
+  assert.equal(sides.size,2)
 })
 
 test('the hand rests on top while the legs pass over the block',()=>{

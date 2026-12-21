@@ -3,6 +3,10 @@ import {createArmSolver} from './arm-solver.js'
 import {lead} from './free-arms.js'
 import {limb} from './ranges.js'
 import {hz} from './format.js'
+import {events} from './takes.js'
+
+const PALM=.012 // m: the wrist over the floor, the palm flat on it
+const up=new Vector3(0,1,0)
 
 // The platform barrier, in metres. Positive X is the character's left.
 export const barrier={x:0,z:4.95,width:3.2,depth:.38,height:.856,axis:'z',base:0}
@@ -45,21 +49,35 @@ export function planVault(state,wall,start){
   }}
 }
 
-// The hand that bears on the wall during a vault. It runs after the feet are placed.
+// The hand that bears on the wall during a vault, or on the floor behind the hip during a slide.
+// It runs after the feet are placed.
 export function createPlant(rig){
   const B=rig.bones,solvers={L:createArmSolver(B,'L'),R:createArmSolver(B,'R')}
   const {smootherstep:ease}=MathUtils
+  function onWall({sign,centre,wall},frame,k){
+    return {
+      weight:ease(frame,34,54)*(1-ease(frame,56,76)),
+      // Once the wrist unloads, carry the hand forward with the shoulder.
+      point:new Vector3(centre+sign*k*.295,wall.height+.035+.112*ease(frame,55,64),wall.z+(.030+.21*ease(frame,56,69))*sign),
+      orientation:limb(new Vector3(.24*k*sign,.07,sign),new Vector3(-k*sign,0,0),new Quaternion()),
+    }
+  }
+  // The palm goes along with her, the fingers pointing out.
+  function onFloor({x,z,yaw},frame,k){
+    const place=(left,y,ahead)=>new Vector3(left,y,ahead).applyAxisAngle(up,yaw)
+    return {
+      weight:ease(frame,40,53)*(1-ease(frame,97,114)),
+      point:place(.4*k,PALM,-.28).add(new Vector3(x,0,z)),
+      orientation:limb(place(k,0,-.15),place(.15*k,0,1),new Quaternion()),
+    }
+  }
   return (m,dt)=>{
     rig.plant=null
     const e=m.acting,v=e?.vault
-    if(!v||m.arms&&m.arms.state.phase!=='away')return
+    if(!v&&e?.kind!==events.slide||m.arms&&m.arms.state.phase!=='away')return
     const frame=m.cursor-e.base,side=e.mirror?'R':'L',k=e.mirror?-1:1
-    const weight=ease(frame,34,54)*(1-ease(frame,56,76))
+    const {weight,point,orientation}=v?onWall(v,frame,k):onFloor(m.state,frame,k)
     if(!weight)return
-    const {sign,centre,wall}=v
-    // Once the wrist unloads, carry the hand forward with the shoulder.
-    const point=new Vector3(centre+sign*k*.295,wall.height+.035+.112*ease(frame,55,64),wall.z+(.030+.21*ease(frame,56,69))*sign)
-    const orientation=limb(new Vector3(.24*k*sign,.07,sign),new Vector3(-k*sign,0,0),new Quaternion())
     const solver=solvers[side]
     if(!e.planted){solver.rest();e.planted=true}
     solver.loose()

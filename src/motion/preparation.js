@@ -43,14 +43,15 @@ const {smootherstep:ease}=MathUtils,D=Math.PI/180
 const index=Object.fromEntries(bones.map(([name],i)=>[name,i*4]))
 const rot=(x=0,y=0,z=0)=>new Quaternion().setFromEuler(new Euler(x*D,y*D,z*D,'ZXY'))
 const down=rot(0,0,180)
+const SEAT=.14 // m: the hips over the floor when the final skin of pelvis and folded thigh lies on it
 const pulse=(i,a,b,c,d)=>ease(i,a,b)*(1-ease(i,c,d))
 // Angles in degrees, time in frames of the original 60 Hz takes. The
 // mirrored side uses the same poses with the lateral angles reversed.
 function shape(data,row,name,i,{push,contact}){
   const r=row*width,k=mirrored(name)?-1:1,lead=k===1?'L':'R',other=k===1?'R':'L'
   const joint=(n,q,t)=>new Quaternion().fromArray(data,r+index[n]).slerp(q,t).toArray(data,r+index[n])
-  const leg=(s,angle,bend,ankle,side,t)=>{
-    joint('Thigh'+s,rot(-angle,0,side).multiply(down),t)
+  const leg=(s,angle,bend,ankle,side,t,roll=0)=>{
+    joint('Thigh'+s,rot(-angle,0,side).multiply(down).multiply(rot(0,roll)),t)
     joint('Shin'+s,rot(-bend),t)
     joint('Foot'+s,down.clone().multiply(rot(ankle)),t)
   }
@@ -99,16 +100,24 @@ function shape(data,row,name,i,{push,contact}){
     }
   }
   if(name.includes('slide')){
-    const t=pulse(i,31,51,99,119),load=ease(i,48,102)
-    data[r+body+1]+=.025*pulse(i,84,99,109,116)-.045*t
-    joint('Hips',rot(-39,0,-4*k),t)
-    joint('Spine',rot(6,0,-9*k),t)
-    joint('Chest',rot(13,0,-7*k),t)
-    // Fold one knee under the trunk and trail the hand by that hip.
-    const rear=pulse(i,19,39,102,124)
-    leg(lead,92-31*load,102+34*load,-19,12*k,rear)
-    leg(other,54-9*load,31-16*load,37,-4*k,pulse(i,36,55,96,117))
-    arm(lead,.13,-1,-.12-.65*load,12,t)
+    // The performer squats. Here she sits: the folded thigh and the side of the pelvis on the floor,
+    // the other heel ahead, a palm behind the hip (see createPlant in obstacle.js).
+    const seat=pulse(i,38,59,99,122),load=ease(i,48,102)
+    data[r+body+1]+=(SEAT-data[r+body+1])*seat
+    joint('Hips',rot(-36,0,-22*k),seat)
+    joint('Spine',rot(8,0,10*k),seat)
+    joint('Chest',rot(15,0,8*k),seat)
+    // The knee goes up first, then out to the side and down.
+    const fold=pulse(i,36,58,90,101),rear=pulse(i,19,39,101,122)
+    leg(lead,92-14*pulse(i,34,54,82,95),102-6*fold,-19,(12+13*fold)*k,rear,-60*fold*k)
+    leg(other,60,24,15,-4*k,pulse(i,36,57,96,117))
+    // Pelvis and thighs are tilted: the ankles bring both soles level before they bear.
+    joint('Foot'+other,down.clone().multiply(rot(15+17*pulse(i,96,102,109,117),0,20*k)),pulse(i,36,57,109,117))
+    joint('Foot'+lead,down.clone().multiply(rot(12,0,20*k)),pulse(i,86,95,101,107))
+    // Up again over the folded foot, then over the one in front.
+    if(i>=102&&i<113)data[r+body+(lead==='L'?6:7)]=1
+    if(i>=104&&i<119)data[r+body+(other==='L'?6:7)]=1
+    arm(lead,.85,-1,-.81,20,pulse(i,40,56,99,113))
     arm(lead,.32,-1,-.32,66,pulse(i,95,115,125,145)*.73)
     arm(other,.3,-.86,.32,51,pulse(i,102,115,121,137)*.77)
     arm(other,.38,-.28-.82*load,.77,26+88*load,pulse(i,27,50,101,129))
