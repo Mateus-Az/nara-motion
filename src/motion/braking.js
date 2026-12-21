@@ -36,12 +36,16 @@ export function createBraking(rig,state,was,use){
   const approach=new Vector3(),approachTurn=new Quaternion(),driveFoot=new Vector3(),driveTurn=new Quaternion()
   // The last step of a hard stop, and how far apart the feet are along the way, for the arms.
   let recovery=null,stride=0
+  // Supports taken since a stop began, as a lagged count to 2, and when each foot last touched down.
+  let bite=0,supports=0
+  const touched={L:-1,R:-1},planted={L:false,R:false}
   // From a jog to a run: 0 to 1.
   const running=()=>ease(energy,.56,.7)
 
   function reset(){
     recovery=null;pivot=false;launch=time=2
-    stride=energy=entry=duration=thrust=depth=shift=0
+    stride=energy=entry=duration=thrust=depth=shift=bite=supports=0
+    touched.L=touched.R=-1;planted.L=planted.R=false
   }
 
   // Carries momentum through the penultimate step, and returns the velocity of the root. The planted
@@ -59,6 +63,7 @@ export function createBraking(rig,state,was,use){
       energy=clamp((speed-1.3)/3.3,0,1)
       duration=.26+.25*energy
       force.copy(was).normalize().negate()
+      supports=bite=0;touched.L=touched.R=-1
     }
     // A stop that turns out to be a reversal.
     if(!pivot&&time<.15&&request>1&&force.x*x+force.z*z>.8*request){pivot=true;time=0;entry=speed}
@@ -114,7 +119,11 @@ export function createBraking(rig,state,was,use){
     // At a cut the incoming pose can hide almost the entire braking step.
     // Supply just the lean still missing, with the captured step underneath.
     const strength=1-use.aimed
-    const load=strength*(pivot?ease(time,0,duration*.84)*(1-ease(t,.91,1.23)):ease(time,.035,.31)*(1-ease(time,.43,.83)))
+    // A stop leans back only as the braking feet take the weight.
+    bite+=(Math.min(2,supports)/2-bite)*lag(dt,.07)
+    const run=ease(energy,.2,.5)
+    const load=strength*(pivot?ease(time,0,duration*.84)*(1-ease(t,.91,1.23))
+      :run*bite*(1-ease(time,.7,1.1))+(1-run)*ease(time,.035,.31)*(1-ease(time,.43,.83)))
     const line=trunk(),lean=Math.atan2(line.dot(force),line.y)
     // On a hard stop the loaded legs already supply some of the braking angle.
     // Keep the clearance a jog has between the swinging hand and thigh.
@@ -212,6 +221,10 @@ export function createBraking(rig,state,was,use){
   // don't follow it down, and the two knees keep their own captured directions.
   function plant(locks){
     recover(locks)
+    for(const l of locks){
+      if(l.on&&!planted[l.s]){touched[l.s]=time;if(!pivot&&time<1.1)supports++}
+      planted[l.s]=l.on
+    }
     const move=d=>B.Hips.position.add(d.applyQuaternion(B.Hips.parent.getWorldQuaternion(parent).invert()))
     if(launch<.5){
       const load=(1-use.aimed)*ease(launch,0,.145)*(1-ease(launch,.16,.48))
@@ -295,9 +308,17 @@ export function createBraking(rig,state,was,use){
         *l.sink**(2-ease(energy,.45,1))*(1-ease(back,-.085,.15))
       if(load){
         turn.setFromAxisAngle(up,l.yaw)
-        q.slerp(turn,load)
         const flat=from.copy(sole[2]).applyQuaternion(turn).negate().add(l.at).setY(.121)
+        // A foot ahead lands on its heel and lets the ball down about it.
+        const strike=energy*ease(energy,.2,.5)*(1-ease(back,-.12,0))*(1-ease(time-touched[l.s],0,.11))
+        if(strike){
+          const heel=other.copy(sole[0]).applyQuaternion(turn).add(flat)
+          turn.multiply(world.setFromAxisAngle(axis.set(1,0,0),-17*R*strike))
+          flat.copy(sole[0]).applyQuaternion(turn).negate().add(heel)
+        }
+        q.slerp(turn,load)
         l.goal.lerp(flat,load)
+        if(strike)l.goal.y-=Math.max(0,other.copy(sole[0]).applyQuaternion(q).add(l.goal).y-.004)*strike
       }
     }
     const r=recovery;if(l!==r?.rear)return
