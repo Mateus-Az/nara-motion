@@ -3,6 +3,7 @@
 import {Matrix4,Quaternion,Vector3} from 'three'
 import {reach} from './format.js'
 import {clamp,lag} from './maths.js'
+import {update} from './joints.js'
 
 const FOLD=140*Math.PI/180 // rad: the deepest knee
 const ANKLE_SIDE=.38,ANKLE_UP=.47 // rad: how far an ankle folds before the sole tips over the ball
@@ -15,13 +16,12 @@ export function createLegs({rig,state,command,weight,crouch}){
   const longest=own=>Math.max(whole*.975,Math.min(own,whole*.996))
   const up=new Vector3(0,1,0),across=new Vector3(1,0,0)
   const hip=new Vector3(),knee=new Vector3(),ankle=new Vector3(),line=new Vector3(),pole=new Vector3(),lower=new Vector3()
-  const x=new Vector3(),y=new Vector3(),z=new Vector3(),ball=new Vector3(),at=new Vector3()
-  const a=new Quaternion(),q=new Quaternion(),parent=new Quaternion(),boot=new Quaternion(),m=new Matrix4()
+  const hinge=new Vector3(),x=new Vector3(),y=new Vector3(),z=new Vector3(),ball=new Vector3(),at=new Vector3()
+  const a=new Quaternion(),qT=new Quaternion(),qS=new Quaternion(),parent=new Quaternion(),boot=new Quaternion(),m=new Matrix4()
   // One hinge for both bones. A well bent shin passes the pole itself.
-  function orient(bone,dir,hinge){
-    y.copy(dir).normalize();x.copy(hinge);z.crossVectors(x,y)
-    q.setFromRotationMatrix(m.makeBasis(x,y,z));bone.parent.getWorldQuaternion(parent)
-    bone.quaternion.copy(parent.invert()).multiply(q);bone.updateMatrixWorld(true)
+  function basis(dir,axis,out){
+    y.copy(dir).normalize();x.copy(axis);z.crossVectors(x,y)
+    return out.setFromRotationMatrix(m.makeBasis(x,y,z))
   }
 
   // Rolls the boot on the floor and leaves its orientation in `boot`.
@@ -33,7 +33,8 @@ export function createLegs({rig,state,command,weight,crouch}){
       .premultiply(a.setFromAxisAngle(up,l.twist))
     l.goal.copy(pivot).applyQuaternion(l.flat).negate().add(ball);boot.copy(l.flat)
     // Out of reach, the heel comes up over the planted ball. The foot never hangs in the air.
-    T.getWorldPosition(hip);F.getWorldPosition(ankle);const far=longest(ankle.distanceTo(hip))
+    hip.setFromMatrixPosition(T.matrixWorld);ankle.setFromMatrixPosition(F.matrixWorld)
+    const far=longest(ankle.distanceTo(hip))
     ball.copy(pivot).applyQuaternion(boot).add(l.goal);x.set(1,0,0).applyQuaternion(boot)
     const raised=angle=>at.copy(pivot).applyQuaternion(a.setFromAxisAngle(x,angle).multiply(l.flat)).negate().add(ball)
     let heel=0
@@ -48,10 +49,10 @@ export function createLegs({rig,state,command,weight,crouch}){
   }
 
   // Where the knee points: as captured, or straight ahead of a leg too straight to tell.
-  function aimKnee(l,T,S,F){
-    S.getWorldPosition(knee);T.getWorldPosition(hip);F.getWorldPosition(ankle)
+  function aimKnee(l,T,S){
+    knee.setFromMatrixPosition(S.matrixWorld)
     line.copy(ankle).sub(hip).normalize();pole.copy(knee).sub(hip);pole.addScaledVector(line,-pole.dot(line))
-    T.getWorldQuaternion(a);at.set(0,0,1).applyQuaternion(a)
+    a.setFromRotationMatrix(T.matrixWorld);at.set(0,0,1).applyQuaternion(a)
     const bent=clamp((pole.dot(at)-.02)/.05,0,1)
     pole.normalize().multiplyScalar(bent).addScaledVector(at,1-bent)
     // Guide the knee before the ankle limits and the solve.
@@ -66,9 +67,10 @@ export function createLegs({rig,state,command,weight,crouch}){
     roll(l,dt,pivot,tip,T,F)
     weight.place(l,boot,sole) // after the boot has rolled and before the limits of the ankle
     l.goal.y+=l.arc??0 // the arc of a closing step, once the brake has set the sole down
-    aimKnee(l,T,S,F)
+    aimKnee(l,T,S)
     // At entry the leg was carrying the shooting stance, not the idle take.
     const own=crouch.sourceLength(l.s,ankle.distanceTo(hip))
+    parent.setFromRotationMatrix(T.parent.matrixWorld).invert()
     for(let pass=0;pass<2;pass++){
       // Leave some flexion for the sideways load in a fast bend. Ease into
       // extension before the knee snaps straight.
@@ -83,9 +85,11 @@ export function createLegs({rig,state,command,weight,crouch}){
       const g=clamp((thigh*thigh+d*d-shin*shin)/(2*thigh*d),-1,1)
       knee.copy(line).multiplyScalar(thigh*g).addScaledVector(pole,thigh*Math.sqrt(1-g*g))
       lower.copy(line).multiplyScalar(d).sub(knee)
-      const hinge=line.clone().cross(pole).normalize()
-      orient(T,knee,hinge);orient(S,lower,hinge)
-      S.getWorldQuaternion(parent);F.quaternion.copy(parent.invert()).multiply(boot);F.updateMatrixWorld(true)
+      hinge.crossVectors(line,pole).normalize()
+      basis(knee,hinge,qT);basis(lower,hinge,qS)
+      T.quaternion.copy(parent).multiply(qT)
+      S.quaternion.copy(qT).invert().multiply(qS)
+      F.quaternion.copy(qS).invert().multiply(boot)
       // An ankle folds only so far, sideways and up: past that the sole tips over the ball, and
       // the leg is solved again. Eased, or a hard onset would jerk the knee as she unloads.
       const side=Math.asin(clamp(z.set(1,0,0).applyQuaternion(boot).dot(lower.normalize()),-1,1))
@@ -97,11 +101,12 @@ export function createLegs({rig,state,command,weight,crouch}){
       boot.multiply(a.setFromAxisAngle(z.set(0,0,1),over)).multiply(a.setFromAxisAngle(z.set(1,0,0),high))
       l.goal.copy(pivot).applyQuaternion(boot).negate().add(ball)
     }
+    update(T)
     // Toes stay flat on the floor while the heel comes up, then follow. Their bend
     // is measured from the bottom of the boot.
     const toe=B['Toe'+l.s];if(!toe)return
     at.set(0,0,1).applyQuaternion(boot);const pitch=Math.asin(clamp(-at.y,-1,1))
-    F.getWorldPosition(ankle);at.copy(sole[2]).applyQuaternion(boot).add(ankle)
+    ankle.setFromMatrixPosition(F.matrixWorld);at.copy(sole[2]).applyQuaternion(boot).add(ankle)
     const bend=clamp(pitch-Math.max(0,at.y)/.08,0,.8)
     l.bend+=(bend-l.bend)*lag(dt,.025);toe.quaternion.setFromAxisAngle(across,-l.bend)
   }

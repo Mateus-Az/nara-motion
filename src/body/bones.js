@@ -6,6 +6,7 @@
 // who owns the shoulder, so nothing here can pop.
 import {Bone,Matrix4,Quaternion,Vector3} from 'three'
 import {lead} from '../motion/limits.js'
+import {update,worldInto} from '../motion/joints.js'
 import {createFingers} from './fingers.js'
 
 const D=180/Math.PI,X=new Vector3(1,0,0),Y=new Vector3(0,1,0),Z=new Vector3(0,0,1),v=(...a)=>new Vector3(...a),Q=()=>new Quaternion()
@@ -171,12 +172,12 @@ export function addBones(rig){
     for(const s of 'LR')B['UpperArm'+s].quaternion.premultiply(undo.copy(B['Clavicle'+s].quaternion).invert())
     // Performers wore no holster: an arm hanging past the thigh, or past the
     // pistol on her right, opens until the hand goes by.
-    B.Hips.updateMatrixWorld(true);hips.copy(B.Hips.matrixWorld).invert()
+    update(B.Hips);hips.copy(B.Hips.matrixWorld).invert()
     for(const [s,k] of [['L',1],['R',-1]]){
       const U=B['UpperArm'+s],drop=hand.setFromMatrixPosition(U.matrixWorld).applyMatrix4(hips).y
       hand.setFromMatrixPosition(B['Middle01'+s].matrixWorld).applyMatrix4(hips)
       const push=.015*Math.log1p(Math.exp((clear[s]-k*hand.x)/.015))*rise(-hand.y,-.1,.25)*(1-rise(Math.abs(hand.z),.03,.4))
-      U.parent.getWorldQuaternion(world);B.Hips.getWorldQuaternion(undo).invert().multiply(world)
+      worldInto(U.parent,world);worldInto(B.Hips,undo).invert().multiply(world)
       // A running hand goes by in three frames. The arm opens for it in time and
       // stays open until the next swing, or it would jerk out and back at each one.
       const o=aside[s],goal=push/(drop-hand.y),y=2*Math.LN2/(goal>o.x?.03:.25),j=o.v+(o.x-goal)*y,e=Math.exp(-y*(tick??0))
@@ -194,7 +195,7 @@ export function addBones(rig){
     B.Hips.updateMatrixWorld(true)
   }
   // For an arm that is moved after `drive`.
-  rig.settle=s=>{settles[s]();B['Clavicle'+s].parent.updateMatrixWorld(true)}
+  rig.settle=s=>{settles[s]();B['Armpit'+s].updateMatrixWorld(true);B['Deltoid'+s].updateMatrixWorld(true);B['UpperArm'+s].updateMatrixWorld(true)}
   // The rest pose goes through the same rules, so at rest no skin moves.
   rig.drive()
   for(const b of added){skeleton.bones.push(b);skeleton.boneInverses.push(new Matrix4().copy(b.matrixWorld).invert())}

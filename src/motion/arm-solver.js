@@ -3,7 +3,7 @@
 // rolls about itself, each with its own range (clinical values, degrees).
 import {Quaternion,Vector3} from 'three'
 import {clamp,settle} from './maths.js'
-import {at,world,turnTo} from './joints.js'
+import {at,atInto,world,worldInto,turnTo,update} from './joints.js'
 import {ease,asin,acos,limb,rollOf,shoulderRoll,shoulderReach} from './ranges.js'
 
 const D=180/Math.PI,X=new Vector3(1,0,0),Y=new Vector3(0,1,0),Z=new Vector3(0,0,1),ZERO=new Vector3()
@@ -37,11 +37,13 @@ export function createArmSolver(bones,side){
   // The only place that moves it; the collarbone is laid under it afterwards.
   const swing=d=>[28*rise(acos(-d.y)*D,20,165),13*d.z+9*rise(-d.x*s,-.2,.8)],still=swing(forearmDir())
   function girdle(dir){
-    const [up,ahead]=swing(dir),keep=world(U)
+    const [up,ahead]=swing(dir)
+    worldInto(U,q2)
     tmp.copy(joint).sub(root).applyQuaternion(q3.setFromAxisAngle(Z,s*(up-still[0])/D))
       .applyQuaternion(q3.setFromAxisAngle(Y,-s*(ahead-still[1])/D))
-    U.position.copy(U.parent.worldToLocal(tmp.add(root).add(self.give??ZERO).applyQuaternion(world(C)).add(at(C))))
-    U.updateMatrixWorld(true);turnTo(U,keep)
+    U.position.copy(U.parent.worldToLocal(tmp.add(root).add(self.give??ZERO).applyQuaternion(worldInto(C,q3)).add(atInto(C,tmp2))))
+    U.quaternion.copy(worldInto(U.parent,q3).invert()).multiply(q2).normalize()
+    update(U)
   }
 
   // An arm as its joints: upper arm against the chest, the rest in radians. `loose`: 1 as captured,

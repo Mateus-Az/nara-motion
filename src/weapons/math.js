@@ -14,10 +14,4 @@ export function along(list,x){
 // 0 at both ends, 1 in the middle.
 export const hump=x=>Math.sin(Math.PI*clamp(x,0,1))**2
 
-export const at=bone=>bone.getWorldPosition(v()),facing=bone=>bone.getWorldQuaternion(q())
-const inverse=q()
-export function turnTo(bone,world){
-  bone.parent.getWorldQuaternion(inverse).invert()
-  bone.quaternion.copy(inverse).multiply(world)
-  bone.updateMatrixWorld(true)
-}
+export {at,world as facing,turnTo} from '../motion/joints.js'

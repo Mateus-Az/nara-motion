@@ -15,6 +15,10 @@ export function settle(s,goal,half,dt){
 // The same spring on a vector, towards zero: an offset fades from its own value
 // and velocity, so neither the pose nor its speed steps when the source changes.
 export function fade(x,v,half,dt){
+  if(!(x.x||x.y||x.z||v.x||v.y||v.z))return
   const y=2*Math.LN2/half,e=Math.exp(-y*dt)
-  for(const k of ['x','y','z']){const j=v[k]+x[k]*y;x[k]=e*(x[k]+j*dt);v[k]=e*(v[k]-j*y*dt)}
+  const jx=v.x+x.x*y,jy=v.y+x.y*y,jz=v.z+x.z*y
+  x.x=e*(x.x+jx*dt);v.x=e*(v.x-jx*y*dt)
+  x.y=e*(x.y+jy*dt);v.y=e*(v.y-jy*y*dt)
+  x.z=e*(x.z+jz*dt);v.z=e*(v.z-jz*y*dt)
 }

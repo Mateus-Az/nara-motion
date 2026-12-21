@@ -7,6 +7,7 @@ import {named} from './takes.js'
 // Feature groups as [from, to, weight]: feet, their speed, pelvis speed, path and
 // facing ahead. The spread within a group is divided out, so each weighs as one.
 const groups=[[0,3,.75],[3,6,.75],[6,9,1],[9,12,1],[12,15,1],[15,21,2.4],[21,27,1.5]]
+const CHUNK=32
 
 export function createSearch(rows){
   const {data,ranges,n,begin,end,period,last,feature,tag,contexts,rest,crouchedStill,sideways,
@@ -23,6 +24,53 @@ export function createSearch(rows){
   }
   const scaled=feature.map((x,i)=>(x-centre[i%featureCount])*gain[i%featureCount])
   const normalise=query=>{for(let k=0;k<featureCount;k++)query[k]=(query[k]-centre[k])*gain[k]}
+
+  // Precomputed per-row speeds used in search filters, and per-chunk bounding boxes
+  // over scaled features so search skips whole stretches that cannot beat the best cost.
+  const usualSpeed=new Float64Array(n),crouchReach=new Float64Array(n)
+  for(let i=0;i<n;i++){
+    if(whole[i])usualSpeed[i]=Math.max(.1,Math.hypot(usually[i*3],usually[i*3+1]))
+    crouchReach[i]=Math.hypot(feature[i*featureCount+17],feature[i*featureCount+18])
+  }
+  const byTag=contexts.map(()=>[]),allChunks=[]
+  for(let i=0;i<n;){
+    const t=tag[i]
+    if(t>=contexts.length||i>=last[i]){i=end[i];continue}
+    const stop=Math.min(end[i],last[i])
+    const a=begin[i],e=end[i],sw=sideways[i],wh=whole[i],per=period[i],lg=long[i],res=reserve[i],piv=pivot[i],cs=crouchedStill[i]
+    for(let from=i;from<stop;from+=CHUNK){
+      const to=Math.min(stop,from+CHUNK)
+      let hasRest=0,allRest=1,minBrevity=Infinity,minSpeed=Infinity,maxSpeed=0,minBend=Infinity,maxBend=-Infinity,maxReach=0
+      for(let r=from;r<to;r++){
+        if(rest[r])hasRest=1;else allRest=0
+        if(wh){
+          const br=brevity[r],sp=usualSpeed[r],bd=usually[r*3+2]
+          if(br<minBrevity)minBrevity=br
+          if(sp<minSpeed)minSpeed=sp
+          if(sp>maxSpeed)maxSpeed=sp
+          if(bd<minBend)minBend=bd
+          if(bd>maxBend)maxBend=bd
+        }
+        const cr=crouchReach[r];if(cr>maxReach)maxReach=cr
+      }
+      const chunk={
+        from,to,a,end:e,sideways:sw,whole:wh,period:per,long:lg,reserve:res,pivot:piv,crouchedStill:cs,
+        hasRest,allRest,minBrevity,minSpeed,maxSpeed,minBend,maxBend,maxReach,box:allChunks.length*featureCount,
+      }
+      allChunks.push(chunk);byTag[t].push(chunk)
+    }
+    i=e
+  }
+  const boxMin=new Float32Array(allChunks.length*featureCount),boxMax=new Float32Array(allChunks.length*featureCount)
+  for(let ci=0;ci<allChunks.length;ci++){
+    const {from,to,box}=allChunks[ci]
+    for(let k=0;k<featureCount;k++){
+      let lo=Infinity,hi=-Infinity
+      for(let r=from;r<to;r++){const v=scaled[r*featureCount+k];if(v<lo)lo=v;if(v>hi)hi=v}
+      boxMin[box+k]=lo;boxMax[box+k]=hi
+    }
+  }
+
   // Squared distance from a query to a row, given up once it reaches the limit.
   function distance(query,i,limit){
     let s=0;const f=i*featureCount
@@ -46,18 +94,18 @@ export function createSearch(rows){
     const stopping=goal<.5&&current>=0&&!sideways[current]
     // Running and asked to go back: of all reversals prefer the take with braking steps.
     const reversing=goal>2.3&&(pivot[current]||feature[current*featureCount+14]>2&&query[26]<(-.45-centre[26])*gain[26])
+    const maxBend=bends(goal)-.1
     // On a command that stays, a whole take that goes that fast and bends about that much comes
     // before any other, and an endless cycle beats a passage through a take.
-    const serves=i=>Math.abs(goal/Math.max(.1,Math.hypot(usually[i*3],usually[i*3+1]))-1)<.12&&Math.abs(bend-usually[i*3+2])<bends(goal)-.1
+    const serves=i=>Math.abs(goal/usualSpeed[i]-1)<.12&&Math.abs(bend-usually[i*3+2])<maxBend
     const fit=i=>whole[i]&&steady?(serves(i)?.1*brevity[i]*(1+((bend-usually[i*3+2])/.07)**2):3):period[i]||long[i]?1-.6*calm:1+.5*calm
     const factor=i=>(reversing&&pivot[i]?.32:1)*fit(i)*(rest[i]?1:1+still)*(reserve[i]&without?8:1)
     // Crouched, a take must leave room for half a stride, also when she stays in it, and a
     // stationary take that shuffles does not count as a way to go somewhere.
     const suitable=i=>{
-      const f=i*featureCount
       if(tag[i]!==kind||end[i]-i<.85*hz)return false
       if(still>.5)return crouchedStill[i]&&rest[i]
-      return goal<=.2||!crouchedStill[i]&&Math.hypot(feature[f+17],feature[f+18])>.24*goal
+      return goal<=.2||!crouchedStill[i]&&crouchReach[i]>.24*goal
     }
     const allowed=i=>tag[i]===kind||also&&tag[i]===also
     let best=-1,cost=Infinity
@@ -65,18 +113,68 @@ export function createSearch(rows){
     if(current>=0&&(!low||suitable(current))&&allowed(current)&&(period[current]||end[current]-current>.2*hz)){
       const loyalty=spent?4:whole[current]?astray?2:factor(current)*.8:(fresh?1:.25)*factor(current)
       cost=distance(query,current,Infinity)*loyalty-.02;best=current
+      // No row has negative weighted squared distance.
+      if(cost<=0)return {best,cost}
     }
-    let limit=Infinity,lastFactor=0
-    for(let i=0;i<n;i++){
-      if(i>=last[i]||!allowed(i)||sideways[i]&&stopping||low&&!suitable(i))continue
-      // Never back to a moment just played: that freezes the stride in a glide.
-      if(current>=0&&i!==current&&begin[i]===begin[current]&&(!period[i]||long[i])){
-        const l=period[i],d=l?(i-current+1.5*l)%l-.5*l:i-current
-        if(d>-40&&d<13)continue
+    const curBegin=current>=0?begin[current]:-1,minGoal=.24*goal
+    const spLo=goal/1.120001,spHi=goal/.879999,bdLo=bend-maxBend-1e-6,bdHi=bend+maxBend+1e-6
+    const calmLong=1-.6*calm,calmOther=1+.5*calm,nonRest=1+still
+    const scanTags=also&&also!==kind?[kind,also]:[kind]
+    for(let ti=0;ti<scanTags.length;ti++){
+      const list=byTag[scanTags[ti]]
+      for(let ci=0;ci<list.length;ci++){
+        const c=list[ci]
+        if(c.sideways&&stopping)continue
+        let hi=c.to
+        if(low){
+          const maxI=c.end-.85*hz
+          if(c.from>maxI)continue
+          if(hi>maxI+1)hi=Math.floor(maxI)+1
+          while(hi>c.from&&c.end-(hi-1)<.85*hz)hi--
+          if(hi<=c.from)continue
+          if(still>.5){if(!c.crouchedStill||!c.hasRest)continue}
+          else if(goal>.2&&(c.crouchedStill||c.maxReach<=minGoal))continue
+        }
+        const base=(reversing&&c.pivot?.32:1)*(c.reserve&without?8:1)
+        const restMin=c.hasRest?1:nonRest
+        let minFit,constFit=false
+        if(c.whole&&steady){
+          if(goal>0&&c.maxSpeed>spLo&&c.minSpeed<spHi&&c.maxBend>bdLo&&c.minBend<bdHi){
+            const db=bend<c.minBend?c.minBend-bend:bend>c.maxBend?bend-c.maxBend:0
+            minFit=Math.min(3,.1*c.minBrevity*(1+(db/.07)**2))
+          }else{minFit=3;constFit=true}
+        }else{minFit=c.period||c.long?calmLong:calmOther;constFit=true}
+        const gMin=base*minFit*restMin
+        if(cost<Infinity){
+          // Path and facing sit at the top of the feature vector with the largest weights.
+          const lim=cost/gMin+1e-7,b=c.box
+          let lb=0
+          for(let k=featureCount-1;k>=0;k--){
+            const q=query[k],lo=boxMin[b+k]-q
+            if(lo>0){lb+=lo*lo;if(lb>=lim)break}
+            else{const up=q-boxMax[b+k];if(up>0){lb+=up*up;if(lb>=lim)break}}
+          }
+          if(lb>=lim)continue
+        }
+        const sameTake=current>=0&&c.a===curBegin&&(!c.period||c.long)
+        const constG=constFit&&(c.allRest||!c.hasRest)
+        let lastFactor=constG?gMin:0,limit=constG?cost/gMin:Infinity
+        for(let i=c.from;i<hi;i++){
+          if(low){
+            if(still>.5){if(!rest[i])continue}
+            else if(goal>.2&&crouchReach[i]<=minGoal)continue
+          }
+          // Never back to a moment just played: that freezes the stride in a glide.
+          if(sameTake&&i!==current){
+            const l=c.period,d=l?(i-current+1.5*l)%l-.5*l:i-current
+            if(d>-40&&d<13)continue
+          }
+          const g=constG?lastFactor:base*(constFit?minFit:fit(i))*(rest[i]?1:nonRest)
+          if(g!==lastFactor){lastFactor=g;limit=cost/g}
+          const s=distance(query,i,limit)*g
+          if(s<cost||(s===cost&&i<best)){cost=s;limit=cost/g;best=i}
+        }
       }
-      const g=factor(i);if(g!==lastFactor){lastFactor=g;limit=cost/g}
-      const s=distance(query,i,limit)*g
-      if(s<cost){cost=s;limit=cost/g;best=i}
     }
     return {best,cost}
   }

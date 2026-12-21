@@ -5,6 +5,7 @@
 import {Quaternion,Vector3} from 'three'
 import {rigHeight} from './format.js'
 import {clamp,lag,settle,wrap} from './maths.js'
+import {update,worldInto} from './joints.js'
 
 const G=9.81,MOST=.42 // rad
 const HALF=.15,GIVE=.3 // s: smoothing of the velocity; how much of the lean the waist gives back in a curve
@@ -16,8 +17,8 @@ export function createLean({library,rig,state,sim,command,choice}){
   const lean={tip:0,free:false,share:0,heading:0},tip={x:0,v:0},vx={x:0,v:0},vz={x:0,v:0},back={x:0,v:0};let trunk=0,release=1,course=null,owned=0,hold=0
   // Turns a bone about the direction she faces.
   function roll(bone,angle){
-    bone.parent.getWorldQuaternion(parent);axis.copy(ahead).applyQuaternion(parent.invert())
-    bone.quaternion.premultiply(turn.setFromAxisAngle(axis,angle));bone.updateMatrixWorld(true)
+    worldInto(bone.parent,parent);axis.copy(ahead).applyQuaternion(parent.invert())
+    bone.quaternion.premultiply(turn.setFromAxisAngle(axis,angle));update(bone)
   }
   function wanted(i,arc){
     const {turning,going}=command
@@ -53,7 +54,7 @@ export function createLean({library,rig,state,sim,command,choice}){
     settle(tip,goal,.12,dt);lean.tip=tip.x
     turn.setFromAxisAngle(axis.set(-Math.sin(sight),0,Math.cos(sight)),tip.x)
     Hips.position.y+=rigHeight;Hips.position.applyQuaternion(turn);Hips.position.y-=rigHeight
-    Hips.quaternion.premultiply(turn);Hips.updateMatrixWorld(true)
+    Hips.quaternion.premultiply(turn);update(Hips)
     // She leans from the ankles and gives some of it back at the waist, and the eyes stay level.
     settle(back,library.roll[i]-tip.x,.1,dt)
     ahead.set(Math.sin(state.yaw),0,Math.cos(state.yaw))
