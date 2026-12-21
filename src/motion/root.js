@@ -48,7 +48,7 @@ export function createRoot({library,state,sim,command,choice,locks,weight,crouch
     if(!acting){
       // The first support is the foot left behind by the incoming take.
       const next=Math.min(end[i]-1,i+Math.round(.36*hz))*featureCount,first=feature[next+2]<feature[next+5]?1:-1
-      ;[vx,vz]=weight.brake(dt,command.x,command.z,vx,vz,sim.w,going?turning:command.bend,first)
+      if(!command.faced||!going)[vx,vz]=weight.brake(dt,command.x,command.z,vx,vz,sim.w,going?turning:command.bend,first)
     }
     // Low travel follows the same spring as the prediction, so a change in playback
     // rate cannot multiply the velocity.

@@ -74,7 +74,7 @@ export function createMatcher(library,model,rig){
     const f=play.cursor-i,travel=play.travel(i,f,rate)
     const speed=root.step(dt,i,travel,{acting,wall,frame:acting?play.cursor-acting.base:0})
     state.clip=library.nameAt(i)
-    lean.faced=face!==undefined;lean.free=free&&!state.turning&&speed>.5
+    lean.free=free&&!state.turning&&speed>.5
 
     play.pose(i,f)
     breath.step(dt,i,command.goal)

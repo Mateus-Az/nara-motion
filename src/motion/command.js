@@ -34,7 +34,7 @@ export function createCommand(state,sim){
     turning:0,sideHeld:9,        // rad/s at which it swings, and for how long to that side
     bend:0,from:1,               // turn and speed she had when the direction was let go
     reversal:null,rebound:0,     // a reversal under way, and seconds in which it still shows
-    low:false,
+    low:false,faced:false,       // told which way to face, whatever way she goes
   }
   let way=NaN,wayRate=0,owed=0,rested=0,asked=0,askedFace,aim=0,bendSide=0,lastX=0,lastZ=0
 
@@ -60,7 +60,7 @@ export function createCommand(state,sim){
 
   // Reads the command of this frame. `arc`: a running turn that steers by itself.
   function read(dt,x,z,face,arc,low){
-    command.low=low
+    command.low=low;command.faced=face!==undefined
     if(arc){[x,z]=arc.command;way=NaN;wayRate=owed=0}
     else [x,z,face]=steer(dt,x,z,face)
     state.want=Math.hypot(x,z)
