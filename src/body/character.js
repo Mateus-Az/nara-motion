@@ -14,6 +14,7 @@ import {createActions} from '../motion/actions.js'
 import {width} from '../motion/format.js'
 import {events} from '../motion/action-bank.js'
 import {createPlant} from '../motion/obstacle.js'
+import {createRagdoll} from '../ragdoll/ragdoll.js'
 
 // The boot was one rigid block. A toe bone at the ball lets the sole roll.
 function addToes(rig){
@@ -104,10 +105,12 @@ export function createBuilt(data,ranges){
   // The added bones read the finished pose, so they come after arms and feet.
   // The hand on an obstacle is solved after the feet and before twist bones and fingers.
   const plant=createPlant(rig),hands=createFreeHands(rig,actor,mesh)
+  const ragdoll=matcher.ragdoll=createRagdoll(rig,actor,matcher)
   matcher.step=(dt,...command)=>{
-    step(dt,...command);plant(matcher,dt);rig.drive(dt,!!matcher.arms&&matcher.arms.state.phase!=='away');hands.step(matcher.arms,dt)
+    if(ragdoll.phase)return ragdoll.step(dt)
+    step(dt,...command);plant(matcher,dt);rig.drive(dt,!!matcher.arms&&matcher.arms.state.phase!=='away');hands.step(matcher.arms,dt);ragdoll.watch(dt)
   }
-  matcher.reset=(...place)=>{rig.plant=null;reset(...place);rig.drive();hands.reset();hands.step(matcher.arms,0)}
+  matcher.reset=(...place)=>{ragdoll.forget();rig.plant=null;reset(...place);rig.drive();hands.reset();hands.step(matcher.arms,0)}
   matcher.actions=createActions(library,matcher)
   return {actor,rig,wear,library,matcher}
 }
