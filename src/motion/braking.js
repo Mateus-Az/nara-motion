@@ -39,13 +39,15 @@ export function createBraking(rig,state,was,use){
   // Supports taken since a stop began, as a lagged count to 2, and when each foot last touched down.
   let bite=0,supports=0
   const touched={L:-1,R:-1},planted={L:false,R:false}
+  // The toe of the outside foot of a reversal, so the knee can follow it.
+  const outerToe=new Vector3()
   // From a jog to a run: 0 to 1.
   const running=()=>ease(energy,.56,.7)
 
   function reset(){
     recovery=null;pivot=false;launch=time=2
     stride=energy=entry=duration=thrust=depth=shift=bite=supports=0
-    touched.L=touched.R=-1;planted.L=planted.R=false
+    touched.L=touched.R=-1;planted.L=planted.R=false;outerToe.set(0,0,0)
   }
 
   // Carries momentum through the penultimate step, and returns the velocity of the root. The planted
@@ -280,7 +282,12 @@ export function createBraking(rig,state,was,use){
   // Turns the knee with the unloaded shoe before it plants. Swivelling round the hip-ankle
   // `line` leaves both the mark and the bend of the knee intact.
   function steer(l,pole,line){
-    if(!pivot||l.s===outside)return
+    if(!pivot)return
+    if(l.s===outside){
+      // The knee goes over the toes of the turned foot.
+      if(time<SHAPED)pole.addScaledVector(to.copy(outerToe).addScaledVector(line,-outerToe.dot(line)),.6)
+      return
+    }
     const t=time-duration
     const swing=running()*ease(t,-.045,.11)*(1-ease(t,.11,.28))
     if(swing)pole.applyAxisAngle(line,(outside==='L'?1:-1)*.4*swing)
@@ -339,7 +346,7 @@ export function createBraking(rig,state,was,use){
     // The farther heel on entry needs a longer approach as well.
     const land=outer?.18+.11*energy+.04*run:.165+.08*energy-.03*walk+.03*run*ease(takeoff.y,.26,.46)
     const leave=outer?land+.27+(.202-.04*run)*energy:duration-.045*energy
-    const enter=ease(time,0,land),out=ease(time,leave,leave+(outer?.18:.30))
+    const enter=ease(time,0,land),out=ease(time,leave,leave+(outer?.26:.30))
     const load=enter*(1-out)
     // The inside foot comes through for the first push as weight leaves
     // the outside edge. Bring its sole down before the body rises.
@@ -356,13 +363,22 @@ export function createBraking(rig,state,was,use){
       if(outer)target.addScaledVector(force,(.24+1.8*energy)*Math.max(0,1-time/land)**2)
       l.goal.lerp(target,load)
       l.goal.y+=air*(outer?.042+.045*energy-.027*walk:.045-.033*walk)
-      q.slerp(outer?outsideTurn:insideTurn,ease(time,land*.26,land)*(1-out))
+      // The outside foot turns away over a longer span, on its ball, heel first, as the other foot takes the weight.
+      const free=outer?ease(time,leave-.14,leave+.26):out
+      q.slerp(outer?outsideTurn:insideTurn,ease(time,land*.26,land)*(1-free))
       if(outer){
+        const peel=energy*ease(time,leave-.16,leave+.08)*(1-free)
+        if(peel){
+          const ball=other.copy(sole[2]).applyQuaternion(q).add(l.goal)
+          q.multiply(world.setFromAxisAngle(axis.set(1,0,0),28*R*peel))
+          l.goal.copy(sole[2]).applyQuaternion(q).negate().add(ball)
+        }
         l.goal.addScaledVector(axis.crossVectors(force,up),(outside==='L'?1:-1)*.07*(energy+run)*air)
         // Unload the toe before the blended ankle travels back across the floor.
         l.goal.y+=run*(.035*air+.048*4*out*(1-out))
       }else if(time<land&&run)arrive(l,q,land,run)
     }
+    if(outer)outerToe.set(0,0,1).applyQuaternion(q).multiplyScalar(energy*enter*(1-out))
     if(!outer)exitStep(l,q)
   }
 
