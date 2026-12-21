@@ -56,6 +56,7 @@ const atEase={L:[.12,.05,deg(8)],R:[-.12,-.05,deg(-14)]}
 //   where the muzzle is free of the body.
 // both: the part of the route over which the support hand takes hold, from `meet`,
 //   where the weapon comes over the shoulder. off: its way to and from the weapon.
+//   close: how far its palm is from the grip, in metres, as it starts to close and once shut.
 // load: seconds into the reload: cell let go, new one in hand at the belt, under
 //   the well, seated.
 // hold, ready, elbows: place of the weapon from the chest, its turn, and where the
@@ -95,7 +96,7 @@ export const kinds={
     slide:v(0,.047,-.07),slid:.284,pass:rightArm(14,116,-122,137,-10,-41,-16),leave:0,passed:.689,join:.249,clear:.6,
     raise:rightArm(68,82,-99,119,-57),raised:.691,over:.305,
     wall:{hold:v(-.115,.193,.228),ready:turn(deg(-102),deg(55.6),deg(6))},
-    both:[.42,.62],meet:armPose([-.075,.42,.885,.176],53,-58,38,-12),
+    both:[.3,.56],close:[.012,.09],meet:armPose([-.075,.42,.885,.176],53,-58,38,-12),
     // On the back, from the chest.
     rack:[
       v(-.18,.34,-.11),
