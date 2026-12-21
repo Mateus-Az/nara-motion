@@ -189,8 +189,10 @@ export function createArms(rig,actor,data,ranges){
     if(left<=0){arm.rest();arm.loose()}
     if(left<1)arm.toward(k.meet,1-left)
     if(near<1)arm.toward(arm.free,1-near)
-    // Half curled already on its way to the weapon.
-    return phase==='draw'?Math.max(left,.5*smooth(haul,0,.25)):left
+    // Half curled already on its way to the weapon, shut as the palm comes to it.
+    if(!k.close||phase==='ready')return phase==='draw'?Math.max(left,.5*smooth(haul,0,.25)):left
+    const gap=palmOf('L').distanceTo(palm.L.clone().applyQuaternion(hold('L')).add(spot('L')))
+    return Math.max(phase==='draw'?.5*smooth(haul,0,.25):0,1-smooth(gap,...k.close))
   }
   // Read at the palm, so a hand that sits turned on the grip counts too.
   function measure(u,right,left){

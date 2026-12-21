@@ -38,14 +38,17 @@ export function createSequence({takes,mass,stride}){
   s.startReload=()=>{s.reload=1e-4;s.pending=false}
 
   // How far the weapon is between its holder, 0, and both hands, 1. Putting it
-  // away starts once the other hand lets go, and slows down more towards the end.
+  // away starts once the other hand lets go, and slows down more towards the end,
+  // unless the weapon gives its own start, end and ease.
   s.haul=()=>{
     const {draw,stow}=s.weapon()
     if(state.phase==='draw')return clamp((state.t-draw[0])/(draw[2]-draw[0]),0,1)
-    if(state.phase==='stow')return (1-clamp((state.t-.1)/(stow[0]-.1),0,1))**1.3
+    const [put,,,from=.1,to=put,ease=1.3]=stow
+    if(state.phase==='stow')return (1-clamp((state.t-from)/(to-from),0,1))**ease
     return state.phase==='ready'?1:0
   }
-  s.route=()=>along(s.weapon().tempo,s.haul())
+  // Within the ends, and on them exactly: a spline through them may overshoot.
+  s.route=()=>{const x=s.haul();return x<=0||x>=1?x:clamp(along(s.weapon().tempo,x),0,1)}
   // Which gesture, at which moment, the arms are copying.
   s.current=()=>{
     const {takes:own}=s.weapon()
@@ -55,8 +58,8 @@ export function createSequence({takes,mass,stride}){
   }
   // The arm that swings a weapon past her loads the support leg, 0 to 1.
   s.heft=()=>{
-    const {heft,draw,stow}=s.weapon(),{phase,t}=state
-    return heft*(1-stride.pace)*(phase==='draw'?hump((t-.08)/(draw[2]-.08)):phase==='stow'?hump(t/(stow[0]+.25)):0)
+    const {heft,draw,stow,swung=draw[2]}=s.weapon(),{phase,t}=state
+    return heft*(1-stride.pace)*(phase==='draw'?hump((t-.08)/(swung-.08)):phase==='stow'?hump(t/(stow[0]+.25)):0)
   }
 
   function step(dt,k){
