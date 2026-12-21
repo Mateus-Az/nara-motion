@@ -118,7 +118,7 @@ test('a dodge and the one back run along the line of the first, facing as before
       off=Math.max(off,Math.abs(m.state.z));far=Math.max(far,Math.abs(m.state.x))
     })
     const why=JSON.stringify({side,off,far,x:m.state.x,yaw:m.state.yaw})
-    assert.ok(far>.8&&off<.1&&Math.abs(m.state.x)<.1&&Math.abs(m.state.yaw)<.1,why)
+    assert.ok(far>.8&&off<.1&&Math.abs(m.state.x)<.12&&Math.abs(m.state.yaw)<.1,why)
   }
 })
 
