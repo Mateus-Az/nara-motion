@@ -46,7 +46,7 @@ export function createMatcher(library,model,rig){
     const {low}=matcher
     let {acting}=matcher,armed=carrying()
     // An event plays to its exit mark; there the search takes over at once.
-    if(acting&&play.cursor>=acting.end){choice.release(acting.lands);matcher.acting=acting=null;play.held=9;command.fresh=0}
+    if(acting&&play.cursor>=acting.end){choice.release(acting.lands);matcher.acting=acting=null;play.held=9;command.fresh=command.bend=0}
     // In front of a wall leave a step to gather for a vault.
     const wall=acting?.vault?null:beside(matcher.wall,state)
     if(wall&&wall.side*z>0&&Math.abs(wall.z-state.z)<wall.half+1.05)z=0

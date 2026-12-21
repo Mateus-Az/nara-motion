@@ -109,6 +109,18 @@ test('the four dodge routes act once per command',()=>{
   assert.ok(m.state.z<-.5)
 })
 
+test('a dodge and the one back run along the line of the first, facing as before',()=>{
+  const {cmd,...route}=routes.find(c=>c.id==='evade-double')
+  for(const side of [1,-1]){
+    let off=0,far=0
+    play({...route,cmd:t=>{const {dir:[x,y],...more}=cmd(t);return {...more,dir:[side*x,y]}}},()=>{
+      off=Math.max(off,Math.abs(m.state.z));far=Math.max(far,Math.abs(m.state.x))
+    })
+    const why=JSON.stringify({side,off,far,x:m.state.x,yaw:m.state.yaw})
+    assert.ok(far>.8&&off<.1&&Math.abs(m.state.x)<.1&&Math.abs(m.state.yaw)<.1,why)
+  }
+})
+
 test('sliding lowers hip and hand and leans the trunk back',()=>{
   let frames=0
   assert.deepEqual(replay('slide',()=>{

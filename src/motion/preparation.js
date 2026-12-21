@@ -66,7 +66,11 @@ function shape(data,row,name,i,{push,contact}){
     joint('Shin'+foot,rot(-38),pulse(i,23,38,50,63)*.61)
     // Lead with the rib cage, then counterbalance as the other foot arrives.
     const pull=pulse(i,8,24,25,42),settle=pulse(i,31,46,52,71)
+    const at=n=>new Quaternion().fromArray(data,r+index[n]),hips=at('Hips')
     joint('Hips',rot(7,0,-sign*3*pull),pulse(i,15,31,57,79)*.9)
+    // The legs stay where they were under the pelvis, or the planted foot would drag her off her line.
+    const back=at('Hips').invert().multiply(hips)
+    for(const n of ['ThighL','ThighR'])back.clone().multiply(at(n)).toArray(data,r+index[n])
     joint('Spine',rot(10,0,-sign*(16*pull-19*settle)),pulse(i,1,17,53,73))
     joint('Chest',rot(4,sign*11*pull,-sign*(7*pull-7*settle)),pulse(i,1,17,53,73))
     const t=pulse(i,11,31,56,78)
