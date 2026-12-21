@@ -212,7 +212,7 @@ export function createArms(rig,actor,data,ranges){
     for(const arm of [limbs.L,limbs.R,holder,loader])arm.loose()
     if(armed){
       const f=read(dt,body),{k,u}=f,{right,left,shut}=reach(k,u),gun=guns[state.kind]
-      kneel(f.knee);placement.place(dt,P,Q,f,body);moveHead(f)
+      kneel(f.knee);placement.place(dt,P,Q,f,body);oneHand.carry(P,Q,f.chest);moveHead(f)
       const pole=placement.elbow('L',f,body)
       giveWay(f);firingArm(dt,f,right,body)
       closed.R=shut;closed.L=supportArm(dt,f,left,pole)

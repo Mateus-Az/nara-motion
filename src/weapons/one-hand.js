@@ -1,9 +1,9 @@
 // Running with the pistol she carries it in one hand and the other swings as it
 // would empty. It comes back to the gun as she aims, reloads, or slows to a walk.
-import {at,clamp,facing,glide,smooth} from './math.js'
+import {at,clamp,facing,glide,q,smooth,v} from './math.js'
 
-export function createOneHand({B,actor,sequence,stride}){
-  const {state}=sequence
+export function createOneHand({B,actor,mass,sequence,stride}){
+  const {state}=sequence,u=v(),r=q()
   let share=0,alone=false,waited=0,was=0
   // The hand leaves and comes back over 0.3 s, whatever the speed does. It lets go
   // on the speed itself, so within the first strides, while the left foot goes
@@ -23,5 +23,14 @@ export function createOneHand({B,actor,sequence,stride}){
     // A reload asked for on the run starts once the other hand is back on the gun.
     if(sequence.pending&&state.solo<.15&&!sequence.reload)sequence.startReload()
   }
-  return {step,reset(){share=waited=was=0;alone=false}}
+  // The gun hand swings too, opposite the free one and less: forward it rises and
+  // the muzzle comes up. `swing` is the left hand ahead of the right.
+  function carry(P,Q,chest){
+    const k=sequence.weapon().alone,by=state.solo
+    if(!k||by<.001)return
+    const ahead=-mass.state.swing
+    P.add(u.copy(k.swing).multiplyScalar(ahead).add(k.hold).multiplyScalar(by).applyQuaternion(chest))
+    Q.premultiply(r.setFromAxisAngle(u.set(1,0,0).applyQuaternion(chest),-k.tip*ahead*by))
+  }
+  return {step,carry,reset(){share=waited=was=0;alone=false}}
 }

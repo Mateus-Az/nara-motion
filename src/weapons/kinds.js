@@ -116,6 +116,9 @@ export const kinds={
     },
     beat:.237,
     run:{hold:v(-.10,-.15,.22),ready:turn(.3,-.1,0),elbows:v(.6,-.8,.1)},
+    // In one hand on the run: lower and closer, and the share of the free swing
+    // it follows, per metre of it: where it goes, and how far the muzzle tips up.
+    alone:{hold:v(.015,-.035,-.03),swing:v(0,.12,.25),tip:.8},
     load:[.14,.64,1.1,1.24],cant:turn(-.078,.286,.372),lift:.04,feed:scoop(20,50,51),
     rest:{hold:v(-.062,-.187,.274),ready:turn(deg(32),deg(2),deg(12)),elbows:v(.7,-.7,-.1),feet:atEase},
     draw:[.40,1.6,1,1.18],stow:[.70,.95,1.6],off:v(.13,-.04,.02),
