@@ -93,7 +93,7 @@ function createFreeHands(rig,actor,mesh){
 }
 // The parts without the weapons, from the banks already in memory. The takes of
 // the actions are added unless they are there.
-const actionTake=/ acao_/
+const actionTake=/ action_/
 export function createBuilt(data,ranges){
   if(!ranges.some(([name])=>actionTake.test(name)))[data,ranges]=joined([data,ranges],events)
   const {rig,mesh,wear}=createBareRig()

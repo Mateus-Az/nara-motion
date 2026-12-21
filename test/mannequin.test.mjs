@@ -78,17 +78,17 @@ test('bank: the knee straightens in a walk, the arm swings past the body, stride
   const [data,{ranges,count}]=load();assert.equal(data.length,count*width,'the rows do not match format.js')
   const turn=(i,n)=>new Quaternion().fromArray(data,i*width+bones.findIndex(b=>b[0]===n)*4),
     knee=(i,s)=>2*Math.acos(Math.min(1,Math.abs(turn(i,'Shin'+s).w)))*180/Math.PI,at=(i,k)=>data[i*width+first+k]
-  const own=r=>!/espelhado/.test(r[0]),long=ranges.filter(r=>/ longo_| inteira_/.test(r[0])&&own(r)).map(([n,a,b,p])=>[n,a,b,p||b-a,!p])
+  const own=r=>!/mirrored/.test(r[0]),long=ranges.filter(r=>/ long_| whole_/.test(r[0])&&own(r)).map(([n,a,b,p])=>[n,a,b,p||b-a,!p])
   assert.ok(long.length>8)
   for(const [name,a,,p,once] of long){
     // Stride by stride: as many as the stretch has, none equal to the one before.
     const land=[];for(let i=a;i<a+p;i++)if(at(i,6)&&!at(i===a?once?i:a+p-1:i-1,6))land.push(i)
     const strides=land.map((s,k)=>{let d=0,n=0;for(let i=s;i!==(land[k+1]??land[0]+p);i++,n++)d+=at(a+(i-a)%p,4)/60;return [d,n]}).slice(0,
       once?-1:undefined),gap=strides.map((s,k)=>Math.abs(s[0]-strides.at(k-1)[0])),mean=strides.reduce((s,x)=>s+x[0],0)/strides.length
-    assert.ok(strides.length>=(/lento/.test(name)?2:4),`${name}: ${strides.length} strides`)
+    assert.ok(strides.length>=(/slow/.test(name)?2:4),`${name}: ${strides.length} strides`)
     assert.ok(Math.max(...gap)>.01*mean,`${name}: equal strides`)
     for(const [d,n] of strides)assert.ok(Math.abs(d/mean-1)<.4&&n>24&&n<100,`${name}: a stride of ${d} m in ${n} frames`)
-    if(!/ longo_mb_anda14_/.test(name))continue
+    if(!/ long_mb_walk14_/.test(name))continue
     for(const [n,s] of [['left','L'],['right','R']]){
       const load=[],swing=[]
       for(let i=a;i<a+p;i++){

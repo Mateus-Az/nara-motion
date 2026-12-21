@@ -48,22 +48,22 @@ The script:
 `tools/extract.mjs` reads BVH captures and `kimodo.json`, calibrates each performer, retargets every frame to Nara's skeleton (`src/body/rig.js`), filters noise, mirrors eligible takes, and writes the `.bin` and `.json` outputs:
 
 ```sh
-node tools/extract.mjs <input-dir> [mode]
+node tools/extract.mjs <poses|crouch|weapons> <captures folder> [output folder]
 ```
 
-Expected subfolders inside `<input-dir>`:
+Expected subfolders inside the captures folder:
 
 - `cmu/` for CMU BVH files (scaled from CMU units, `0.056444` m, `ZYX` Euler order).
 - `Male1/`, `Male2/`, `Female1/` for ACCAD BVH files (centimetres to metres, `ZXY` Euler order).
 - `kimodo/kimodo.json` for takes produced by `tools/kimodo.py`.
 
-Modes (optional second argument):
+The first argument picks the bank:
 
-- *(omitted)*: extracts locomotion, idle, and steady-gait takes from all available sources and writes `poses.bin` and `poses.json`.
-- `armas`: extracts only weapon gesture takes from `kimodo/kimodo.json` without mirroring and writes `armas.bin` and `armas.json` (used as `data/weapons.bin` and `data/weapons.json`).
-- `agachado`: extracts crouched takes listed in `tools/crouch-takes.json` from `cmu/` and writes `agachado.bin` and `agachado.json` (used as `data/crouch.bin` and `data/crouch.json`).
+- `poses`: locomotion, idle and steady gaits, from all the sources above, into `poses.bin` and `poses.json`.
+- `crouch`: the takes listed in `tools/crouch-takes.json`, from `cmu/`, into `crouch.bin` and `crouch.json`.
+- `weapons`: weapon gestures from `kimodo/kimodo.json`, not mirrored, into `weapons.bin` and `weapons.json`.
 
-Note that `tools/extract.mjs` writes its output files in the `tools/` directory and expects the crouched-take list filename referenced in the script; copy the generated `.bin` and `.json` files into `data/` under their runtime names.
+The output goes to `data/` unless another folder is given. The banks in this repository also hold loops and turns generated with MotionBricks and the one-shot actions, which were prepared separately, so running the tool again does not rebuild them exactly. Write to another folder first and compare.
 
 Processing pipeline inside `tools/extract.mjs`:
 

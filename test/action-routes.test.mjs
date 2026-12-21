@@ -15,32 +15,32 @@ function press(code,speed,held=[],wall=null,z=0){
 
 test('actions load, speed selects them and a reset ends them',()=>{
   assert.ok(m.actions.takes.length>0)
-  assert.equal(press('Space',2.5).kind,'salto_parado')
-  assert.equal(press('Space',2.51).kind,'salto_corre')
+  assert.equal(press('Space',2.5).kind,'jump_stand')
+  assert.equal(press('Space',2.51).kind,'jump_run')
   const running=m.acting
   assert.equal(actionKey('KeyQ',new Set(),m),false)
   assert.equal(m.acting,running)
   assert.equal(press('KeyV',2.5),false)
   assert.equal(m.acting,null)
-  assert.equal(press('KeyV',2.51).kind,'deslize_corre')
+  assert.equal(press('KeyV',2.51).kind,'slide_run')
   assert.equal(press('ControlLeft',4),false)
 })
 
 test('Q and E dodge to opposite sides without a direction key',()=>{
   for(const code of ['KeyQ','KeyE']){
-    assert.equal(press(code,0).kind,'esquiva_lado')
+    assert.equal(press(code,0).kind,'evade_strafe')
     for(let i=0;i<80;i++)m.step(1/60,0,0)
     assert.ok(m.state.x*(code==='KeyQ'?1:-1)>.6)
-    assert.equal(press(code,0,['KeyS']).kind,'esquiva_tras')
+    assert.equal(press(code,0,['KeyS']).kind,'evade_back')
   }
 })
 
 test('Space knows both faces of the block, the distance and the edge',()=>{
   const front=barrier.z-barrier.depth/2
-  assert.equal(press('Space',4,[],barrier,front-1.19).kind,'transpor_muro')
-  assert.equal(press('Space',4,[],barrier,front-1.21).kind,'salto_corre')
-  assert.equal(press('Space',0,[],null,front-.5).kind,'salto_parado')
-  assert.equal(press('Space',0,[],barrier,barrier.z+1).kind,'salto_parado')
+  assert.equal(press('Space',4,[],barrier,front-1.19).kind,'vault_wall')
+  assert.equal(press('Space',4,[],barrier,front-1.21).kind,'jump_run')
+  assert.equal(press('Space',0,[],null,front-.5).kind,'jump_stand')
+  assert.equal(press('Space',0,[],barrier,barrier.z+1).kind,'jump_stand')
   assert.ok(ahead({x:0,z:barrier.z+1,yaw:Math.PI},barrier))
   assert.ok(!ahead({x:barrier.width/2,z:front-1,yaw:0},barrier))
   assert.ok(!ahead({x:0,z:front-.4,yaw:Math.PI/2},barrier))
@@ -60,7 +60,7 @@ function replay(id,each){
 }
 
 test('both jumps gather, fly and absorb the landing',()=>{
-  for(const [id,kind] of [['jump','salto_parado'],['running-jump','salto_corre']]){
+  for(const [id,kind] of [['jump','jump_stand'],['running-jump','jump_run']]){
     const before=[],air=[],land=[]
     assert.deepEqual(replay(id,({marks},i)=>{
       const y=pos('Hips').y
@@ -75,9 +75,9 @@ test('both jumps gather, fly and absorb the landing',()=>{
 })
 
 test('the four dodge routes act once per command',()=>{
-  for(const id of ['evade-left','evade-right'])assert.deepEqual(replay(id),['esquiva_lado'])
-  assert.deepEqual(replay('evade-double'),['esquiva_lado','esquiva_lado'])
-  assert.deepEqual(replay('evade-back'),['esquiva_tras'])
+  for(const id of ['evade-left','evade-right'])assert.deepEqual(replay(id),['evade_strafe'])
+  assert.deepEqual(replay('evade-double'),['evade_strafe','evade_strafe'])
+  assert.deepEqual(replay('evade-back'),['evade_back'])
   assert.ok(m.state.z<-.5)
 })
 
@@ -86,7 +86,7 @@ test('sliding lowers hip and hand and leans the trunk back',()=>{
   assert.deepEqual(replay('slide',()=>{
     const hips=pos('Hips')
     if(hips.y<.42&&pos('Chest').z<hips.z-.05&&Math.min(pos('Middle01L').y,pos('Middle01R').y)<.16)frames++
-  }),['deslize_corre'])
+  }),['slide_run'])
   assert.ok(frames>=10,String(frames))
 })
 
@@ -101,7 +101,7 @@ test('the hand rests on top while the legs pass over the block',()=>{
       crossed.add(n+s)
       assert.ok(v.y>barrier.height,n+s+' '+v.y)
     }
-  }),['transpor_muro'])
+  }),['vault_wall'])
   assert.equal(crossed.size,6)
   assert.ok(samples.filter(p=>Math.abs(p.z-barrier.z)<.14&&Math.abs(p.y-barrier.height)<.065).length>=3,JSON.stringify(samples))
   assert.ok(m.state.z>barrier.z+1)
@@ -118,7 +118,7 @@ test('she can stop at the block and vault it with Space',()=>{
     }
     assert.ok(m.state.speed<.05)
     assert.ok(actionKey('Space',new Set(['KeyW']),m,barrier))
-    assert.equal(m.acting.kind,'transpor_muro')
+    assert.equal(m.acting.kind,'vault_wall')
     for(let i=0;i<110;i++)m.step(1/60,0,4.6)
     assert.ok(m.state.z>barrier.z+1)
     assert.equal(m.acting,null)

@@ -24,6 +24,6 @@ test('marks of the event takes',{skip:!existsSync(file('json'))&&'needs data/act
   for(const [name,a,e] of ranges){
     const m=marksOf(data,a,e),why=name+' '+JSON.stringify(m)
     assert.ok(m.start<=m.push&&m.push<m.contact&&m.contact<=m.low&&m.low<=m.exit&&m.exit<e-a,why)
-    assert.ok((m.exit-m.push)/hz<(/deslize|transpor/.test(name)?2.2:1.3),'leaves late: '+why)
+    assert.ok((m.exit-m.push)/hz<(/slide|vault/.test(name)?2.2:1.3),'leaves late: '+why)
   }
 })

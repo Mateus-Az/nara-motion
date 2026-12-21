@@ -19,7 +19,7 @@ import {createStride} from './stride.js'
 import {createWallGuard} from './wall.js'
 
 // Takes made for aiming carry this in their name.
-const aimingTake=/_mira/
+const aimingTake=/_aim/
 
 function createGuns(actor){
   const guns={rifle:createCarbine(),pistol:createPistol()}

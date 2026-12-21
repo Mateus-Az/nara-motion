@@ -54,3 +54,7 @@ Anatomical joint ranges are enforced in `src/motion/limits.js` and measured acro
 ## Motion data and licences
 
 Any new motion data contributed to `data/` must come from a source whose licence allows redistribution in this repository. Document the source, licence terms, and any modifications in `NOTICE` and `data/README.md`. See [docs/DATA.md](docs/DATA.md) for how takes are extracted and added.
+
+## Debugging in the browser
+
+Open the page with `?debug` and the running stage is available in the console as `window.nara`: `nara.advance(1/60)` steps the motion, `nara.draw()` draws a frame, and `nara.matcher.state` shows the current take. `?route=walk&camera=side` opens a route directly.

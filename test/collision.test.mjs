@@ -56,7 +56,7 @@ test('Space vaults the block from the front and its ends are solid',()=>{
   hold(['KeyW'],2.5)
   assert.ok(m.state.z<block.z-block.depth/2,String(m.state.z))
   send('keydown','Space')
-  assert.equal(m.acting?.kind,'transpor_muro')
+  assert.equal(m.acting?.kind,'vault_wall')
   hold(['KeyW'],2)
   assert.ok(m.state.z>block.z+1,String(m.state.z))
 

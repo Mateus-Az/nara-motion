@@ -1,1 +1,69 @@
-{"source":["CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, funded by NSF EIA-0196217","Open Motion Project, ACCAD, The Ohio State University, CC BY 3.0","Motions generated with NVIDIA Kimodo, OzzyGT/diffusers-examples, Apache 2.0"],"ranges":[["fuzil_baixar",0,50,0],["fuzil_guardar",50,140,0],["fuzil_mirar",140,186,0],["fuzil_recarregar",186,308,0],["fuzil_sacar",308,390,0],["pistola_baixar",390,436,0],["pistola_guardar",436,514,0],["pistola_mirar",514,556,0],["pistola_recarregar",556,662,0],["pistola_sacar",662,728,0]],"count":728,"loops":[]}
+{
+ "source": [
+  "Generated with NVIDIA Kimodo and NVIDIA MotionBricks"
+ ],
+ "ranges": [
+  [
+   "rifle_lower",
+   0,
+   50,
+   0
+  ],
+  [
+   "rifle_holster",
+   50,
+   140,
+   0
+  ],
+  [
+   "rifle_aim",
+   140,
+   186,
+   0
+  ],
+  [
+   "rifle_reload",
+   186,
+   308,
+   0
+  ],
+  [
+   "rifle_draw",
+   308,
+   390,
+   0
+  ],
+  [
+   "pistol_lower",
+   390,
+   436,
+   0
+  ],
+  [
+   "pistol_holster",
+   436,
+   514,
+   0
+  ],
+  [
+   "pistol_aim",
+   514,
+   556,
+   0
+  ],
+  [
+   "pistol_reload",
+   556,
+   662,
+   0
+  ],
+  [
+   "pistol_draw",
+   662,
+   728,
+   0
+  ]
+ ],
+ "count": 728,
+ "loops": []
+}

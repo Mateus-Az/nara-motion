@@ -414,8 +414,8 @@ function add(name,poses,cal,loop,sigma,stretch=1,tip=0){
 function store(name,clean,period){
   ranges.push([name,out.length,out.length+clean.length,period]);out.push(...clean)
   // A weapon has a side: rifle to the right shoulder, pistol in the right hand.
-  if(gestures||/^Kimodo (arma|tiro)_/.test(name))return
-  ranges.push([name+' espelhado',out.length,out.length+clean.length,period]);out.push(...clean.map(mirror))
+  if(gestures||/^Kimodo (weapon|shot)_/.test(name))return
+  ranges.push([name+' mirrored',out.length,out.length+clean.length,period]);out.push(...clean.map(mirror))
 }
 // Reflect on the actor's own plane: left and right swap, x changes sign.
 const ids=bones.map(b=>b[0]),twin=ids.map(b=>ids.indexOf(/[LR]$/.test(b)?b.slice(0,-1)+(b.endsWith('L')?'R':'L'):b))
@@ -588,12 +588,12 @@ const list=(s,...n)=>n.flat().map(i=>String(s).padStart(2,'0')+'_'+String(i).pad
 // help to measure a performer. Nobody here sprints for long, so for that the
 // joggers take longer steps.
 const gaits={
-  '07 longo_anda_0':list(7,[1,2,6,7,8,9]),'39 longo_anda_0':list(39,[1,3,5,7,9,12]),'39 longo_anda_1':list(39,[2,4,6,8,10,13,14]),
-  '08 longo_anda_rapido_0':list(8,[1,2,3,6,8,9,10]),
-  '35 longo_trota_0':list(35,to(17,26)),'09 longo_trota_0':list(9,to(1,11)),
-  '09 longo_corre_0':list(9,to(1,11)),'35 longo_corre_0':list(35,to(17,26)),'16 longo_corre_0':list(16,[45,46,48,49,55,56]),
+  '07 long_walk_0':list(7,[1,2,6,7,8,9]),'39 long_walk_0':list(39,[1,3,5,7,9,12]),'39 long_walk_1':list(39,[2,4,6,8,10,13,14]),
+  '08 long_walk_fast_0':list(8,[1,2,3,6,8,9,10]),
+  '35 long_jog_0':list(35,to(17,26)),'09 long_jog_0':list(9,to(1,11)),
+  '09 long_run_0':list(9,to(1,11)),'35 long_run_0':list(35,to(17,26)),'16 long_run_0':list(16,[45,46,48,49,55,56]),
 }
-const longer={'09 longo_corre_0':1.17,'35 longo_corre_0':1.15},gait=new Set(Object.values(gaits).flat())
+const longer={'09 long_run_0':1.17,'35 long_run_0':1.15},gait=new Set(Object.values(gaits).flat())
 // Seconds of a take in which both feet stay where they are and the weight goes
 // from one leg to the other, arms hanging.
 const waits={'77_02':[.1,7.7],'82_08':[.1,8.7],'82_09':[.1,5.7],'113_21':[1.4,11.2]}
@@ -608,7 +608,7 @@ for(const subject of low?[...new Set(crouched.map(c=>c[1].split('_')[0]))]:[]){
   const cal=calibrate(takes.map(t=>t.poses),[takes[0].rest])
   report(['CMU',subject,files.length],cal)
   for(const [name,take,from,to,way=0,longer=1] of crouched)if(take.startsWith(subject+'_')){
-    const id=`CMU ${take} agacha_${name}`,{poses}=takes[files.indexOf(take+'.bvh')]
+    const id=`CMU ${take} crouch_${name}`,{poses}=takes[files.indexOf(take+'.bvh')]
     store(id,aside(add(id,poses.slice(Math.round(from*hz),Math.round(to*hz)),cal,'part',1.2,longer),way),0)
   }
 }
@@ -620,8 +620,8 @@ for(const subject of [...new Set(cmu.map(f=>f.slice(0,f.indexOf('_'))))]){
   report(['CMU',subject,files.length],cal)
   files.forEach((f,i)=>{
     const {poses}=takes[i],cut=waits[f]??whole[f],id='CMU '+f
-    if(waits[f]){const p=poses.slice(...cut.map(t=>t*hz));add(id+' idle_peso_0',p,waiting(p,cal),false,1.5)}
-    else if(whole[f])store(id+' inteira_0',add(id+' inteira_0',poses.slice(...cut.map(t=>Math.round(t*hz))),cal,'part',1.2))
+    if(waits[f]){const p=poses.slice(...cut.map(t=>t*hz));add(id+' idle_weight_0',p,waiting(p,cal),false,1.5)}
+    else if(whole[f])store(id+' whole_0',add(id+' whole_0',poses.slice(...cut.map(t=>Math.round(t*hz))),cal,'part',1.2))
     else if(!plain.has(f)&&!gait.has(f))add(id,poses,cal,false,1.2)
   })
   for(const [name,list] of Object.entries(gaits))if(name.startsWith(subject+' '))
@@ -636,7 +636,7 @@ for(const actor of gestures||low?[]:['Male1','Male2','Female1']){
   report([actor,files.length],cal)
   // The woman only lends her waiting. The rest of her takes measures her.
   files.forEach((f,i)=>{
-    const n=f.slice(0,-4).replace(/_A0?4_Look.*/,' idle_olha_0'),look=/idle/.test(n)
+    const n=f.slice(0,-4).replace(/_A0?4_Look.*/,' idle_look_0'),look=/idle/.test(n)
     if(look?looks[actor]:actor!=='Female1')add(n,look?sets[i].slice(0,looks[actor]*hz):sets[i],cal,/_B[56]_WalkBackwards$/.test(n),2)
   })
 }
@@ -648,8 +648,8 @@ if(existsSync(dir+'/kimodo/kimodo.json')&&!low){
   report(['Kimodo',names.length],cal)
   const long={}
   names.forEach((n,i)=>{
-    const rows=add(gestures?n:'Kimodo '+n,sets[i],cal,/^longo_/.test(n)?'part':/_(loop|ciclo)$/.test(n),1)
-    if(/^longo_/.test(n))(long[n.replace(/\d+$/,'0')]??=[]).push(rows)
+    const rows=add(gestures?n:'Kimodo '+n,sets[i],cal,/^long_/.test(n)?'part':/_(loop|cycle)$/.test(n),1)
+    if(/^long_/.test(n))(long[n.replace(/\d+$/,'0')]??=[]).push(rows)
   })
   for(const [n,l] of Object.entries(long))chain('Kimodo '+n,l)
 }

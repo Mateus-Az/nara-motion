@@ -104,9 +104,9 @@ the gestures of the arms, which the search never sees.
 1. Retarget it to the skeleton and write rows as above; `tools/extract.mjs` does it
    for BVH files. Contacts matter most: a wrong one shows as a sliding or stuck foot.
 2. Append the rows and a range. Add its mirror as well, with the same name and
-   ` espelhado` after it, or she will only do it to one side.
-3. Name it so that `takes.js` recognises its use: ` idle_...` waits, ` acao_<kind>_<kind>`
-   is an event, `agacha` is crouched, and so on. A name without a pattern is searched as ordinary locomotion.
+   ` mirrored` after it, or she will only do it to one side.
+3. Name it so that `takes.js` recognises its use: ` idle_...` waits, ` action_<kind>_<kind>`
+   is an event, `crouch` is crouched, and so on. A name without a pattern is searched as ordinary locomotion.
 4. For an event, `marksOf` in `actions.js` finds the push, the contact and the exit.
    Set a window there if the marks are not close enough, and call it from `fire`.
 5. Run `node tools/motion-check.mjs compare <folder>` against a recording made before.

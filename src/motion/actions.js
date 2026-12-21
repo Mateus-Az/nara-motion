@@ -60,7 +60,7 @@ export function marksOf(data,a,e){
 export function createActions(library,matcher){
   const {data,ranges,feature,gain}=library,count=feature.length/library.n
   const takes=ranges.filter(([name])=>named.event.test(name))
-    .map(([name,a,b])=>({name,a,b,kind:/acao_([a-z]+_[a-z]+)/.exec(name)[1],marks:marksOf(data,a,b)}))
+    .map(([name,a,b])=>({name,a,b,kind:/action_([a-z]+_[a-z]+)/.exec(name)[1],marks:marksOf(data,a,b)}))
   // The last command, for a dodge that follows the direction held.
   let side=[0,0]
   const {step}=matcher
@@ -85,7 +85,7 @@ export function createActions(library,matcher){
   function play(take,blend=.14,wall){
     if(!take||matcher.acting)return false
     const {name,kind,a,marks}=take
-    const [start,end]=name.includes('salto_corre_c19')?longJump:windows[kind]??[marks.start,marks.exit]
+    const [start,end]=name.includes('jump_run_c19')?longJump:windows[kind]??[marks.start,marks.exit]
     matcher.jump(a+start,blend)
     matcher.acting={name,kind,mirror:mirrored(name),base:a,start,end:a+end,marks}
     if(kind===events.vault)matcher.acting.vault=planVault(matcher.state,wall??barrier,start)

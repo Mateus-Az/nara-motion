@@ -1,1 +1,3196 @@
-{"source":["CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, funded by NSF EIA-0196217","Open Motion Project, ACCAD, The Ohio State University, CC BY 3.0","Motions generated with NVIDIA Kimodo, OzzyGT/diffusers-examples, Apache 2.0"],"ranges":[["CMU 77_02 idle_peso_0",0,455,0],["CMU 77_02 idle_peso_0 espelhado",455,910,0],["CMU 82_08 idle_peso_0",910,1425,0],["CMU 82_08 idle_peso_0 espelhado",1425,1940,0],["CMU 82_09 idle_peso_0",1940,2275,0],["CMU 82_09 idle_peso_0 espelhado",2275,2610,0],["CMU 113_21 idle_peso_0",2610,3197,0],["CMU 113_21 idle_peso_0 espelhado",3197,3784,0],["CMU 69_20",3784,4057,0],["CMU 69_20 espelhado",4057,4330,0],["CMU 69_21",4330,4633,0],["CMU 69_21 espelhado",4633,4936,0],["CMU 69_22",4936,5184,0],["CMU 69_22 espelhado",5184,5432,0],["CMU 69_23",5432,5711,0],["CMU 69_23 espelhado",5711,5990,0],["CMU 69_24",5990,6203,0],["CMU 69_24 espelhado",6203,6416,0],["CMU 69_25",6416,6647,0],["CMU 69_25 espelhado",6647,6878,0],["CMU 69_26",6878,7091,0],["CMU 69_26 espelhado",7091,7304,0],["CMU 69_27",7304,7515,0],["CMU 69_27 espelhado",7515,7726,0],["CMU 69_28",7726,7957,0],["CMU 69_28 espelhado",7957,8188,0],["CMU 69_29",8188,8383,0],["CMU 69_29 espelhado",8383,8578,0],["CMU 69_30",8578,8772,0],["CMU 69_30 espelhado",8772,8966,0],["CMU 69_31",8966,9151,0],["CMU 69_31 espelhado",9151,9336,0],["CMU 69_32",9336,9529,0],["CMU 69_32 espelhado",9529,9722,0],["CMU 69_33",9722,9922,0],["CMU 69_33 espelhado",9922,10122,0],["Male1_A1_Stand",10122,10494,0],["Male1_A1_Stand espelhado",10494,10866,0],["Male1 idle_olha_0",10866,11201,0],["Male1 idle_olha_0 espelhado",11201,11536,0],["Male1_B10_WalkTurnLeft45",11536,11980,0],["Male1_B10_WalkTurnLeft45 espelhado",11980,12424,0],["Male1_B11_WalkTurnLeft135",12424,12884,0],["Male1_B11_WalkTurnLeft135 espelhado",12884,13344,0],["Male1_B12_WalkTurnRight90",13344,13884,0],["Male1_B12_WalkTurnRight90 espelhado",13884,14424,0],["Male1_B13_WalkTurnRight45",14424,14892,0],["Male1_B13_WalkTurnRight45 espelhado",14892,15360,0],["Male1_B14_WalkTurnRight135",15360,15800,0],["Male1_B14_WalkTurnRight135 espelhado",15800,16240,0],["Male1_B15_WalkTurnAround",16240,16850,0],["Male1_B15_WalkTurnAround espelhado",16850,17460,0],["Male1_B16_WalkTrunChange",17460,18088,0],["Male1_B16_WalkTrunChange espelhado",18088,18716,0],["Male1_B1_StandToWalk",18716,19286,0],["Male1_B1_StandToWalk espelhado",19286,19856,0],["Male1_B2_WalkToStand",19856,20308,0],["Male1_B2_WalkToStand espelhado",20308,20760,0],["Male1_B4_StandToWalkBack",20760,21472,0],["Male1_B4_StandToWalkBack espelhado",21472,22184,0],["Male1_B5_WalkBackToStand",22184,22666,0],["Male1_B5_WalkBackToStand espelhado",22666,23148,0],["Male1_B6_WalkBackwards",23148,23293,73],["Male1_B6_WalkBackwards espelhado",23293,23438,73],["Male1_B7_WalkBackTurnForward",23438,23912,0],["Male1_B7_WalkBackTurnForward espelhado",23912,24386,0],["Male1_B8_WalkBackToForward",24386,25152,0],["Male1_B8_WalkBackToForward espelhado",25152,25918,0],["Male1_B9_WalkToTurnLeft90",25918,26432,0],["Male1_B9_WalkToTurnLeft90 espelhado",26432,26946,0],["Male1_C01_StandToRun",26946,27156,0],["Male1_C01_StandToRun espelhado",27156,27366,0],["Male1_C02_RunToStand",27366,27562,0],["Male1_C02_RunToStand espelhado",27562,27758,0],["Male1_C04_RunToWalk",27758,27998,0],["Male1_C04_RunToWalk espelhado",27998,28238,0],["Male1_C05_WalkToRun",28238,28398,0],["Male1_C05_WalkToRun espelhado",28398,28558,0],["Male1_C06_StandToRunBack",28558,28978,0],["Male1_C06_StandToRunBack espelhado",28978,29398,0],["Male1_C07_RunBack",29398,29548,0],["Male1_C07_RunBack espelhado",29548,29698,0],["Male1_C08_RunBackToStand",29698,30028,0],["Male1_C08_RunBackToStand espelhado",30028,30358,0],["Male1_C09_RunBackTurnRunForward",30358,30468,0],["Male1_C09_RunBackTurnRunForward espelhado",30468,30578,0],["Male1_C10_RunBackStopRunForward",30578,30866,0],["Male1_C10_RunBackStopRunForward espelhado",30866,31154,0],["Male2_A1_Stand",31154,31382,0],["Male2_A1_Stand espelhado",31382,31610,0],["Male2_B10_WalkTurnLeft45",31610,31906,0],["Male2_B10_WalkTurnLeft45 espelhado",31906,32202,0],["Male2_B11_WalkTurnLeft135",32202,32534,0],["Male2_B11_WalkTurnLeft135 espelhado",32534,32866,0],["Male2_B12_WalkTurnRight90",32866,33188,0],["Male2_B12_WalkTurnRight90 espelhado",33188,33510,0],["Male2_B13_WalkTurnRight135",33510,33890,0],["Male2_B13_WalkTurnRight135 espelhado",33890,34270,0],["Male2_B14_WalkTurnRight45",34270,34566,0],["Male2_B14_WalkTurnRight45 espelhado",34566,34862,0],["Male2_B15_WalkTurnAround",34862,35274,0],["Male2_B15_WalkTurnAround espelhado",35274,35686,0],["Male2_B16_WalkTurnChange",35686,36116,0],["Male2_B16_WalkTurnChange espelhado",36116,36546,0],["Male2_B1_StandToWalk",36546,36763,0],["Male2_B1_StandToWalk espelhado",36763,36980,0],["Male2_B2_WalkToStand",36980,37198,0],["Male2_B2_WalkToStand espelhado",37198,37416,0],["Male2_B4_StandToWalkBackwards",37416,37692,0],["Male2_B4_StandToWalkBackwards espelhado",37692,37968,0],["Male2_B5_WalkBackwards",37968,38102,62],["Male2_B5_WalkBackwards espelhado",38102,38236,62],["Male2_B6_WalkBackwardsToStand",38236,38610,0],["Male2_B6_WalkBackwardsToStand espelhado",38610,38984,0],["Male2_B7_WalkBackwardsTurnForward",38984,39348,0],["Male2_B7_WalkBackwardsTurnForward espelhado",39348,39712,0],["Male2_B8_WalkBackwardsStopForward",39712,40096,0],["Male2_B8_WalkBackwardsStopForward espelhado",40096,40480,0],["Male2_B9_WalkTurnLeft90",40480,40782,0],["Male2_B9_WalkTurnLeft90 espelhado",40782,41084,0],["Male2_C10_RunBackwardsStopRunForward",41084,41314,0],["Male2_C10_RunBackwardsStopRunForward espelhado",41314,41544,0],["Male2_C11_RunTurnLeft90",41544,41670,0],["Male2_C11_RunTurnLeft90 espelhado",41670,41796,0],["Male2_C12_RunTurnLeft45",41796,41900,0],["Male2_C12_RunTurnLeft45 espelhado",41900,42004,0],["Male2_C1_StandToRun",42004,42226,0],["Male2_C1_StandToRun espelhado",42226,42448,0],["Male2_C2_RunToStand",42448,42580,0],["Male2_C2_RunToStand espelhado",42580,42712,0],["Male2_C4_RunToWalk",42712,42910,0],["Male2_C4_RunToWalk espelhado",42910,43108,0],["Male2_C5_WalkToRun",43108,43282,0],["Male2_C5_WalkToRun espelhado",43282,43456,0],["Male2_C6_StandToRunBackwards",43456,43782,0],["Male2_C6_StandToRunBackwards espelhado",43782,44108,0],["Male2_C7_RunBackwards",44108,44262,0],["Male2_C7_RunBackwards espelhado",44262,44416,0],["Male2_C8_RunBackwardsToStand",44416,44608,0],["Male2_C8_RunBackwardsToStand espelhado",44608,44800,0],["Male2_C9_RunBackwardsTurnRunForward",44800,44974,0],["Male2_C9_RunBackwardsTurnRunForward espelhado",44974,45148,0],["Female1 idle_olha_0",45148,45603,0],["Female1 idle_olha_0 espelhado",45603,46058,0],["Kimodo longo_mb_anda14_0",46058,46638,508],["Kimodo longo_mb_anda14_0 espelhado",46638,47218,508],["Kimodo longo_mb_anda14_1",47218,47778,488],["Kimodo longo_mb_anda14_1 espelhado",47778,48338,488],["Kimodo idle",48338,48502,0],["Kimodo idle espelhado",48502,48666,0],["Kimodo idle_olha_0",48666,49144,0],["Kimodo idle_olha_0 espelhado",49144,49622,0],["Kimodo idle_olha_3",49622,50100,0],["Kimodo idle_olha_3 espelhado",50100,50578,0],["Kimodo idle_peso_2",50578,51056,0],["Kimodo idle_peso_2 espelhado",51056,51534,0],["Kimodo idle_peso_3",51534,52012,0],["Kimodo idle_peso_3 espelhado",52012,52490,0],["Kimodo para_anda_curta_1_0",52490,52636,0],["Kimodo para_anda_curta_1_0 espelhado",52636,52782,0],["Kimodo para_anda_curva_0",52782,52940,0],["Kimodo para_anda_curva_0 espelhado",52940,53098,0],["Kimodo para_anda_longa_0_0",53098,53258,0],["Kimodo para_anda_longa_0_0 espelhado",53258,53418,0],["Kimodo para_trota_curva_0",53418,53576,0],["Kimodo para_trota_curva_0 espelhado",53576,53734,0],["Kimodo para_trota_longa_0_0",53734,53900,0],["Kimodo para_trota_longa_0_0 espelhado",53900,54066,0],["Kimodo para_trota_longa_1_0",54066,54242,0],["Kimodo para_trota_longa_1_0 espelhado",54242,54418,0],["Kimodo mb_arco_2.9_r1.6_0_s1",54418,54692,0],["Kimodo mb_arco_2.9_r1.6_0_s1 espelhado",54692,54966,0],["Kimodo mb_arco_2.9_r1.6_1_s1",54966,55238,0],["Kimodo mb_arco_2.9_r1.6_1_s1 espelhado",55238,55510,0],["Kimodo mb_arco_2.9_r2.5_0_s1",55510,55784,0],["Kimodo mb_arco_2.9_r2.5_0_s1 espelhado",55784,56058,0],["Kimodo mb_arco_2.9_r2.5_1_s1",56058,56330,0],["Kimodo mb_arco_2.9_r2.5_1_s1 espelhado",56330,56602,0],["Kimodo mb_arco_2.9_r3.2_0_s1",56602,56876,0],["Kimodo mb_arco_2.9_r3.2_0_s1 espelhado",56876,57150,0],["Kimodo mb_arco_2.9_r3.2_1_s1",57150,57422,0],["Kimodo mb_arco_2.9_r3.2_1_s1 espelhado",57422,57694,0],["Kimodo mb_arco_2.9_r4.5_0_s1",57694,57968,0],["Kimodo mb_arco_2.9_r4.5_0_s1 espelhado",57968,58242,0],["Kimodo mb_arco_2.9_r4.5_1_s1",58242,58514,0],["Kimodo mb_arco_2.9_r4.5_1_s1 espelhado",58514,58786,0],["Kimodo mb_arco_3.8_r4_0_s1",58786,59068,0],["Kimodo mb_arco_3.8_r4_0_s1 espelhado",59068,59350,0],["Kimodo mb_arco_3.8_r4_1_s1",59350,59626,0],["Kimodo mb_arco_3.8_r4_1_s1 espelhado",59626,59902,0],["Kimodo mb_arco_3.8_r6_0_s1",59902,60184,0],["Kimodo mb_arco_3.8_r6_0_s1 espelhado",60184,60466,0],["Kimodo mb_arco_3.8_r6_1_s1",60466,60742,0],["Kimodo mb_arco_3.8_r6_1_s1 espelhado",60742,61018,0],["Kimodo mb_arco_4.6_r4.5_1_s6",61018,61286,0],["Kimodo mb_arco_4.6_r4.5_1_s6 espelhado",61286,61554,0],["Kimodo mb_arco_4.6_r4.5_2_s1",61554,61828,0],["Kimodo mb_arco_4.6_r4.5_2_s1 espelhado",61828,62102,0],["Kimodo mb_oito_2.9_r1.6_0_s1",62102,62524,0],["Kimodo mb_oito_2.9_r1.6_0_s1 espelhado",62524,62946,0],["Kimodo mb_oito_2.9_r1.6_0_s2",62946,63372,0],["Kimodo mb_oito_2.9_r1.6_0_s2 espelhado",63372,63798,0],["Kimodo mb_oito_2.9_r2.5_0_s1",63798,64440,0],["Kimodo mb_oito_2.9_r2.5_0_s1 espelhado",64440,65082,0],["Kimodo mb_oito_2.9_r2.5_1_s1",65082,65716,0],["Kimodo mb_oito_2.9_r2.5_1_s1 espelhado",65716,66350,0],["Kimodo mb_oito_2.9_r2_0_s1",66350,66852,0],["Kimodo mb_oito_2.9_r2_0_s1 espelhado",66852,67354,0],["Kimodo mb_oito_2.9_r2_0_s2",67354,67848,0],["Kimodo mb_oito_2.9_r2_0_s2 espelhado",67848,68342,0],["Kimodo mb_oito_2.9_r3.2_0_s1",68342,69136,0],["Kimodo mb_oito_2.9_r3.2_0_s1 espelhado",69136,69930,0],["Kimodo mb_oito_2.9_r3.2_1_s1",69930,70714,0],["Kimodo mb_oito_2.9_r3.2_1_s1 espelhado",70714,71498,0],["Kimodo mb_oito_2.9_r4.5_0_s1",71498,72252,0],["Kimodo mb_oito_2.9_r4.5_0_s1 espelhado",72252,73006,0],["Kimodo mb_oito_2.9_r4.5_1_s1",73006,73748,0],["Kimodo mb_oito_2.9_r4.5_1_s1 espelhado",73748,74490,0],["Kimodo mb_oito_2.9_r6_0_s1",74490,75488,0],["Kimodo mb_oito_2.9_r6_0_s1 espelhado",75488,76486,0],["Kimodo mb_oito_2.9_r6_1_s1",76486,77488,0],["Kimodo mb_oito_2.9_r6_1_s1 espelhado",77488,78490,0],["Kimodo mb_oito_3.8_r3_2_s1",78490,79074,0],["Kimodo mb_oito_3.8_r3_2_s1 espelhado",79074,79658,0],["Kimodo mb_oito_3.8_r4_0_s1",79658,80422,0],["Kimodo mb_oito_3.8_r4_0_s1 espelhado",80422,81186,0],["Kimodo mb_oito_3.8_r4_1_s1",81186,81954,0],["Kimodo mb_oito_3.8_r4_1_s1 espelhado",81954,82722,0],["Kimodo mb_oito_3.8_r6_0_s1",82722,83486,0],["Kimodo mb_oito_3.8_r6_0_s1 espelhado",83486,84250,0],["Kimodo mb_oito_3.8_r6_1_s1",84250,85018,0],["Kimodo mb_oito_3.8_r6_1_s1 espelhado",85018,85786,0],["Kimodo mb_oito_4.6_r4.5_2_s5t0",85786,86136,0],["Kimodo mb_oito_4.6_r4.5_2_s5t0 espelhado",86136,86486,0],["Kimodo mb_oito_4.6_r6_1_s5t0",86486,86936,0],["Kimodo mb_oito_4.6_r6_1_s5t0 espelhado",86936,87386,0],["Kimodo mb_para_1.4_2_s1",87386,87554,0],["Kimodo mb_para_1.4_2_s1 espelhado",87554,87722,0],["Kimodo mb_para_1.4_3_s1",87722,87882,0],["Kimodo mb_para_1.4_3_s1 espelhado",87882,88042,0],["Kimodo mb_para_1.4_4_s2",88042,88218,0],["Kimodo mb_para_1.4_4_s2 espelhado",88218,88394,0],["Kimodo mb_para_1.4_5_s2",88394,88570,0],["Kimodo mb_para_1.4_5_s2 espelhado",88570,88746,0],["Kimodo mb_para_2.9_3_s2",88746,88906,0],["Kimodo mb_para_2.9_3_s2 espelhado",88906,89066,0],["Kimodo mb_para_2.9_4_s2",89066,89226,0],["Kimodo mb_para_2.9_4_s2 espelhado",89226,89386,0],["Kimodo mb_para_4.6_1_s1",89386,89588,0],["Kimodo mb_para_4.6_1_s1 espelhado",89588,89790,0],["Kimodo mb_sai_1.4_0_s1",89790,89934,0],["Kimodo mb_sai_1.4_0_s1 espelhado",89934,90078,0],["Kimodo mb_sai_1.4_0_s2",90078,90224,0],["Kimodo mb_sai_1.4_0_s2 espelhado",90224,90370,0],["Kimodo mb_sai_1.4_1_s2",90370,90538,0],["Kimodo mb_sai_1.4_1_s2 espelhado",90538,90706,0],["Kimodo mb_sai_1.4_2_s1",90706,90850,0],["Kimodo mb_sai_1.4_2_s1 espelhado",90850,90994,0],["Kimodo mb_sai_2.9_1_s1",90994,91140,0],["Kimodo mb_sai_2.9_1_s1 espelhado",91140,91286,0],["Kimodo mb_sai_2.9_2_s1",91286,91430,0],["Kimodo mb_sai_2.9_2_s1 espelhado",91430,91574,0],["Kimodo mb_sai_2.9_3_s1",91574,91716,0],["Kimodo mb_sai_2.9_3_s1 espelhado",91716,91858,0],["Kimodo mb_sai_2.9_4_s1",91858,92000,0],["Kimodo mb_sai_2.9_4_s1 espelhado",92000,92142,0],["Kimodo mb_sai_4.6_0_s1",92142,92288,0],["Kimodo mb_sai_4.6_0_s1 espelhado",92288,92434,0],["Kimodo mb_sai_4.6_1_s2",92434,92576,0],["Kimodo mb_sai_4.6_1_s2 espelhado",92576,92718,0],["Kimodo mb_volta_4.6_90_t0.55_2_s1",92718,92876,0],["Kimodo mb_volta_4.6_90_t0.55_2_s1 espelhado",92876,93034,0],["Kimodo longo_mb_anda17_0",93034,93662,556],["Kimodo longo_mb_anda17_0 espelhado",93662,94290,556],["Kimodo longo_mb_anda17_1",94290,94920,558],["Kimodo longo_mb_anda17_1 espelhado",94920,95550,558],["Kimodo longo_mb_anda17_2",95550,96298,676],["Kimodo longo_mb_anda17_2 espelhado",96298,97046,676],["Kimodo longo_mb_corre29_0",97046,97494,376],["Kimodo longo_mb_corre29_0 espelhado",97494,97942,376],["Kimodo longo_mb_corre29_1",97942,98608,594],["Kimodo longo_mb_corre29_1 espelhado",98608,99274,594],["Kimodo longo_mb_corre29_2",99274,99854,508],["Kimodo longo_mb_corre29_2 espelhado",99854,100434,508],["Kimodo longo_mb_corre33_0",100434,100882,376],["Kimodo longo_mb_corre33_0 espelhado",100882,101330,376],["Kimodo longo_mb_corre33_1",101330,101862,460],["Kimodo longo_mb_corre33_1 espelhado",101862,102394,460],["Kimodo longo_mb_corre46_0",102394,102884,418],["Kimodo longo_mb_corre46_0 espelhado",102884,103374,418],["Kimodo longo_mb_corre50_0",103374,103812,366],["Kimodo longo_mb_corre50_0 espelhado",103812,104250,366],["Kimodo longo_mb_corre50_1",104250,104802,480],["Kimodo longo_mb_corre50_1 espelhado",104802,105354,480],["Kimodo mb_miravira_45_d_600_0",105354,105408,0],["Kimodo mb_miravira_45_d_600_0 espelhado",105408,105462,0],["Kimodo mb_miravira_45_d_800_0",105462,105528,0],["Kimodo mb_miravira_45_d_800_0 espelhado",105528,105594,0],["Kimodo mb_miravira_45_e_600_0",105594,105648,0],["Kimodo mb_miravira_45_e_600_0 espelhado",105648,105702,0],["Kimodo mb_miravira_45_e_800_0",105702,105768,0],["Kimodo mb_miravira_45_e_800_0 espelhado",105768,105834,0],["Kimodo mb_miravira_45_e_800_1",105834,105900,0],["Kimodo mb_miravira_45_e_800_1 espelhado",105900,105966,0],["Kimodo mb_miravira_90_d_1050_0",105966,106048,0],["Kimodo mb_miravira_90_d_1050_0 espelhado",106048,106130,0],["Kimodo mb_miravira_90_d_1050_1",106130,106212,0],["Kimodo mb_miravira_90_d_1050_1 espelhado",106212,106294,0],["Kimodo mb_miravira_90_d_800_0",106294,106360,0],["Kimodo mb_miravira_90_d_800_0 espelhado",106360,106426,0],["Kimodo mb_miravira_90_d_800_1",106426,106492,0],["Kimodo mb_miravira_90_d_800_1 espelhado",106492,106558,0],["Kimodo mb_miravira_90_e_1050_0",106558,106640,0],["Kimodo mb_miravira_90_e_1050_0 espelhado",106640,106722,0],["Kimodo mb_miravira_90_e_1050_1",106722,106804,0],["Kimodo mb_miravira_90_e_1050_1 espelhado",106804,106886,0],["Kimodo mb_miravira_90_e_800_0",106886,106952,0],["Kimodo mb_miravira_90_e_800_0 espelhado",106952,107018,0],["Kimodo mb_miravira_90_e_800_1",107018,107084,0],["Kimodo mb_miravira_90_e_800_1 espelhado",107084,107150,0],["Kimodo mb_vira_135_d_1150_0",107150,107236,0],["Kimodo mb_vira_135_d_1150_0 espelhado",107236,107322,0],["Kimodo mb_vira_135_d_1150_1",107322,107408,0],["Kimodo mb_vira_135_d_1150_1 espelhado",107408,107494,0],["Kimodo mb_vira_135_d_1150_2",107494,107580,0],["Kimodo mb_vira_135_d_1150_2 espelhado",107580,107666,0],["Kimodo mb_vira_135_d_1150_3",107666,107752,0],["Kimodo mb_vira_135_d_1150_3 espelhado",107752,107838,0],["Kimodo mb_vira_135_d_900_0",107838,107910,0],["Kimodo mb_vira_135_d_900_0 espelhado",107910,107982,0],["Kimodo mb_vira_135_d_900_1",107982,108054,0],["Kimodo mb_vira_135_d_900_1 espelhado",108054,108126,0],["Kimodo mb_vira_135_e_1150_0",108126,108212,0],["Kimodo mb_vira_135_e_1150_0 espelhado",108212,108298,0],["Kimodo mb_vira_135_e_900_0",108298,108370,0],["Kimodo mb_vira_135_e_900_0 espelhado",108370,108442,0],["Kimodo mb_vira_180_d_1100_0",108442,108526,0],["Kimodo mb_vira_180_d_1100_0 espelhado",108526,108610,0],["Kimodo mb_vira_180_d_1100_1",108610,108694,0],["Kimodo mb_vira_180_d_1100_1 espelhado",108694,108778,0],["Kimodo mb_vira_180_d_1400_0",108778,108880,0],["Kimodo mb_vira_180_d_1400_0 espelhado",108880,108982,0],["Kimodo mb_vira_180_d_1400_1",108982,109084,0],["Kimodo mb_vira_180_d_1400_1 espelhado",109084,109186,0],["Kimodo mb_vira_180_d_1400_2",109186,109288,0],["Kimodo mb_vira_180_d_1400_2 espelhado",109288,109390,0],["Kimodo mb_vira_180_d_1400_3",109390,109492,0],["Kimodo mb_vira_180_d_1400_3 espelhado",109492,109594,0],["Kimodo mb_vira_180_e_1100_0",109594,109678,0],["Kimodo mb_vira_180_e_1100_0 espelhado",109678,109762,0],["Kimodo mb_vira_180_e_1400_0",109762,109864,0],["Kimodo mb_vira_180_e_1400_0 espelhado",109864,109966,0],["Kimodo mb_vira_180_e_1400_2",109966,110068,0],["Kimodo mb_vira_180_e_1400_2 espelhado",110068,110170,0],["Kimodo mb_vira_45_d_650_1",110170,110228,0],["Kimodo mb_vira_45_d_650_1 espelhado",110228,110286,0],["Kimodo mb_vira_45_d_650_2",110286,110344,0],["Kimodo mb_vira_45_d_650_2 espelhado",110344,110402,0],["Kimodo mb_vira_45_d_750_0",110402,110464,0],["Kimodo mb_vira_45_d_750_0 espelhado",110464,110526,0],["Kimodo mb_vira_45_d_750_2",110526,110588,0],["Kimodo mb_vira_45_d_750_2 espelhado",110588,110650,0],["Kimodo mb_vira_45_d_900_1",110650,110722,0],["Kimodo mb_vira_45_d_900_1 espelhado",110722,110794,0],["Kimodo mb_vira_45_d_900_2",110794,110866,0],["Kimodo mb_vira_45_d_900_2 espelhado",110866,110938,0],["Kimodo mb_vira_45_d_900_3",110938,111010,0],["Kimodo mb_vira_45_d_900_3 espelhado",111010,111082,0],["Kimodo mb_vira_45_e_550_0",111082,111132,0],["Kimodo mb_vira_45_e_550_0 espelhado",111132,111182,0],["Kimodo mb_vira_45_e_750_0",111182,111244,0],["Kimodo mb_vira_45_e_750_0 espelhado",111244,111306,0],["Kimodo mb_vira_45_e_750_1",111306,111368,0],["Kimodo mb_vira_45_e_750_1 espelhado",111368,111430,0],["Kimodo mb_vira_45_e_750_2",111430,111492,0],["Kimodo mb_vira_45_e_750_2 espelhado",111492,111554,0],["Kimodo mb_vira_45_e_750_3",111554,111616,0],["Kimodo mb_vira_45_e_750_3 espelhado",111616,111678,0],["Kimodo mb_vira_90_d_1000_0",111678,111756,0],["Kimodo mb_vira_90_d_1000_0 espelhado",111756,111834,0],["Kimodo mb_vira_90_d_1000_1",111834,111912,0],["Kimodo mb_vira_90_d_1000_1 espelhado",111912,111990,0],["Kimodo mb_vira_90_d_1000_3",111990,112068,0],["Kimodo mb_vira_90_d_1000_3 espelhado",112068,112146,0],["Kimodo mb_vira_90_d_750_0",112146,112208,0],["Kimodo mb_vira_90_d_750_0 espelhado",112208,112270,0],["Kimodo mb_vira_90_d_750_1",112270,112332,0],["Kimodo mb_vira_90_d_750_1 espelhado",112332,112394,0],["Kimodo mb_vira_90_e_1000_0",112394,112472,0],["Kimodo mb_vira_90_e_1000_0 espelhado",112472,112550,0],["Kimodo mb_vira_90_e_1000_1",112550,112628,0],["Kimodo mb_vira_90_e_1000_1 espelhado",112628,112706,0],["Kimodo mb_vira_90_e_1000_2",112706,112784,0],["Kimodo mb_vira_90_e_1000_2 espelhado",112784,112862,0],["Kimodo mb_vira_90_e_1000_3",112862,112940,0],["Kimodo mb_vira_90_e_1000_3 espelhado",112940,113018,0],["Kimodo mb_vira_90_e_750_0",113018,113080,0],["Kimodo mb_vira_90_e_750_0 espelhado",113080,113142,0],["Kimodo mb_vira_90_e_750_1",113142,113204,0],["Kimodo mb_vira_90_e_750_1 espelhado",113204,113266,0],["Kimodo mb_vira_90_e_750_2",113266,113328,0],["Kimodo mb_vira_90_e_750_2 espelhado",113328,113390,0],["Kimodo mb_vira_90_e_750_3",113390,113452,0],["Kimodo mb_vira_90_e_750_3 espelhado",113452,113514,0],["Kimodo mb_zigue_1.4_p2.2_1_s1t0",113514,113728,0],["Kimodo mb_zigue_1.4_p2.2_1_s1t0 espelhado",113728,113942,0],["Kimodo mb_zigue_1.4_p3.0_0_s1t0",113942,114274,0],["Kimodo mb_zigue_1.4_p3.0_0_s1t0 espelhado",114274,114606,0],["Kimodo mb_zigue_1.4_p3.0_0_s2",114606,114986,0],["Kimodo mb_zigue_1.4_p3.0_0_s2 espelhado",114986,115366,0],["Kimodo mb_zigue_2.9_p1.5_0_s1",115366,115704,0],["Kimodo mb_zigue_2.9_p1.5_0_s1 espelhado",115704,116042,0],["Kimodo mb_zigue_2.9_p1.5_2_s1",116042,116374,0],["Kimodo mb_zigue_2.9_p1.5_2_s1 espelhado",116374,116706,0],["Kimodo mb_zigue_2.9_p2.2_2_s1",116706,117044,0],["Kimodo mb_zigue_2.9_p2.2_2_s1 espelhado",117044,117382,0],["Kimodo mb_zigue_2.9_p3.0_0_s1",117382,117770,0],["Kimodo mb_zigue_2.9_p3.0_0_s1 espelhado",117770,118158,0],["Kimodo mb_zigue_4.6_p1.5_0_s1",118158,118474,0],["Kimodo mb_zigue_4.6_p1.5_0_s1 espelhado",118474,118790,0],["Kimodo mb_zigue_4.6_p1.5_2_s1",118790,119100,0],["Kimodo mb_zigue_4.6_p1.5_2_s1 espelhado",119100,119410,0],["Kimodo mb_zigue_4.6_p2.2_1_s1",119410,119750,0],["Kimodo mb_zigue_4.6_p2.2_1_s1 espelhado",119750,120090,0],["Kimodo longo_mb_curva14w50_0",120090,120406,244],["Kimodo longo_mb_curva14w50_0 espelhado",120406,120722,244],["Kimodo longo_mb_curva14w80_0",120722,121106,312],["Kimodo longo_mb_curva14w80_0 espelhado",121106,121490,312],["Kimodo longo_mb_curva29w30_0",121490,121854,292],["Kimodo longo_mb_curva29w30_0 espelhado",121854,122218,292],["Kimodo longo_mb_curva29w30_1",122218,122456,166],["Kimodo longo_mb_curva29w30_1 espelhado",122456,122694,166],["Kimodo longo_mb_curva29w30_2",122694,122934,168],["Kimodo longo_mb_curva29w30_2 espelhado",122934,123174,168],["Kimodo longo_mb_curva29w30_3",123174,123502,256],["Kimodo longo_mb_curva29w30_3 espelhado",123502,123830,256],["Kimodo longo_mb_curva29w50_0",123830,124156,254],["Kimodo longo_mb_curva29w50_0 espelhado",124156,124482,254],["Kimodo longo_mb_curva46w20_0",124482,124746,192],["Kimodo longo_mb_curva46w20_0 espelhado",124746,125010,192],["Kimodo longo_mb_curva46w20_1",125010,125272,190],["Kimodo longo_mb_curva46w20_1 espelhado",125272,125534,190],["Kimodo longo_mb_curva46w35_0",125534,125832,226],["Kimodo longo_mb_curva46w35_0 espelhado",125832,126130,226],["Kimodo longo_mb_curva46w50_0",126130,126392,190],["Kimodo longo_mb_curva46w50_0 espelhado",126392,126654,190],["Kimodo longo_mb_curva46w50_1",126654,126878,152],["Kimodo longo_mb_curva46w50_1 espelhado",126878,127102,152],["Kimodo longo_mb_mira0_08_0",127102,127432,258],["Kimodo longo_mb_mira0_08_0 espelhado",127432,127762,258],["Kimodo longo_mb_mira0_08_1",127762,128092,258],["Kimodo longo_mb_mira0_08_1 espelhado",128092,128422,258],["Kimodo longo_mb_mira0_11_0",128422,128712,218],["Kimodo longo_mb_mira0_11_0 espelhado",128712,129002,218],["Kimodo longo_mb_mira0_11_1",129002,129292,218],["Kimodo longo_mb_mira0_11_1 espelhado",129292,129582,218],["Kimodo longo_mb_mira0_13_0",129582,129860,206],["Kimodo longo_mb_mira0_13_0 espelhado",129860,130138,206],["Kimodo longo_mb_mira0_13_1",130138,130416,206],["Kimodo longo_mb_mira0_13_1 espelhado",130416,130694,206],["Kimodo longo_mb_mira135_08_0",130694,131008,242],["Kimodo longo_mb_mira135_08_0 espelhado",131008,131322,242],["Kimodo longo_mb_mira135_08_1",131322,131636,242],["Kimodo longo_mb_mira135_08_1 espelhado",131636,131950,242],["Kimodo longo_mb_mira135_11_0",131950,132220,198],["Kimodo longo_mb_mira135_11_0 espelhado",132220,132490,198],["Kimodo longo_mb_mira135_11_1",132490,132760,198],["Kimodo longo_mb_mira135_11_1 espelhado",132760,133030,198],["Kimodo longo_mb_mira180_08_0",133030,133354,252],["Kimodo longo_mb_mira180_08_0 espelhado",133354,133678,252],["Kimodo longo_mb_mira180_08_1",133678,134002,252],["Kimodo longo_mb_mira180_08_1 espelhado",134002,134326,252],["Kimodo longo_mb_mira180_11_0",134326,134604,206],["Kimodo longo_mb_mira180_11_0 espelhado",134604,134882,206],["Kimodo longo_mb_mira180_11_1",134882,135160,206],["Kimodo longo_mb_mira180_11_1 espelhado",135160,135438,206],["Kimodo longo_mb_mira45_08_0",135438,135758,248],["Kimodo longo_mb_mira45_08_0 espelhado",135758,136078,248],["Kimodo longo_mb_mira45_08_1",136078,136398,248],["Kimodo longo_mb_mira45_08_1 espelhado",136398,136718,248],["Kimodo longo_mb_mira45_11_0",136718,137000,210],["Kimodo longo_mb_mira45_11_0 espelhado",137000,137282,210],["Kimodo longo_mb_mira45_11_1",137282,137564,210],["Kimodo longo_mb_mira45_11_1 espelhado",137564,137846,210],["Kimodo longo_mb_mira45_13_0",137846,138118,200],["Kimodo longo_mb_mira45_13_0 espelhado",138118,138390,200],["Kimodo longo_mb_mira45_13_1",138390,138662,200],["Kimodo longo_mb_mira45_13_1 espelhado",138662,138934,200],["Female1 lado_b22passo",138934,139107,0],["Female1 lado_b22passo espelhado",139107,139280,0],["Female1 lado_b22",139280,139612,0],["Female1 lado_b22 espelhado",139612,139944,0],["Female1 lado_b23passo",139944,140075,0],["Female1 lado_b23passo espelhado",140075,140206,0],["Female1 lado_b23",140206,140586,0],["Female1 lado_b23 espelhado",140586,140966,0],["Female1 lado_c24passo",140966,141073,0],["Female1 lado_c24passo espelhado",141073,141180,0],["Female1 lado_c25passo",141180,141287,0],["Female1 lado_c25passo espelhado",141287,141394,0],["Female1 lado_c24lento",141394,141586,0],["Female1 lado_c24lento espelhado",141586,141778,0],["Female1 lado_c25lento",141778,141986,0],["Female1 lado_c25lento espelhado",141986,142194,0],["Female1 diag45_b01",142194,142568,0],["Female1 diag45_b01 espelhado",142568,142942,0],["Female1 diag45_b02",142942,143272,0],["Female1 diag45_b02 espelhado",143272,143602,0],["Female1 diag45_b03",143602,144060,0],["Female1 diag45_b03 espelhado",144060,144518,0],["Female1 diag135_b04",144518,144958,0],["Female1 diag135_b04 espelhado",144958,145398,0],["Female1 diag135_b05",145398,146090,0],["Female1 diag135_b05 espelhado",146090,146782,0],["Female1 diag135_b06",146782,147272,0],["Female1 diag135_b06 espelhado",147272,147762,0],["MB troca_c25lento_51_0.3",147762,147952,0],["MB troca_c25lento_51_0.3 espelhado",147952,148142,0],["MB troca_c25lento_57_0.3",148142,148330,0],["MB troca_c25lento_57_0.3 espelhado",148330,148518,0],["MB troca_c25lento_63_0.3",148518,148694,0],["MB troca_c25lento_63_0.3 espelhado",148694,148870,0],["MB troca_c25lento_69_0.3",148870,149034,0],["MB troca_c25lento_69_0.3 espelhado",149034,149198,0],["MB troca_c25lento_75_0.3",149198,149350,0],["MB troca_c25lento_75_0.3 espelhado",149350,149502,0],["MB troca_c25lento_81_0.3",149502,149642,0],["MB troca_c25lento_81_0.3 espelhado",149642,149782,0]],"count":149782,"loops":[["Male1_B6_WalkBackwards",-0.78,1.22,"inteira",0.017,0.033],["Male2_B5_WalkBackwards",-1.32,1.03,"inteira",0.027,0.031]]}
+{
+ "source": [
+  "CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu",
+  "Open Motion Project, ACCAD, The Ohio State University, CC BY 3.0",
+  "Generated with NVIDIA Kimodo and NVIDIA MotionBricks"
+ ],
+ "ranges": [
+  [
+   "CMU 77_02 idle_weight_0",
+   0,
+   455,
+   0
+  ],
+  [
+   "CMU 77_02 idle_weight_0 mirrored",
+   455,
+   910,
+   0
+  ],
+  [
+   "CMU 82_08 idle_weight_0",
+   910,
+   1425,
+   0
+  ],
+  [
+   "CMU 82_08 idle_weight_0 mirrored",
+   1425,
+   1940,
+   0
+  ],
+  [
+   "CMU 82_09 idle_weight_0",
+   1940,
+   2275,
+   0
+  ],
+  [
+   "CMU 82_09 idle_weight_0 mirrored",
+   2275,
+   2610,
+   0
+  ],
+  [
+   "CMU 113_21 idle_weight_0",
+   2610,
+   3197,
+   0
+  ],
+  [
+   "CMU 113_21 idle_weight_0 mirrored",
+   3197,
+   3784,
+   0
+  ],
+  [
+   "CMU 69_20",
+   3784,
+   4057,
+   0
+  ],
+  [
+   "CMU 69_20 mirrored",
+   4057,
+   4330,
+   0
+  ],
+  [
+   "CMU 69_21",
+   4330,
+   4633,
+   0
+  ],
+  [
+   "CMU 69_21 mirrored",
+   4633,
+   4936,
+   0
+  ],
+  [
+   "CMU 69_22",
+   4936,
+   5184,
+   0
+  ],
+  [
+   "CMU 69_22 mirrored",
+   5184,
+   5432,
+   0
+  ],
+  [
+   "CMU 69_23",
+   5432,
+   5711,
+   0
+  ],
+  [
+   "CMU 69_23 mirrored",
+   5711,
+   5990,
+   0
+  ],
+  [
+   "CMU 69_24",
+   5990,
+   6203,
+   0
+  ],
+  [
+   "CMU 69_24 mirrored",
+   6203,
+   6416,
+   0
+  ],
+  [
+   "CMU 69_25",
+   6416,
+   6647,
+   0
+  ],
+  [
+   "CMU 69_25 mirrored",
+   6647,
+   6878,
+   0
+  ],
+  [
+   "CMU 69_26",
+   6878,
+   7091,
+   0
+  ],
+  [
+   "CMU 69_26 mirrored",
+   7091,
+   7304,
+   0
+  ],
+  [
+   "CMU 69_27",
+   7304,
+   7515,
+   0
+  ],
+  [
+   "CMU 69_27 mirrored",
+   7515,
+   7726,
+   0
+  ],
+  [
+   "CMU 69_28",
+   7726,
+   7957,
+   0
+  ],
+  [
+   "CMU 69_28 mirrored",
+   7957,
+   8188,
+   0
+  ],
+  [
+   "CMU 69_29",
+   8188,
+   8383,
+   0
+  ],
+  [
+   "CMU 69_29 mirrored",
+   8383,
+   8578,
+   0
+  ],
+  [
+   "CMU 69_30",
+   8578,
+   8772,
+   0
+  ],
+  [
+   "CMU 69_30 mirrored",
+   8772,
+   8966,
+   0
+  ],
+  [
+   "CMU 69_31",
+   8966,
+   9151,
+   0
+  ],
+  [
+   "CMU 69_31 mirrored",
+   9151,
+   9336,
+   0
+  ],
+  [
+   "CMU 69_32",
+   9336,
+   9529,
+   0
+  ],
+  [
+   "CMU 69_32 mirrored",
+   9529,
+   9722,
+   0
+  ],
+  [
+   "CMU 69_33",
+   9722,
+   9922,
+   0
+  ],
+  [
+   "CMU 69_33 mirrored",
+   9922,
+   10122,
+   0
+  ],
+  [
+   "Male1_A1_Stand",
+   10122,
+   10494,
+   0
+  ],
+  [
+   "Male1_A1_Stand mirrored",
+   10494,
+   10866,
+   0
+  ],
+  [
+   "Male1 idle_look_0",
+   10866,
+   11201,
+   0
+  ],
+  [
+   "Male1 idle_look_0 mirrored",
+   11201,
+   11536,
+   0
+  ],
+  [
+   "Male1_B10_WalkTurnLeft45",
+   11536,
+   11980,
+   0
+  ],
+  [
+   "Male1_B10_WalkTurnLeft45 mirrored",
+   11980,
+   12424,
+   0
+  ],
+  [
+   "Male1_B11_WalkTurnLeft135",
+   12424,
+   12884,
+   0
+  ],
+  [
+   "Male1_B11_WalkTurnLeft135 mirrored",
+   12884,
+   13344,
+   0
+  ],
+  [
+   "Male1_B12_WalkTurnRight90",
+   13344,
+   13884,
+   0
+  ],
+  [
+   "Male1_B12_WalkTurnRight90 mirrored",
+   13884,
+   14424,
+   0
+  ],
+  [
+   "Male1_B13_WalkTurnRight45",
+   14424,
+   14892,
+   0
+  ],
+  [
+   "Male1_B13_WalkTurnRight45 mirrored",
+   14892,
+   15360,
+   0
+  ],
+  [
+   "Male1_B14_WalkTurnRight135",
+   15360,
+   15800,
+   0
+  ],
+  [
+   "Male1_B14_WalkTurnRight135 mirrored",
+   15800,
+   16240,
+   0
+  ],
+  [
+   "Male1_B15_WalkTurnAround",
+   16240,
+   16850,
+   0
+  ],
+  [
+   "Male1_B15_WalkTurnAround mirrored",
+   16850,
+   17460,
+   0
+  ],
+  [
+   "Male1_B16_WalkTrunChange",
+   17460,
+   18088,
+   0
+  ],
+  [
+   "Male1_B16_WalkTrunChange mirrored",
+   18088,
+   18716,
+   0
+  ],
+  [
+   "Male1_B1_StandToWalk",
+   18716,
+   19286,
+   0
+  ],
+  [
+   "Male1_B1_StandToWalk mirrored",
+   19286,
+   19856,
+   0
+  ],
+  [
+   "Male1_B2_WalkToStand",
+   19856,
+   20308,
+   0
+  ],
+  [
+   "Male1_B2_WalkToStand mirrored",
+   20308,
+   20760,
+   0
+  ],
+  [
+   "Male1_B4_StandToWalkBack",
+   20760,
+   21472,
+   0
+  ],
+  [
+   "Male1_B4_StandToWalkBack mirrored",
+   21472,
+   22184,
+   0
+  ],
+  [
+   "Male1_B5_WalkBackToStand",
+   22184,
+   22666,
+   0
+  ],
+  [
+   "Male1_B5_WalkBackToStand mirrored",
+   22666,
+   23148,
+   0
+  ],
+  [
+   "Male1_B6_WalkBackwards",
+   23148,
+   23293,
+   73
+  ],
+  [
+   "Male1_B6_WalkBackwards mirrored",
+   23293,
+   23438,
+   73
+  ],
+  [
+   "Male1_B7_WalkBackTurnForward",
+   23438,
+   23912,
+   0
+  ],
+  [
+   "Male1_B7_WalkBackTurnForward mirrored",
+   23912,
+   24386,
+   0
+  ],
+  [
+   "Male1_B8_WalkBackToForward",
+   24386,
+   25152,
+   0
+  ],
+  [
+   "Male1_B8_WalkBackToForward mirrored",
+   25152,
+   25918,
+   0
+  ],
+  [
+   "Male1_B9_WalkToTurnLeft90",
+   25918,
+   26432,
+   0
+  ],
+  [
+   "Male1_B9_WalkToTurnLeft90 mirrored",
+   26432,
+   26946,
+   0
+  ],
+  [
+   "Male1_C01_StandToRun",
+   26946,
+   27156,
+   0
+  ],
+  [
+   "Male1_C01_StandToRun mirrored",
+   27156,
+   27366,
+   0
+  ],
+  [
+   "Male1_C02_RunToStand",
+   27366,
+   27562,
+   0
+  ],
+  [
+   "Male1_C02_RunToStand mirrored",
+   27562,
+   27758,
+   0
+  ],
+  [
+   "Male1_C04_RunToWalk",
+   27758,
+   27998,
+   0
+  ],
+  [
+   "Male1_C04_RunToWalk mirrored",
+   27998,
+   28238,
+   0
+  ],
+  [
+   "Male1_C05_WalkToRun",
+   28238,
+   28398,
+   0
+  ],
+  [
+   "Male1_C05_WalkToRun mirrored",
+   28398,
+   28558,
+   0
+  ],
+  [
+   "Male1_C06_StandToRunBack",
+   28558,
+   28978,
+   0
+  ],
+  [
+   "Male1_C06_StandToRunBack mirrored",
+   28978,
+   29398,
+   0
+  ],
+  [
+   "Male1_C07_RunBack",
+   29398,
+   29548,
+   0
+  ],
+  [
+   "Male1_C07_RunBack mirrored",
+   29548,
+   29698,
+   0
+  ],
+  [
+   "Male1_C08_RunBackToStand",
+   29698,
+   30028,
+   0
+  ],
+  [
+   "Male1_C08_RunBackToStand mirrored",
+   30028,
+   30358,
+   0
+  ],
+  [
+   "Male1_C09_RunBackTurnRunForward",
+   30358,
+   30468,
+   0
+  ],
+  [
+   "Male1_C09_RunBackTurnRunForward mirrored",
+   30468,
+   30578,
+   0
+  ],
+  [
+   "Male1_C10_RunBackStopRunForward",
+   30578,
+   30866,
+   0
+  ],
+  [
+   "Male1_C10_RunBackStopRunForward mirrored",
+   30866,
+   31154,
+   0
+  ],
+  [
+   "Male2_A1_Stand",
+   31154,
+   31382,
+   0
+  ],
+  [
+   "Male2_A1_Stand mirrored",
+   31382,
+   31610,
+   0
+  ],
+  [
+   "Male2_B10_WalkTurnLeft45",
+   31610,
+   31906,
+   0
+  ],
+  [
+   "Male2_B10_WalkTurnLeft45 mirrored",
+   31906,
+   32202,
+   0
+  ],
+  [
+   "Male2_B11_WalkTurnLeft135",
+   32202,
+   32534,
+   0
+  ],
+  [
+   "Male2_B11_WalkTurnLeft135 mirrored",
+   32534,
+   32866,
+   0
+  ],
+  [
+   "Male2_B12_WalkTurnRight90",
+   32866,
+   33188,
+   0
+  ],
+  [
+   "Male2_B12_WalkTurnRight90 mirrored",
+   33188,
+   33510,
+   0
+  ],
+  [
+   "Male2_B13_WalkTurnRight135",
+   33510,
+   33890,
+   0
+  ],
+  [
+   "Male2_B13_WalkTurnRight135 mirrored",
+   33890,
+   34270,
+   0
+  ],
+  [
+   "Male2_B14_WalkTurnRight45",
+   34270,
+   34566,
+   0
+  ],
+  [
+   "Male2_B14_WalkTurnRight45 mirrored",
+   34566,
+   34862,
+   0
+  ],
+  [
+   "Male2_B15_WalkTurnAround",
+   34862,
+   35274,
+   0
+  ],
+  [
+   "Male2_B15_WalkTurnAround mirrored",
+   35274,
+   35686,
+   0
+  ],
+  [
+   "Male2_B16_WalkTurnChange",
+   35686,
+   36116,
+   0
+  ],
+  [
+   "Male2_B16_WalkTurnChange mirrored",
+   36116,
+   36546,
+   0
+  ],
+  [
+   "Male2_B1_StandToWalk",
+   36546,
+   36763,
+   0
+  ],
+  [
+   "Male2_B1_StandToWalk mirrored",
+   36763,
+   36980,
+   0
+  ],
+  [
+   "Male2_B2_WalkToStand",
+   36980,
+   37198,
+   0
+  ],
+  [
+   "Male2_B2_WalkToStand mirrored",
+   37198,
+   37416,
+   0
+  ],
+  [
+   "Male2_B4_StandToWalkBackwards",
+   37416,
+   37692,
+   0
+  ],
+  [
+   "Male2_B4_StandToWalkBackwards mirrored",
+   37692,
+   37968,
+   0
+  ],
+  [
+   "Male2_B5_WalkBackwards",
+   37968,
+   38102,
+   62
+  ],
+  [
+   "Male2_B5_WalkBackwards mirrored",
+   38102,
+   38236,
+   62
+  ],
+  [
+   "Male2_B6_WalkBackwardsToStand",
+   38236,
+   38610,
+   0
+  ],
+  [
+   "Male2_B6_WalkBackwardsToStand mirrored",
+   38610,
+   38984,
+   0
+  ],
+  [
+   "Male2_B7_WalkBackwardsTurnForward",
+   38984,
+   39348,
+   0
+  ],
+  [
+   "Male2_B7_WalkBackwardsTurnForward mirrored",
+   39348,
+   39712,
+   0
+  ],
+  [
+   "Male2_B8_WalkBackwardsStopForward",
+   39712,
+   40096,
+   0
+  ],
+  [
+   "Male2_B8_WalkBackwardsStopForward mirrored",
+   40096,
+   40480,
+   0
+  ],
+  [
+   "Male2_B9_WalkTurnLeft90",
+   40480,
+   40782,
+   0
+  ],
+  [
+   "Male2_B9_WalkTurnLeft90 mirrored",
+   40782,
+   41084,
+   0
+  ],
+  [
+   "Male2_C10_RunBackwardsStopRunForward",
+   41084,
+   41314,
+   0
+  ],
+  [
+   "Male2_C10_RunBackwardsStopRunForward mirrored",
+   41314,
+   41544,
+   0
+  ],
+  [
+   "Male2_C11_RunTurnLeft90",
+   41544,
+   41670,
+   0
+  ],
+  [
+   "Male2_C11_RunTurnLeft90 mirrored",
+   41670,
+   41796,
+   0
+  ],
+  [
+   "Male2_C12_RunTurnLeft45",
+   41796,
+   41900,
+   0
+  ],
+  [
+   "Male2_C12_RunTurnLeft45 mirrored",
+   41900,
+   42004,
+   0
+  ],
+  [
+   "Male2_C1_StandToRun",
+   42004,
+   42226,
+   0
+  ],
+  [
+   "Male2_C1_StandToRun mirrored",
+   42226,
+   42448,
+   0
+  ],
+  [
+   "Male2_C2_RunToStand",
+   42448,
+   42580,
+   0
+  ],
+  [
+   "Male2_C2_RunToStand mirrored",
+   42580,
+   42712,
+   0
+  ],
+  [
+   "Male2_C4_RunToWalk",
+   42712,
+   42910,
+   0
+  ],
+  [
+   "Male2_C4_RunToWalk mirrored",
+   42910,
+   43108,
+   0
+  ],
+  [
+   "Male2_C5_WalkToRun",
+   43108,
+   43282,
+   0
+  ],
+  [
+   "Male2_C5_WalkToRun mirrored",
+   43282,
+   43456,
+   0
+  ],
+  [
+   "Male2_C6_StandToRunBackwards",
+   43456,
+   43782,
+   0
+  ],
+  [
+   "Male2_C6_StandToRunBackwards mirrored",
+   43782,
+   44108,
+   0
+  ],
+  [
+   "Male2_C7_RunBackwards",
+   44108,
+   44262,
+   0
+  ],
+  [
+   "Male2_C7_RunBackwards mirrored",
+   44262,
+   44416,
+   0
+  ],
+  [
+   "Male2_C8_RunBackwardsToStand",
+   44416,
+   44608,
+   0
+  ],
+  [
+   "Male2_C8_RunBackwardsToStand mirrored",
+   44608,
+   44800,
+   0
+  ],
+  [
+   "Male2_C9_RunBackwardsTurnRunForward",
+   44800,
+   44974,
+   0
+  ],
+  [
+   "Male2_C9_RunBackwardsTurnRunForward mirrored",
+   44974,
+   45148,
+   0
+  ],
+  [
+   "Female1 idle_look_0",
+   45148,
+   45603,
+   0
+  ],
+  [
+   "Female1 idle_look_0 mirrored",
+   45603,
+   46058,
+   0
+  ],
+  [
+   "Kimodo long_mb_walk14_0",
+   46058,
+   46638,
+   508
+  ],
+  [
+   "Kimodo long_mb_walk14_0 mirrored",
+   46638,
+   47218,
+   508
+  ],
+  [
+   "Kimodo long_mb_walk14_1",
+   47218,
+   47778,
+   488
+  ],
+  [
+   "Kimodo long_mb_walk14_1 mirrored",
+   47778,
+   48338,
+   488
+  ],
+  [
+   "Kimodo idle",
+   48338,
+   48502,
+   0
+  ],
+  [
+   "Kimodo idle mirrored",
+   48502,
+   48666,
+   0
+  ],
+  [
+   "Kimodo idle_look_0",
+   48666,
+   49144,
+   0
+  ],
+  [
+   "Kimodo idle_look_0 mirrored",
+   49144,
+   49622,
+   0
+  ],
+  [
+   "Kimodo idle_look_3",
+   49622,
+   50100,
+   0
+  ],
+  [
+   "Kimodo idle_look_3 mirrored",
+   50100,
+   50578,
+   0
+  ],
+  [
+   "Kimodo idle_weight_2",
+   50578,
+   51056,
+   0
+  ],
+  [
+   "Kimodo idle_weight_2 mirrored",
+   51056,
+   51534,
+   0
+  ],
+  [
+   "Kimodo idle_weight_3",
+   51534,
+   52012,
+   0
+  ],
+  [
+   "Kimodo idle_weight_3 mirrored",
+   52012,
+   52490,
+   0
+  ],
+  [
+   "Kimodo stop_walk_short_1_0",
+   52490,
+   52636,
+   0
+  ],
+  [
+   "Kimodo stop_walk_short_1_0 mirrored",
+   52636,
+   52782,
+   0
+  ],
+  [
+   "Kimodo stop_walk_curve_0",
+   52782,
+   52940,
+   0
+  ],
+  [
+   "Kimodo stop_walk_curve_0 mirrored",
+   52940,
+   53098,
+   0
+  ],
+  [
+   "Kimodo stop_walk_long_0_0",
+   53098,
+   53258,
+   0
+  ],
+  [
+   "Kimodo stop_walk_long_0_0 mirrored",
+   53258,
+   53418,
+   0
+  ],
+  [
+   "Kimodo stop_jog_curve_0",
+   53418,
+   53576,
+   0
+  ],
+  [
+   "Kimodo stop_jog_curve_0 mirrored",
+   53576,
+   53734,
+   0
+  ],
+  [
+   "Kimodo stop_jog_long_0_0",
+   53734,
+   53900,
+   0
+  ],
+  [
+   "Kimodo stop_jog_long_0_0 mirrored",
+   53900,
+   54066,
+   0
+  ],
+  [
+   "Kimodo stop_jog_long_1_0",
+   54066,
+   54242,
+   0
+  ],
+  [
+   "Kimodo stop_jog_long_1_0 mirrored",
+   54242,
+   54418,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r1.6_0_s1",
+   54418,
+   54692,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r1.6_0_s1 mirrored",
+   54692,
+   54966,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r1.6_1_s1",
+   54966,
+   55238,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r1.6_1_s1 mirrored",
+   55238,
+   55510,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r2.5_0_s1",
+   55510,
+   55784,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r2.5_0_s1 mirrored",
+   55784,
+   56058,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r2.5_1_s1",
+   56058,
+   56330,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r2.5_1_s1 mirrored",
+   56330,
+   56602,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r3.2_0_s1",
+   56602,
+   56876,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r3.2_0_s1 mirrored",
+   56876,
+   57150,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r3.2_1_s1",
+   57150,
+   57422,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r3.2_1_s1 mirrored",
+   57422,
+   57694,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r4.5_0_s1",
+   57694,
+   57968,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r4.5_0_s1 mirrored",
+   57968,
+   58242,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r4.5_1_s1",
+   58242,
+   58514,
+   0
+  ],
+  [
+   "Kimodo mb_arc_2.9_r4.5_1_s1 mirrored",
+   58514,
+   58786,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r4_0_s1",
+   58786,
+   59068,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r4_0_s1 mirrored",
+   59068,
+   59350,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r4_1_s1",
+   59350,
+   59626,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r4_1_s1 mirrored",
+   59626,
+   59902,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r6_0_s1",
+   59902,
+   60184,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r6_0_s1 mirrored",
+   60184,
+   60466,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r6_1_s1",
+   60466,
+   60742,
+   0
+  ],
+  [
+   "Kimodo mb_arc_3.8_r6_1_s1 mirrored",
+   60742,
+   61018,
+   0
+  ],
+  [
+   "Kimodo mb_arc_4.6_r4.5_1_s6",
+   61018,
+   61286,
+   0
+  ],
+  [
+   "Kimodo mb_arc_4.6_r4.5_1_s6 mirrored",
+   61286,
+   61554,
+   0
+  ],
+  [
+   "Kimodo mb_arc_4.6_r4.5_2_s1",
+   61554,
+   61828,
+   0
+  ],
+  [
+   "Kimodo mb_arc_4.6_r4.5_2_s1 mirrored",
+   61828,
+   62102,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r1.6_0_s1",
+   62102,
+   62524,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r1.6_0_s1 mirrored",
+   62524,
+   62946,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r1.6_0_s2",
+   62946,
+   63372,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r1.6_0_s2 mirrored",
+   63372,
+   63798,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2.5_0_s1",
+   63798,
+   64440,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2.5_0_s1 mirrored",
+   64440,
+   65082,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2.5_1_s1",
+   65082,
+   65716,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2.5_1_s1 mirrored",
+   65716,
+   66350,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2_0_s1",
+   66350,
+   66852,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2_0_s1 mirrored",
+   66852,
+   67354,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2_0_s2",
+   67354,
+   67848,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r2_0_s2 mirrored",
+   67848,
+   68342,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r3.2_0_s1",
+   68342,
+   69136,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r3.2_0_s1 mirrored",
+   69136,
+   69930,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r3.2_1_s1",
+   69930,
+   70714,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r3.2_1_s1 mirrored",
+   70714,
+   71498,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r4.5_0_s1",
+   71498,
+   72252,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r4.5_0_s1 mirrored",
+   72252,
+   73006,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r4.5_1_s1",
+   73006,
+   73748,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r4.5_1_s1 mirrored",
+   73748,
+   74490,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r6_0_s1",
+   74490,
+   75488,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r6_0_s1 mirrored",
+   75488,
+   76486,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r6_1_s1",
+   76486,
+   77488,
+   0
+  ],
+  [
+   "Kimodo mb_eight_2.9_r6_1_s1 mirrored",
+   77488,
+   78490,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r3_2_s1",
+   78490,
+   79074,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r3_2_s1 mirrored",
+   79074,
+   79658,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r4_0_s1",
+   79658,
+   80422,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r4_0_s1 mirrored",
+   80422,
+   81186,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r4_1_s1",
+   81186,
+   81954,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r4_1_s1 mirrored",
+   81954,
+   82722,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r6_0_s1",
+   82722,
+   83486,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r6_0_s1 mirrored",
+   83486,
+   84250,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r6_1_s1",
+   84250,
+   85018,
+   0
+  ],
+  [
+   "Kimodo mb_eight_3.8_r6_1_s1 mirrored",
+   85018,
+   85786,
+   0
+  ],
+  [
+   "Kimodo mb_eight_4.6_r4.5_2_s5t0",
+   85786,
+   86136,
+   0
+  ],
+  [
+   "Kimodo mb_eight_4.6_r4.5_2_s5t0 mirrored",
+   86136,
+   86486,
+   0
+  ],
+  [
+   "Kimodo mb_eight_4.6_r6_1_s5t0",
+   86486,
+   86936,
+   0
+  ],
+  [
+   "Kimodo mb_eight_4.6_r6_1_s5t0 mirrored",
+   86936,
+   87386,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_2_s1",
+   87386,
+   87554,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_2_s1 mirrored",
+   87554,
+   87722,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_3_s1",
+   87722,
+   87882,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_3_s1 mirrored",
+   87882,
+   88042,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_4_s2",
+   88042,
+   88218,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_4_s2 mirrored",
+   88218,
+   88394,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_5_s2",
+   88394,
+   88570,
+   0
+  ],
+  [
+   "Kimodo mb_stop_1.4_5_s2 mirrored",
+   88570,
+   88746,
+   0
+  ],
+  [
+   "Kimodo mb_stop_2.9_3_s2",
+   88746,
+   88906,
+   0
+  ],
+  [
+   "Kimodo mb_stop_2.9_3_s2 mirrored",
+   88906,
+   89066,
+   0
+  ],
+  [
+   "Kimodo mb_stop_2.9_4_s2",
+   89066,
+   89226,
+   0
+  ],
+  [
+   "Kimodo mb_stop_2.9_4_s2 mirrored",
+   89226,
+   89386,
+   0
+  ],
+  [
+   "Kimodo mb_stop_4.6_1_s1",
+   89386,
+   89588,
+   0
+  ],
+  [
+   "Kimodo mb_stop_4.6_1_s1 mirrored",
+   89588,
+   89790,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_0_s1",
+   89790,
+   89934,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_0_s1 mirrored",
+   89934,
+   90078,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_0_s2",
+   90078,
+   90224,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_0_s2 mirrored",
+   90224,
+   90370,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_1_s2",
+   90370,
+   90538,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_1_s2 mirrored",
+   90538,
+   90706,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_2_s1",
+   90706,
+   90850,
+   0
+  ],
+  [
+   "Kimodo mb_start_1.4_2_s1 mirrored",
+   90850,
+   90994,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_1_s1",
+   90994,
+   91140,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_1_s1 mirrored",
+   91140,
+   91286,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_2_s1",
+   91286,
+   91430,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_2_s1 mirrored",
+   91430,
+   91574,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_3_s1",
+   91574,
+   91716,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_3_s1 mirrored",
+   91716,
+   91858,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_4_s1",
+   91858,
+   92000,
+   0
+  ],
+  [
+   "Kimodo mb_start_2.9_4_s1 mirrored",
+   92000,
+   92142,
+   0
+  ],
+  [
+   "Kimodo mb_start_4.6_0_s1",
+   92142,
+   92288,
+   0
+  ],
+  [
+   "Kimodo mb_start_4.6_0_s1 mirrored",
+   92288,
+   92434,
+   0
+  ],
+  [
+   "Kimodo mb_start_4.6_1_s2",
+   92434,
+   92576,
+   0
+  ],
+  [
+   "Kimodo mb_start_4.6_1_s2 mirrored",
+   92576,
+   92718,
+   0
+  ],
+  [
+   "Kimodo mb_reverse_4.6_90_t0.55_2_s1",
+   92718,
+   92876,
+   0
+  ],
+  [
+   "Kimodo mb_reverse_4.6_90_t0.55_2_s1 mirrored",
+   92876,
+   93034,
+   0
+  ],
+  [
+   "Kimodo long_mb_walk17_0",
+   93034,
+   93662,
+   556
+  ],
+  [
+   "Kimodo long_mb_walk17_0 mirrored",
+   93662,
+   94290,
+   556
+  ],
+  [
+   "Kimodo long_mb_walk17_1",
+   94290,
+   94920,
+   558
+  ],
+  [
+   "Kimodo long_mb_walk17_1 mirrored",
+   94920,
+   95550,
+   558
+  ],
+  [
+   "Kimodo long_mb_walk17_2",
+   95550,
+   96298,
+   676
+  ],
+  [
+   "Kimodo long_mb_walk17_2 mirrored",
+   96298,
+   97046,
+   676
+  ],
+  [
+   "Kimodo long_mb_run29_0",
+   97046,
+   97494,
+   376
+  ],
+  [
+   "Kimodo long_mb_run29_0 mirrored",
+   97494,
+   97942,
+   376
+  ],
+  [
+   "Kimodo long_mb_run29_1",
+   97942,
+   98608,
+   594
+  ],
+  [
+   "Kimodo long_mb_run29_1 mirrored",
+   98608,
+   99274,
+   594
+  ],
+  [
+   "Kimodo long_mb_run29_2",
+   99274,
+   99854,
+   508
+  ],
+  [
+   "Kimodo long_mb_run29_2 mirrored",
+   99854,
+   100434,
+   508
+  ],
+  [
+   "Kimodo long_mb_run33_0",
+   100434,
+   100882,
+   376
+  ],
+  [
+   "Kimodo long_mb_run33_0 mirrored",
+   100882,
+   101330,
+   376
+  ],
+  [
+   "Kimodo long_mb_run33_1",
+   101330,
+   101862,
+   460
+  ],
+  [
+   "Kimodo long_mb_run33_1 mirrored",
+   101862,
+   102394,
+   460
+  ],
+  [
+   "Kimodo long_mb_run46_0",
+   102394,
+   102884,
+   418
+  ],
+  [
+   "Kimodo long_mb_run46_0 mirrored",
+   102884,
+   103374,
+   418
+  ],
+  [
+   "Kimodo long_mb_run50_0",
+   103374,
+   103812,
+   366
+  ],
+  [
+   "Kimodo long_mb_run50_0 mirrored",
+   103812,
+   104250,
+   366
+  ],
+  [
+   "Kimodo long_mb_run50_1",
+   104250,
+   104802,
+   480
+  ],
+  [
+   "Kimodo long_mb_run50_1 mirrored",
+   104802,
+   105354,
+   480
+  ],
+  [
+   "Kimodo mb_aimturn_45_r_600_0",
+   105354,
+   105408,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_r_600_0 mirrored",
+   105408,
+   105462,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_r_800_0",
+   105462,
+   105528,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_r_800_0 mirrored",
+   105528,
+   105594,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_l_600_0",
+   105594,
+   105648,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_l_600_0 mirrored",
+   105648,
+   105702,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_l_800_0",
+   105702,
+   105768,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_l_800_0 mirrored",
+   105768,
+   105834,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_l_800_1",
+   105834,
+   105900,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_45_l_800_1 mirrored",
+   105900,
+   105966,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_1050_0",
+   105966,
+   106048,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_1050_0 mirrored",
+   106048,
+   106130,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_1050_1",
+   106130,
+   106212,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_1050_1 mirrored",
+   106212,
+   106294,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_800_0",
+   106294,
+   106360,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_800_0 mirrored",
+   106360,
+   106426,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_800_1",
+   106426,
+   106492,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_r_800_1 mirrored",
+   106492,
+   106558,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_1050_0",
+   106558,
+   106640,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_1050_0 mirrored",
+   106640,
+   106722,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_1050_1",
+   106722,
+   106804,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_1050_1 mirrored",
+   106804,
+   106886,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_800_0",
+   106886,
+   106952,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_800_0 mirrored",
+   106952,
+   107018,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_800_1",
+   107018,
+   107084,
+   0
+  ],
+  [
+   "Kimodo mb_aimturn_90_l_800_1 mirrored",
+   107084,
+   107150,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_0",
+   107150,
+   107236,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_0 mirrored",
+   107236,
+   107322,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_1",
+   107322,
+   107408,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_1 mirrored",
+   107408,
+   107494,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_2",
+   107494,
+   107580,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_2 mirrored",
+   107580,
+   107666,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_3",
+   107666,
+   107752,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_1150_3 mirrored",
+   107752,
+   107838,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_900_0",
+   107838,
+   107910,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_900_0 mirrored",
+   107910,
+   107982,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_900_1",
+   107982,
+   108054,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_r_900_1 mirrored",
+   108054,
+   108126,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_l_1150_0",
+   108126,
+   108212,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_l_1150_0 mirrored",
+   108212,
+   108298,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_l_900_0",
+   108298,
+   108370,
+   0
+  ],
+  [
+   "Kimodo mb_turn_135_l_900_0 mirrored",
+   108370,
+   108442,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1100_0",
+   108442,
+   108526,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1100_0 mirrored",
+   108526,
+   108610,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1100_1",
+   108610,
+   108694,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1100_1 mirrored",
+   108694,
+   108778,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_0",
+   108778,
+   108880,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_0 mirrored",
+   108880,
+   108982,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_1",
+   108982,
+   109084,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_1 mirrored",
+   109084,
+   109186,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_2",
+   109186,
+   109288,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_2 mirrored",
+   109288,
+   109390,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_3",
+   109390,
+   109492,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_r_1400_3 mirrored",
+   109492,
+   109594,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_l_1100_0",
+   109594,
+   109678,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_l_1100_0 mirrored",
+   109678,
+   109762,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_l_1400_0",
+   109762,
+   109864,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_l_1400_0 mirrored",
+   109864,
+   109966,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_l_1400_2",
+   109966,
+   110068,
+   0
+  ],
+  [
+   "Kimodo mb_turn_180_l_1400_2 mirrored",
+   110068,
+   110170,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_650_1",
+   110170,
+   110228,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_650_1 mirrored",
+   110228,
+   110286,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_650_2",
+   110286,
+   110344,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_650_2 mirrored",
+   110344,
+   110402,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_750_0",
+   110402,
+   110464,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_750_0 mirrored",
+   110464,
+   110526,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_750_2",
+   110526,
+   110588,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_750_2 mirrored",
+   110588,
+   110650,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_900_1",
+   110650,
+   110722,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_900_1 mirrored",
+   110722,
+   110794,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_900_2",
+   110794,
+   110866,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_900_2 mirrored",
+   110866,
+   110938,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_900_3",
+   110938,
+   111010,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_r_900_3 mirrored",
+   111010,
+   111082,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_550_0",
+   111082,
+   111132,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_550_0 mirrored",
+   111132,
+   111182,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_0",
+   111182,
+   111244,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_0 mirrored",
+   111244,
+   111306,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_1",
+   111306,
+   111368,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_1 mirrored",
+   111368,
+   111430,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_2",
+   111430,
+   111492,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_2 mirrored",
+   111492,
+   111554,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_3",
+   111554,
+   111616,
+   0
+  ],
+  [
+   "Kimodo mb_turn_45_l_750_3 mirrored",
+   111616,
+   111678,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_1000_0",
+   111678,
+   111756,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_1000_0 mirrored",
+   111756,
+   111834,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_1000_1",
+   111834,
+   111912,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_1000_1 mirrored",
+   111912,
+   111990,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_1000_3",
+   111990,
+   112068,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_1000_3 mirrored",
+   112068,
+   112146,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_750_0",
+   112146,
+   112208,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_750_0 mirrored",
+   112208,
+   112270,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_750_1",
+   112270,
+   112332,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_r_750_1 mirrored",
+   112332,
+   112394,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_0",
+   112394,
+   112472,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_0 mirrored",
+   112472,
+   112550,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_1",
+   112550,
+   112628,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_1 mirrored",
+   112628,
+   112706,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_2",
+   112706,
+   112784,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_2 mirrored",
+   112784,
+   112862,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_3",
+   112862,
+   112940,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_1000_3 mirrored",
+   112940,
+   113018,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_0",
+   113018,
+   113080,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_0 mirrored",
+   113080,
+   113142,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_1",
+   113142,
+   113204,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_1 mirrored",
+   113204,
+   113266,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_2",
+   113266,
+   113328,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_2 mirrored",
+   113328,
+   113390,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_3",
+   113390,
+   113452,
+   0
+  ],
+  [
+   "Kimodo mb_turn_90_l_750_3 mirrored",
+   113452,
+   113514,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_1.4_p2.2_1_s1t0",
+   113514,
+   113728,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_1.4_p2.2_1_s1t0 mirrored",
+   113728,
+   113942,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_1.4_p3.0_0_s1t0",
+   113942,
+   114274,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_1.4_p3.0_0_s1t0 mirrored",
+   114274,
+   114606,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_1.4_p3.0_0_s2",
+   114606,
+   114986,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_1.4_p3.0_0_s2 mirrored",
+   114986,
+   115366,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p1.5_0_s1",
+   115366,
+   115704,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p1.5_0_s1 mirrored",
+   115704,
+   116042,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p1.5_2_s1",
+   116042,
+   116374,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p1.5_2_s1 mirrored",
+   116374,
+   116706,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p2.2_2_s1",
+   116706,
+   117044,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p2.2_2_s1 mirrored",
+   117044,
+   117382,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p3.0_0_s1",
+   117382,
+   117770,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_2.9_p3.0_0_s1 mirrored",
+   117770,
+   118158,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_4.6_p1.5_0_s1",
+   118158,
+   118474,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_4.6_p1.5_0_s1 mirrored",
+   118474,
+   118790,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_4.6_p1.5_2_s1",
+   118790,
+   119100,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_4.6_p1.5_2_s1 mirrored",
+   119100,
+   119410,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_4.6_p2.2_1_s1",
+   119410,
+   119750,
+   0
+  ],
+  [
+   "Kimodo mb_zigzag_4.6_p2.2_1_s1 mirrored",
+   119750,
+   120090,
+   0
+  ],
+  [
+   "Kimodo long_mb_curve14w50_0",
+   120090,
+   120406,
+   244
+  ],
+  [
+   "Kimodo long_mb_curve14w50_0 mirrored",
+   120406,
+   120722,
+   244
+  ],
+  [
+   "Kimodo long_mb_curve14w80_0",
+   120722,
+   121106,
+   312
+  ],
+  [
+   "Kimodo long_mb_curve14w80_0 mirrored",
+   121106,
+   121490,
+   312
+  ],
+  [
+   "Kimodo long_mb_curve29w30_0",
+   121490,
+   121854,
+   292
+  ],
+  [
+   "Kimodo long_mb_curve29w30_0 mirrored",
+   121854,
+   122218,
+   292
+  ],
+  [
+   "Kimodo long_mb_curve29w30_1",
+   122218,
+   122456,
+   166
+  ],
+  [
+   "Kimodo long_mb_curve29w30_1 mirrored",
+   122456,
+   122694,
+   166
+  ],
+  [
+   "Kimodo long_mb_curve29w30_2",
+   122694,
+   122934,
+   168
+  ],
+  [
+   "Kimodo long_mb_curve29w30_2 mirrored",
+   122934,
+   123174,
+   168
+  ],
+  [
+   "Kimodo long_mb_curve29w30_3",
+   123174,
+   123502,
+   256
+  ],
+  [
+   "Kimodo long_mb_curve29w30_3 mirrored",
+   123502,
+   123830,
+   256
+  ],
+  [
+   "Kimodo long_mb_curve29w50_0",
+   123830,
+   124156,
+   254
+  ],
+  [
+   "Kimodo long_mb_curve29w50_0 mirrored",
+   124156,
+   124482,
+   254
+  ],
+  [
+   "Kimodo long_mb_curve46w20_0",
+   124482,
+   124746,
+   192
+  ],
+  [
+   "Kimodo long_mb_curve46w20_0 mirrored",
+   124746,
+   125010,
+   192
+  ],
+  [
+   "Kimodo long_mb_curve46w20_1",
+   125010,
+   125272,
+   190
+  ],
+  [
+   "Kimodo long_mb_curve46w20_1 mirrored",
+   125272,
+   125534,
+   190
+  ],
+  [
+   "Kimodo long_mb_curve46w35_0",
+   125534,
+   125832,
+   226
+  ],
+  [
+   "Kimodo long_mb_curve46w35_0 mirrored",
+   125832,
+   126130,
+   226
+  ],
+  [
+   "Kimodo long_mb_curve46w50_0",
+   126130,
+   126392,
+   190
+  ],
+  [
+   "Kimodo long_mb_curve46w50_0 mirrored",
+   126392,
+   126654,
+   190
+  ],
+  [
+   "Kimodo long_mb_curve46w50_1",
+   126654,
+   126878,
+   152
+  ],
+  [
+   "Kimodo long_mb_curve46w50_1 mirrored",
+   126878,
+   127102,
+   152
+  ],
+  [
+   "Kimodo long_mb_aim0_08_0",
+   127102,
+   127432,
+   258
+  ],
+  [
+   "Kimodo long_mb_aim0_08_0 mirrored",
+   127432,
+   127762,
+   258
+  ],
+  [
+   "Kimodo long_mb_aim0_08_1",
+   127762,
+   128092,
+   258
+  ],
+  [
+   "Kimodo long_mb_aim0_08_1 mirrored",
+   128092,
+   128422,
+   258
+  ],
+  [
+   "Kimodo long_mb_aim0_11_0",
+   128422,
+   128712,
+   218
+  ],
+  [
+   "Kimodo long_mb_aim0_11_0 mirrored",
+   128712,
+   129002,
+   218
+  ],
+  [
+   "Kimodo long_mb_aim0_11_1",
+   129002,
+   129292,
+   218
+  ],
+  [
+   "Kimodo long_mb_aim0_11_1 mirrored",
+   129292,
+   129582,
+   218
+  ],
+  [
+   "Kimodo long_mb_aim0_13_0",
+   129582,
+   129860,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim0_13_0 mirrored",
+   129860,
+   130138,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim0_13_1",
+   130138,
+   130416,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim0_13_1 mirrored",
+   130416,
+   130694,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim135_08_0",
+   130694,
+   131008,
+   242
+  ],
+  [
+   "Kimodo long_mb_aim135_08_0 mirrored",
+   131008,
+   131322,
+   242
+  ],
+  [
+   "Kimodo long_mb_aim135_08_1",
+   131322,
+   131636,
+   242
+  ],
+  [
+   "Kimodo long_mb_aim135_08_1 mirrored",
+   131636,
+   131950,
+   242
+  ],
+  [
+   "Kimodo long_mb_aim135_11_0",
+   131950,
+   132220,
+   198
+  ],
+  [
+   "Kimodo long_mb_aim135_11_0 mirrored",
+   132220,
+   132490,
+   198
+  ],
+  [
+   "Kimodo long_mb_aim135_11_1",
+   132490,
+   132760,
+   198
+  ],
+  [
+   "Kimodo long_mb_aim135_11_1 mirrored",
+   132760,
+   133030,
+   198
+  ],
+  [
+   "Kimodo long_mb_aim180_08_0",
+   133030,
+   133354,
+   252
+  ],
+  [
+   "Kimodo long_mb_aim180_08_0 mirrored",
+   133354,
+   133678,
+   252
+  ],
+  [
+   "Kimodo long_mb_aim180_08_1",
+   133678,
+   134002,
+   252
+  ],
+  [
+   "Kimodo long_mb_aim180_08_1 mirrored",
+   134002,
+   134326,
+   252
+  ],
+  [
+   "Kimodo long_mb_aim180_11_0",
+   134326,
+   134604,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim180_11_0 mirrored",
+   134604,
+   134882,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim180_11_1",
+   134882,
+   135160,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim180_11_1 mirrored",
+   135160,
+   135438,
+   206
+  ],
+  [
+   "Kimodo long_mb_aim45_08_0",
+   135438,
+   135758,
+   248
+  ],
+  [
+   "Kimodo long_mb_aim45_08_0 mirrored",
+   135758,
+   136078,
+   248
+  ],
+  [
+   "Kimodo long_mb_aim45_08_1",
+   136078,
+   136398,
+   248
+  ],
+  [
+   "Kimodo long_mb_aim45_08_1 mirrored",
+   136398,
+   136718,
+   248
+  ],
+  [
+   "Kimodo long_mb_aim45_11_0",
+   136718,
+   137000,
+   210
+  ],
+  [
+   "Kimodo long_mb_aim45_11_0 mirrored",
+   137000,
+   137282,
+   210
+  ],
+  [
+   "Kimodo long_mb_aim45_11_1",
+   137282,
+   137564,
+   210
+  ],
+  [
+   "Kimodo long_mb_aim45_11_1 mirrored",
+   137564,
+   137846,
+   210
+  ],
+  [
+   "Kimodo long_mb_aim45_13_0",
+   137846,
+   138118,
+   200
+  ],
+  [
+   "Kimodo long_mb_aim45_13_0 mirrored",
+   138118,
+   138390,
+   200
+  ],
+  [
+   "Kimodo long_mb_aim45_13_1",
+   138390,
+   138662,
+   200
+  ],
+  [
+   "Kimodo long_mb_aim45_13_1 mirrored",
+   138662,
+   138934,
+   200
+  ],
+  [
+   "Female1 strafe_b22step",
+   138934,
+   139107,
+   0
+  ],
+  [
+   "Female1 strafe_b22step mirrored",
+   139107,
+   139280,
+   0
+  ],
+  [
+   "Female1 strafe_b22",
+   139280,
+   139612,
+   0
+  ],
+  [
+   "Female1 strafe_b22 mirrored",
+   139612,
+   139944,
+   0
+  ],
+  [
+   "Female1 strafe_b23step",
+   139944,
+   140075,
+   0
+  ],
+  [
+   "Female1 strafe_b23step mirrored",
+   140075,
+   140206,
+   0
+  ],
+  [
+   "Female1 strafe_b23",
+   140206,
+   140586,
+   0
+  ],
+  [
+   "Female1 strafe_b23 mirrored",
+   140586,
+   140966,
+   0
+  ],
+  [
+   "Female1 strafe_c24step",
+   140966,
+   141073,
+   0
+  ],
+  [
+   "Female1 strafe_c24step mirrored",
+   141073,
+   141180,
+   0
+  ],
+  [
+   "Female1 strafe_c25step",
+   141180,
+   141287,
+   0
+  ],
+  [
+   "Female1 strafe_c25step mirrored",
+   141287,
+   141394,
+   0
+  ],
+  [
+   "Female1 strafe_c24slow",
+   141394,
+   141586,
+   0
+  ],
+  [
+   "Female1 strafe_c24slow mirrored",
+   141586,
+   141778,
+   0
+  ],
+  [
+   "Female1 strafe_c25slow",
+   141778,
+   141986,
+   0
+  ],
+  [
+   "Female1 strafe_c25slow mirrored",
+   141986,
+   142194,
+   0
+  ],
+  [
+   "Female1 diag45_b01",
+   142194,
+   142568,
+   0
+  ],
+  [
+   "Female1 diag45_b01 mirrored",
+   142568,
+   142942,
+   0
+  ],
+  [
+   "Female1 diag45_b02",
+   142942,
+   143272,
+   0
+  ],
+  [
+   "Female1 diag45_b02 mirrored",
+   143272,
+   143602,
+   0
+  ],
+  [
+   "Female1 diag45_b03",
+   143602,
+   144060,
+   0
+  ],
+  [
+   "Female1 diag45_b03 mirrored",
+   144060,
+   144518,
+   0
+  ],
+  [
+   "Female1 diag135_b04",
+   144518,
+   144958,
+   0
+  ],
+  [
+   "Female1 diag135_b04 mirrored",
+   144958,
+   145398,
+   0
+  ],
+  [
+   "Female1 diag135_b05",
+   145398,
+   146090,
+   0
+  ],
+  [
+   "Female1 diag135_b05 mirrored",
+   146090,
+   146782,
+   0
+  ],
+  [
+   "Female1 diag135_b06",
+   146782,
+   147272,
+   0
+  ],
+  [
+   "Female1 diag135_b06 mirrored",
+   147272,
+   147762,
+   0
+  ],
+  [
+   "MB switch_c25slow_51_0.3",
+   147762,
+   147952,
+   0
+  ],
+  [
+   "MB switch_c25slow_51_0.3 mirrored",
+   147952,
+   148142,
+   0
+  ],
+  [
+   "MB switch_c25slow_57_0.3",
+   148142,
+   148330,
+   0
+  ],
+  [
+   "MB switch_c25slow_57_0.3 mirrored",
+   148330,
+   148518,
+   0
+  ],
+  [
+   "MB switch_c25slow_63_0.3",
+   148518,
+   148694,
+   0
+  ],
+  [
+   "MB switch_c25slow_63_0.3 mirrored",
+   148694,
+   148870,
+   0
+  ],
+  [
+   "MB switch_c25slow_69_0.3",
+   148870,
+   149034,
+   0
+  ],
+  [
+   "MB switch_c25slow_69_0.3 mirrored",
+   149034,
+   149198,
+   0
+  ],
+  [
+   "MB switch_c25slow_75_0.3",
+   149198,
+   149350,
+   0
+  ],
+  [
+   "MB switch_c25slow_75_0.3 mirrored",
+   149350,
+   149502,
+   0
+  ],
+  [
+   "MB switch_c25slow_81_0.3",
+   149502,
+   149642,
+   0
+  ],
+  [
+   "MB switch_c25slow_81_0.3 mirrored",
+   149642,
+   149782,
+   0
+  ]
+ ],
+ "count": 149782,
+ "loops": [
+  [
+   "Male1_B6_WalkBackwards",
+   -0.78,
+   1.22,
+   "whole",
+   0.017,
+   0.033
+  ],
+  [
+   "Male2_B5_WalkBackwards",
+   -1.32,
+   1.03,
+   "whole",
+   0.027,
+   0.031
+  ]
+ ]
+}

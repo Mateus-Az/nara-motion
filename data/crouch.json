@@ -1,1 +1,273 @@
-{"source":["CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, funded by NSF EIA-0196217","Open Motion Project, ACCAD, The Ohio State University, CC BY 3.0","Motions generated with NVIDIA Kimodo, OzzyGT/diffusers-examples, Apache 2.0"],"ranges":[["CMU 139_01 agacha_olha_0_0",0,169,0],["CMU 139_01 agacha_olha_0_0 espelhado",169,338,0],["CMU 139_01 agacha_olha_0_1",338,419,0],["CMU 139_01 agacha_olha_0_1 espelhado",419,500,0],["CMU 139_01 agacha_olha_0_2",500,655,0],["CMU 139_01 agacha_olha_0_2 espelhado",655,810,0],["CMU 139_27 agacha_olha_1_0",810,903,0],["CMU 139_27 agacha_olha_1_0 espelhado",903,996,0],["CMU 139_27 agacha_olha_1_1",996,1100,0],["CMU 139_27 agacha_olha_1_1 espelhado",1100,1204,0],["CMU 139_29 agacha_anda_0_0",1204,1738,0],["CMU 139_29 agacha_anda_0_0 espelhado",1738,2272,0],["CMU 139_29 agacha_anda_0_1",2272,2722,0],["CMU 139_29 agacha_anda_0_1 espelhado",2722,3172,0],["CMU 139_31 agacha_anda_1_0",3172,3828,0],["CMU 139_31 agacha_anda_1_0 espelhado",3828,4484,0],["CMU 139_31 agacha_anda_1_1",4484,4815,0],["CMU 139_31 agacha_anda_1_1 espelhado",4815,5146,0],["CMU 139_32 agacha_anda_2",5146,6038,0],["CMU 139_32 agacha_anda_2 espelhado",6038,6930,0],["CMU 139_33 agacha_anda_3_0",6930,7149,0],["CMU 139_33 agacha_anda_3_0 espelhado",7149,7368,0],["CMU 139_33 agacha_anda_3_1",7368,7639,0],["CMU 139_33 agacha_anda_3_1 espelhado",7639,7910,0],["CMU 139_33 agacha_anda_3_2",7910,8313,0],["CMU 139_33 agacha_anda_3_2 espelhado",8313,8716,0],["CMU 139_33 agacha_anda_3_3",8716,9234,0],["CMU 139_33 agacha_anda_3_3 espelhado",9234,9752,0],["CMU 139_34 agacha_pausa_0",9752,10224,0],["CMU 139_34 agacha_pausa_0 espelhado",10224,10696,0],["CMU 139_14 agacha_lado_0",10696,11162,0],["CMU 139_14 agacha_lado_0 espelhado",11162,11628,0],["CMU 139_15 agacha_lado_1",11628,12136,0],["CMU 139_15 agacha_lado_1 espelhado",12136,12644,0],["CMU 136_09 agacha_frente_0",12644,13134,0],["CMU 136_09 agacha_frente_0 espelhado",13134,13624,0],["CMU 136_10 agacha_frente_1",13624,14222,0],["CMU 136_10 agacha_frente_1 espelhado",14222,14820,0],["CMU 136_10 agacha_frente_larga_1",14820,15382,0],["CMU 136_10 agacha_frente_larga_1 espelhado",15382,15944,0],["CMU 136_11 agacha_re_0",15944,16596,0],["CMU 136_11 agacha_re_0 espelhado",16596,17248,0],["CMU 136_12 agacha_re_1",17248,17834,0],["CMU 136_12 agacha_re_1 espelhado",17834,18420,0]],"count":18420,"loops":[]}
+{
+ "source": [
+  "CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu"
+ ],
+ "ranges": [
+  [
+   "CMU 139_01 crouch_look_0_0",
+   0,
+   169,
+   0
+  ],
+  [
+   "CMU 139_01 crouch_look_0_0 mirrored",
+   169,
+   338,
+   0
+  ],
+  [
+   "CMU 139_01 crouch_look_0_1",
+   338,
+   419,
+   0
+  ],
+  [
+   "CMU 139_01 crouch_look_0_1 mirrored",
+   419,
+   500,
+   0
+  ],
+  [
+   "CMU 139_01 crouch_look_0_2",
+   500,
+   655,
+   0
+  ],
+  [
+   "CMU 139_01 crouch_look_0_2 mirrored",
+   655,
+   810,
+   0
+  ],
+  [
+   "CMU 139_27 crouch_look_1_0",
+   810,
+   903,
+   0
+  ],
+  [
+   "CMU 139_27 crouch_look_1_0 mirrored",
+   903,
+   996,
+   0
+  ],
+  [
+   "CMU 139_27 crouch_look_1_1",
+   996,
+   1100,
+   0
+  ],
+  [
+   "CMU 139_27 crouch_look_1_1 mirrored",
+   1100,
+   1204,
+   0
+  ],
+  [
+   "CMU 139_29 crouch_walk_0_0",
+   1204,
+   1738,
+   0
+  ],
+  [
+   "CMU 139_29 crouch_walk_0_0 mirrored",
+   1738,
+   2272,
+   0
+  ],
+  [
+   "CMU 139_29 crouch_walk_0_1",
+   2272,
+   2722,
+   0
+  ],
+  [
+   "CMU 139_29 crouch_walk_0_1 mirrored",
+   2722,
+   3172,
+   0
+  ],
+  [
+   "CMU 139_31 crouch_walk_1_0",
+   3172,
+   3828,
+   0
+  ],
+  [
+   "CMU 139_31 crouch_walk_1_0 mirrored",
+   3828,
+   4484,
+   0
+  ],
+  [
+   "CMU 139_31 crouch_walk_1_1",
+   4484,
+   4815,
+   0
+  ],
+  [
+   "CMU 139_31 crouch_walk_1_1 mirrored",
+   4815,
+   5146,
+   0
+  ],
+  [
+   "CMU 139_32 crouch_walk_2",
+   5146,
+   6038,
+   0
+  ],
+  [
+   "CMU 139_32 crouch_walk_2 mirrored",
+   6038,
+   6930,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_0",
+   6930,
+   7149,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_0 mirrored",
+   7149,
+   7368,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_1",
+   7368,
+   7639,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_1 mirrored",
+   7639,
+   7910,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_2",
+   7910,
+   8313,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_2 mirrored",
+   8313,
+   8716,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_3",
+   8716,
+   9234,
+   0
+  ],
+  [
+   "CMU 139_33 crouch_walk_3_3 mirrored",
+   9234,
+   9752,
+   0
+  ],
+  [
+   "CMU 139_34 crouch_pause_0",
+   9752,
+   10224,
+   0
+  ],
+  [
+   "CMU 139_34 crouch_pause_0 mirrored",
+   10224,
+   10696,
+   0
+  ],
+  [
+   "CMU 139_14 crouch_strafe_0",
+   10696,
+   11162,
+   0
+  ],
+  [
+   "CMU 139_14 crouch_strafe_0 mirrored",
+   11162,
+   11628,
+   0
+  ],
+  [
+   "CMU 139_15 crouch_strafe_1",
+   11628,
+   12136,
+   0
+  ],
+  [
+   "CMU 139_15 crouch_strafe_1 mirrored",
+   12136,
+   12644,
+   0
+  ],
+  [
+   "CMU 136_09 crouch_forward_0",
+   12644,
+   13134,
+   0
+  ],
+  [
+   "CMU 136_09 crouch_forward_0 mirrored",
+   13134,
+   13624,
+   0
+  ],
+  [
+   "CMU 136_10 crouch_forward_1",
+   13624,
+   14222,
+   0
+  ],
+  [
+   "CMU 136_10 crouch_forward_1 mirrored",
+   14222,
+   14820,
+   0
+  ],
+  [
+   "CMU 136_10 crouch_forward_wide_1",
+   14820,
+   15382,
+   0
+  ],
+  [
+   "CMU 136_10 crouch_forward_wide_1 mirrored",
+   15382,
+   15944,
+   0
+  ],
+  [
+   "CMU 136_11 crouch_back_0",
+   15944,
+   16596,
+   0
+  ],
+  [
+   "CMU 136_11 crouch_back_0 mirrored",
+   16596,
+   17248,
+   0
+  ],
+  [
+   "CMU 136_12 crouch_back_1",
+   17248,
+   17834,
+   0
+  ],
+  [
+   "CMU 136_12 crouch_back_1 mirrored",
+   17834,
+   18420,
+   0
+  ]
+ ],
+ "count": 18420,
+ "loops": []
+}

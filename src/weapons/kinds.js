@@ -60,7 +60,7 @@ const atEase={L:[.12,.05,deg(8)],R:[-.12,-.05,deg(-14)]}
 //   Against a wall it stands almost upright beside the head, with the elbows down.
 export const kinds={
   rifle:{
-    takes:{draw:'fuzil_sacar',stow:'fuzil_guardar',aim:'fuzil_mirar',reload:'fuzil_recarregar'},
+    takes:{draw:'rifle_draw',stow:'rifle_holster',aim:'rifle_aim',reload:'rifle_reload'},
     rear:rear(32),grab:rear(0,-75),front:under(45,8),shift:v(.004,.001,.10),blade:deg(-8),
     // Aiming: trunk lean and turn, head tilt and nod, pocket of the stock from the
     // shoulder, how far the weapon may shift to meet the eye.
@@ -100,7 +100,7 @@ export const kinds={
     ],
   },
   pistol:{
-    takes:{draw:'pistola_sacar',stow:'pistola_guardar',aim:'pistola_mirar',reload:'pistola_recarregar'},
+    takes:{draw:'pistol_draw',stow:'pistol_holster',aim:'pistol_aim',reload:'pistol_reload'},
     rear:rear(11),grab:rear(18),front:wrap(18),shift:v(),blade:0,
     aimed:{
       lean:deg(23.8),turn:deg(-9.2),tilt:deg(-4),nod:deg(9.9),at:v(-.019,.071,.647),meet:.2,mag:v(0,-.06,-.016),

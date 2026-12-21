@@ -11,7 +11,7 @@ export function prepare(data,ranges){
   // brought into the centre sample's hemisphere before averaging.
   const source=data.slice()
   for(const [name,a,b] of ranges){
-    const sigma=/deslize|transpor/.test(name)?3.6:/rapido/.test(name)?2.5:/esquiva_lado/.test(name)?3:1.8
+    const sigma=/slide|vault/.test(name)?3.6:/fast/.test(name)?2.5:/evade_strafe/.test(name)?3:1.8
     const radius=Math.ceil(3*sigma)
     for(let i=a;i<b;i++){
       const r=i*width
@@ -55,7 +55,7 @@ function shape(data,row,name,i){
     joint('UpperArm'+s,limb(dir,new Vector3(0,0,1),new Quaternion()),t)
     joint('Forearm'+s,rot(bend),t)
   }
-  if(name.includes('esquiva_lado')){
+  if(name.includes('evade_strafe')){
     data[r+body+3]*=.78
     const sign=name.includes('c24')?k:-k
     const foot=sign>0?'R':'L'
@@ -69,20 +69,20 @@ function shape(data,row,name,i){
     arm(sign>0?'L':'R',.39,-.89,.19,57,t*.88)
     arm(sign>0?'R':'L',.44,-.85,-.19,68,t*.82)
   }
-  if(name.includes('esquiva_tras')){
+  if(name.includes('evade_back')){
     const t=pulse(i,12,26,32,54)
     joint('Chest',rot(-8),t*.8)
     joint('Spine',rot(-5),t*.65)
   }
-  if(name.includes('salto_corre')){
+  if(name.includes('jump_run')){
     // Preload the stride and let the pelvis sink on the first landing step.
-    if(name.includes('salto_corre_c19')){
+    if(name.includes('jump_run_c19')){
       data[r+body+1]+=.046*pulse(i,32,44,46,59)-.032*pulse(i,15,25,27,36)-.041*pulse(i,55,62,64,75)
     }
     const t=pulse(i,5,20,54,74)
     for(const s of ['L','R'])arm(s,.35,-.83,0,85,t*.56)
   }
-  if(name.includes('deslize')){
+  if(name.includes('slide')){
     const t=pulse(i,31,51,99,119),load=ease(i,48,102)
     data[r+body+1]+=.025*pulse(i,84,99,109,116)-.045*t
     joint('Hips',rot(-39,0,-4*k),t)
@@ -97,7 +97,7 @@ function shape(data,row,name,i){
     arm(other,.3,-.86,.32,51,pulse(i,102,115,121,137)*.77)
     arm(other,.38,-.28-.82*load,.77,26+88*load,pulse(i,27,50,101,129))
   }
-  if(name.includes('transpor')){
+  if(name.includes('vault')){
     const t=pulse(i,25,43,60,82)
     data[r+body+1]+=.137*pulse(i,24,38,40,51)-.078*pulse(i,41,51,55,69)
     joint('Hips',rot(-20,0,-22*k),t)
