@@ -24,17 +24,18 @@ export function createHead(rig,state,sim){
     out[0]=Math.asin(clamp(-f.y,-1,1));out[2]=wrap(Math.atan2(f.x,f.z)-state.yaw)
     out[1]=Math.asin(clamp(u.x*c-u.z*s,-1,1));return out
   }
-  let tangent,course,bank,gaze,nodding,curve,hold
-  const goal=new Quaternion()
+  let tangent,course,bank,gaze,nodding,curve,hold,hand
+  const goal=new Quaternion(),level=new Quaternion()
   function reset(){
     fresh=true;free=lean=lead=tilt=nod=nodRate=sway=swayRate=push=pushRate=slide=0;acc.set(0,0,0);old.set(0,0,0)
-    tangent=course=state.yaw;bank=gaze=nodding=curve=hold=0
+    tangent=course=state.yaw;bank=gaze=nodding=curve=hold=hand=0
   }
   // Read the velocity actually played, including the cuts between curved takes.
   // Two low passes on the circle give a tangent and its signed rate. Keep the
   // same reference through the inflection, where angular speed crosses zero.
-  function bend(dt,freeRun,turning){
-    const speed=state.speed,travel=speed>.5?Math.atan2(state.vx,state.vz):state.yaw
+  // `lean`: the lean of the body; while a curve owns it the head is levelled in the world after it.
+  function bend(dt,freeRun,turning,lean){
+    const speed=state.speed,travel=lean?.share?lean.heading:speed>.5?Math.atan2(state.vx,state.vz):state.yaw
     if(!curve)tangent=course=travel
     const k=lag(dt,.045),before=course
     tangent+=k*wrap(travel-tangent)
@@ -42,16 +43,22 @@ export function createHead(rig,state,sim){
     const rate=(course-before)/dt
     hold=freeRun&&Math.abs(turning)>.35?.3:Math.max(0,hold-dt)
     curve=clamp(curve+(freeRun&&hold>0?dt/.19:-dt/.24),0,1)
-    if(!curve){bank=gaze=0;nodding=e.x;return}
+    const share=lean?.share??0
+    hand+=(curve*curve*(3-2*curve)-hand)*lag(dt,.2)
+    if(!curve&&(!share||hand<1e-3)){bank=gaze=0;nodding=e.x;if(!share)return}
     // Look ahead by a fraction of a stride, with a small inward roll.
     gaze+=(soft(.2*rate,22*R)-gaze)*lag(dt,.06)
-    bank+=(.17*Math.atan(speed*rate/9.81)-bank)*lag(dt,.09)
-    nodding+=(e.x-nodding)*lag(dt,.06)
-    Chest.getWorldQuaternion(chest)
-    goal.setFromEuler(e.set(nodding,course+gaze,-bank,'YXZ')).premultiply(chest.invert())
+    if(curve||hand>=1e-3){
+      bank+=(.17*Math.atan(speed*rate/9.81)-bank)*lag(dt,.09)
+      nodding+=(e.x-nodding)*lag(dt,.06)
+      goal.setFromEuler(e.set(nodding,course+gaze,-bank*(1-share)+inward(lean),'YXZ'))
+      // Out of the curve the head hands back to the carriage of step(), without a jump.
+      if(share)goal.slerp(level,1-hand)
+    }else goal.copy(level)
+    Chest.getWorldQuaternion(chest);goal.premultiply(chest.invert())
     // The ankles and waist have banked since step(). Share the final,
     // limited correction over the neck and head in the new chest frame.
-    const mix=curve*curve*(3-2*curve)
+    const mix=Math.max(curve*curve*(3-2*curve),share)
     rel.copy(Neck.quaternion).multiply(Head.quaternion).slerp(goal,mix)
     limitHead(rel)
     half.identity().slerp(rel,.45).multiply(fold)
@@ -60,7 +67,9 @@ export function createHead(rig,state,sim){
     Neck.updateMatrixWorld(true)
   }
   // `busy`: a weapon is in use, so the eyes do not wander.
-  function step(dt,busy=false){
+  // A little of the lean of the body, never the whole of it: the eyes stay near level.
+  const inward=lean=>.1*lean.tip*lean.share
+  function step(dt,busy=false,tipping){
     Chest.getWorldQuaternion(chest);Head.getWorldQuaternion(rel);Chest.getWorldPosition(at);read(rel,now)
     const trunk=read(chest,[0,0,0])[0],speed=state.speed
     if(fresh){for(let k=0;k<3;k++)mean[k]=now[k];was.copy(at);high=at.y;lean=trunk;fresh=false}
@@ -83,8 +92,9 @@ export function createHead(rig,state,sim){
     const down=take(0,soft(own(0)*(1.15-.6*run),9*R)+soft(nod,4*R)+Math.atan((at.y-high)/1.6)
       +(1.5+3.5*clamp(speed/1.4,0,1))*R+.3*Math.max(0,lean))
     const turn=take(2,soft(own(2)*(1.1-.5*run),7*R)+lead)
-    const roll=take(1,soft(own(1),5*R)+soft(sway,2.5*R)-.35*tilt)
-    e.set(down,state.yaw+turn,-roll,'YXZ');rel.setFromEuler(e)
+    const share=tipping?.share??0
+    const roll=take(1,soft(own(1),5*R)+soft(sway,2.5*R)-.35*tilt*(1-share))
+    e.set(down,state.yaw+turn,share?inward(tipping)-roll:-roll,'YXZ');rel.setFromEuler(e);level.copy(rel)
     limitHead(rel.premultiply(chest.invert()))
     // The neck carries its part, and slides the head forward with effort while
     // the chin stays where it is.
