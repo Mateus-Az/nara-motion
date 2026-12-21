@@ -9,7 +9,8 @@ import {named,events,mirrored} from './takes.js'
 // First and last frame played, for the kinds where the marks below are not close enough:
 // the window includes the step in which she recovers.
 const windows={[events.vault]:[23,99],[events.slide]:[14,128],[events.sideDodge]:[13,62]}
-const longJump=[15,75]
+const LAST_STEP=6 // frames: a running jump is entered no later than this before its push
+const KEEP=.92 // of her speed that a running jump keeps
 
 // Marks of an event take, frames from its first row:
 //   start          first movement
@@ -66,11 +67,20 @@ export function createActions(library,matcher){
   const {step}=matcher
   matcher.step=(dt,x,z,face)=>{side=[x,z];step(dt,x,z,face)}
 
-  // How far the start of a take is from her now: feet, their speed and the pace.
-  function cost(t){
-    const at=Math.floor(matcher.cursor),i=t.a+t.marks.start;let c=0
+  // How far a row of a take is from her now: feet, their speed and the pace.
+  function apart(i){
+    const at=Math.floor(matcher.cursor);let c=0
     for(let k=0;k<15;k++)c+=((feature[at*count+k]-feature[i*count+k])*gain[k])**2
     return c+4*(matcher.state.speed-Math.hypot(data[i*width+body+3],data[i*width+body+4]))**2
+  }
+  // Where a take is entered and how well it fits there. A running jump can start anywhere in the
+  // stride before its push, so she takes off from the foot she would have used.
+  function entry({kind,a,marks}){
+    let start=marks.start,cost=apart(a+start)
+    if(kind===events.runningJump)for(let i=0;i<=marks.push-LAST_STEP;i++){
+      const c=apart(a+i);if(c<cost){cost=c;start=i}
+    }
+    return {cost,start}
   }
   // Which way a take travels: sideways speed summed from the push to the exit, against its facing.
   function goesLeft({a,marks}){
@@ -79,15 +89,17 @@ export function createActions(library,matcher){
   }
   // The nearest take of a kind, on one side if asked, and first of all one whose name has `preferred`.
   function pick(kind,left,preferred){
-    const choices=takes.filter(t=>t.kind===kind&&(left===undefined||goesLeft(t)===left)).sort((p,q)=>cost(p)-cost(q))
+    const choices=takes.filter(t=>t.kind===kind&&(left===undefined||goesLeft(t)===left)).sort((p,q)=>entry(p).cost-entry(q).cost)
     return choices.find(t=>preferred&&t.name.includes(preferred))??choices[0]
   }
   function play(take,blend=.14,wall){
     if(!take||matcher.acting)return false
-    const {name,kind,a,marks}=take
-    const [start,end]=name.includes('jump_run_c19')?longJump:windows[kind]??[marks.start,marks.exit]
+    const {name,kind,a,marks}=take,running=kind===events.runningJump
+    // The landing of a running jump is the next step of the run.
+    const [start,end]=running?[entry(take).start,marks.contact]:windows[kind]??[marks.start,marks.exit]
     matcher.jump(a+start,blend)
     matcher.acting={name,kind,mirror:mirrored(name),base:a,start,end:a+end,marks}
+    if(running)Object.assign(matcher.acting,{keep:KEEP*matcher.state.speed,lands:data[(a+end)*width+body+6]?0:1})
     if(kind===events.vault)matcher.acting.vault=planVault(matcher.state,wall??barrier,start)
     return true
   }
@@ -95,7 +107,7 @@ export function createActions(library,matcher){
   function fire(what,option){
     if(matcher.acting)return false
     const {speed,yaw}=matcher.state
-    if(what==='jump')return speed<=2.5?play(pick(events.jump)):play(pick(events.runningJump,undefined,'c19'))
+    if(what==='jump')return speed<=2.5?play(pick(events.jump)):play(pick(events.runningJump))
     if(what==='evade'){
       const left=side[0]*Math.cos(yaw)-side[1]*Math.sin(yaw)
       if(option==='back'||!option&&Math.abs(left)<.3)return play(pick(events.backDodge))

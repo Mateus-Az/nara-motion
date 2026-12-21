@@ -8,17 +8,18 @@ import {createSlowDown} from './slow-down.js'
 
 const HOLD=.5 // s: how long a take is kept on an unchanged command
 const LOW_FADE=.21 // s: half-life of a cut when crouched
+const LANDING=.15 // s: the same out of a jump, so the knees give under the fall
 
 export function createChoice({library,play,state,sim,command,locks,crouch,turnPlan}){
   const {data,feature,end,period,down}=library
   const query=new Float32Array(featureCount)
   // follow: the whole take that plays goes where the command goes, so she goes where it goes.
   // usual: its velocity (side, ahead) and turn over a stride. course: how far off its path the
-  // command points. contact: which feet it has down, as bits.
-  const choice={follow:false,usual:[0,0,0],course:0,contact:0,relaxing:0}
+  // command points. contact: which feet it has down, as bits. landed: a jump came down into the run.
+  const choice={follow:false,usual:[0,0,0],course:0,contact:0,relaxing:0,landed:false}
   const slowDown=createSlowDown({library,play,state,command,crouch,turnPlan})
   let since=0,context=0,switched=false,sighting=false,astray=false,spent=false,misfit=0,standing=0
-  let raised=0,strides=0,hopAfter=4,luck=7,lastLanding=-1,waited='',tempo=1
+  let raised=0,strides=0,hopAfter=4,luck=7,lastLanding=-1,waited='',tempo=1,landing
   const chance=()=>luck=luck*16807%2147483647
 
   // What kind of take the moment calls for. With a weapon up she walks on takes of
@@ -39,7 +40,7 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     for(const [n,l] of locks.entries())if(l.on){query[n*3]+=l.shift.x*c-l.shift.z*s;query[n*3+2]+=l.shift.x*s+l.shift.z*c}
     command.predict(query);library.normalise(query)
   }
-  const cut=(from,to)=>{if(to>=0&&Math.abs(to-from)>2)play.jump(to,command.low||crouch.down?LOW_FADE:undefined)}
+  const cut=(from,to,fade=command.low||crouch.down?LOW_FADE:undefined)=>{if(to>=0&&Math.abs(to-from)>2)play.jump(to,fade)}
   function seek(){
     const i=Math.floor(play.cursor),{x,z,facing,going,turning,fresh,reversal}=command,goal=Math.hypot(x,z)
     const calm=goal<.3?0:clamp(1-Math.hypot(x-sim.vx,z-sim.vz)/.5,0,1)*clamp(1-Math.abs(wrap(facing-sim.yaw))/.25,0,1)
@@ -56,9 +57,9 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     cut(i,best)
   }
   // Into the straight run nearest that speed, as this foot lands.
-  function join(foot,speed){
+  function join(foot,speed,fade){
     const i=Math.floor(play.cursor)
-    ask(i);since=0;cut(i,library.landing(query,foot,speed))
+    ask(i);since=0;cut(i,library.landing(query,foot,speed),fade)
   }
   // Long stretches play on for three to five strides, then go over to another one as the left
   // foot lands, so no stride comes round twice alike.
@@ -99,7 +100,9 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     if(slowing)return
 
     if(acting)return
-    const {arc}=turnPlan
+    const {arc}=turnPlan,foot=landing;landing=undefined
+    choice.landed=foot!==undefined&&going&&!reversal&&!low&&!arc
+    if(choice.landed)return join(foot,goal,LANDING)
     if(arc){
       if(arc.join(at,landed))join(contact&1?0:1,arc.target)
       return
@@ -168,21 +171,22 @@ export function createChoice({library,play,state,sim,command,locks,crouch,turnPl
     const {going,goal,turning,low}=command,[side,ahead]=choice.usual,{arc}=turnPlan
     const own=Math.hypot(data[i*width+body+3],data[i*width+body+4]),now=Math.hypot(sim.vx,sim.vz)
     const wanted=arc?arc.playback(i,own)
-      :slowDown.active?1
+      :slowDown.active||choice.landed?1
       :sight&&state.speed<.4&&!going?1+clamp(Math.abs(sight)-.4,0,.6)
       :goal>.3&&library.whole[i]&&library.sideways[i]?clamp(goal/Math.hypot(side,ahead),.8,1.35)
       :goal>.1&&choice.follow?clamp(goal/Math.hypot(side,ahead),.95,1.05)
       :goal>.1&&own>.6&&now>.6?clamp(now/own,.88,low?1.45:1.22):1
     // A cut into a curved take can change the rate twice in three frames.
     // Ease the clock of the whole body so the base of the neck stays continuous.
-    tempo=acting?1:free&&going&&Math.abs(turning)>.35?tempo+(wanted-tempo)*lag(dt,.035):wanted
+    // A jump out of a run keeps the speed she had: its steps, slower in the take, are played quicker.
+    tempo=acting?clamp((acting.keep??0)/own,1,1.4):free&&going&&Math.abs(turning)>.35?tempo+(wanted-tempo)*lag(dt,.035):wanted
     return tempo
   }
   function reset(){
     slowDown.reset();choice.relaxing=0
-    since=1;context=strides=standing=raised=0;hopAfter=4;luck=7;lastLanding=-1;waited='';tempo=1
+    since=1;context=strides=standing=raised=0;hopAfter=4;luck=7;lastLanding=-1;waited='';tempo=1;landing=undefined
   }
-  // An event ended: look for a take at once.
-  const release=()=>{since=1}
+  // An event ended: look for a take at once. `foot`: it ends in a run, as this foot lands.
+  const release=foot=>{since=1;landing=foot}
   return Object.assign(choice,{look,step,rate,reset,release})
 }

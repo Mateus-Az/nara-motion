@@ -46,13 +46,15 @@ test('Space knows both faces of the block, the distance and the edge',()=>{
   assert.ok(!ahead({x:0,z:front-.4,yaw:Math.PI/2},barrier))
 })
 
-function replay(id,each){
+// `each` sees the frames of an event, `after` those that follow it.
+function replay(id,each,after){
   const route=routes.find(c=>c.id===id)
   assert.ok(route,id)
   const played=new Set()
   play(route,()=>{
     const a=m.acting
     if(a){played.add(a);each?.(a,Math.floor(m.cursor-a.base))}
+    else if(played.size)after?.()
     assert.ok(Number.isFinite(m.state.x+m.state.z+pos('Hips').y),id)
   })
   assert.equal(m.acting,null,id)
@@ -67,10 +69,36 @@ test('both jumps gather, fly and absorb the landing',()=>{
       if(i<=marks.push)before.push(y)
       else if(i<marks.contact)air.push(y)
       else if(i<=marks.contact+15)land.push(y)
-    }),[kind])
+    },()=>{if(land.length<16)land.push(pos('Hips').y)}),[kind])
     assert.ok(before.at(-1)-Math.min(...before)>.04,id)
     assert.ok(air.length>8&&Math.max(...air)-Math.min(...before)>.18,id)
     assert.ok(land[0]-Math.min(...land)>.055,id)
+  }
+})
+
+test('a running jump keeps her speed and lands in the next stride, whatever the foot',()=>{
+  for(const speed of [2.9,3.6,4.6])for(const phase of [0,9,18,27]){
+    m.reset()
+    const run=()=>m.step(1/60,0,speed)
+    for(let i=0;i<110+phase;i++)run()
+    const before=m.state.speed,why=speed+' m/s, frame '+phase
+    m.actions.fire('jump')
+    const {acting}=m,{push,contact}=acting.marks
+    const reach=s=>pos('Hand'+s).z-pos('UpperArm'+s).z
+    let least=Infinity,apart,took
+    for(;;){
+      run()
+      least=Math.min(least,m.state.speed)
+      if(!m.acting)break
+      const frame=m.cursor-acting.base
+      if(frame<=push)took=m.state.contact.left?'left':'right'
+      if(frame<(push+contact)/2)apart=reach('L')-reach('R')
+    }
+    // The arm goes with the opposite leg.
+    assert.ok((took==='left'?1:-1)*apart>.15,why+': arms '+apart)
+    for(let i=0;i<8;i++){run();assert.ok(!m.state.contact[took],why+': lands on both feet')}
+    for(let i=0;i<40;i++){run();least=Math.min(least,m.state.speed)}
+    assert.ok(least>.8*before,`${why}: ${least.toFixed(2)} of ${before.toFixed(2)} m/s`)
   }
 })
 

@@ -2,11 +2,15 @@ import {MathUtils,Quaternion,Vector3,Euler} from 'three'
 import {limb} from './ranges.js'
 import {bones,body,width} from './format.js'
 import {mirrored} from './takes.js'
+import {marksOf} from './actions.js'
 
 // The event takes, reworked once at load: poses the performers did not give enough of
 // are blended in, then every take is smoothed. Contacts and lengths stay intact.
 export function prepare(data,ranges){
-  for(const [name,a,b] of ranges)for(let i=a;i<b;i++)shape(data,i,name,i-a)
+  for(const [name,a,b] of ranges){
+    const marks=marksOf(data,a,b)
+    for(let i=a;i<b;i++)shape(data,i,name,i-a,marks)
+  }
   // Symmetric filter, in the take's own clock. Antipodal quaternion samples are
   // brought into the centre sample's hemisphere before averaging.
   const source=data.slice()
@@ -42,7 +46,7 @@ const down=rot(0,0,180)
 const pulse=(i,a,b,c,d)=>ease(i,a,b)*(1-ease(i,c,d))
 // Angles in degrees, time in frames of the original 60 Hz takes. The
 // mirrored side uses the same poses with the lateral angles reversed.
-function shape(data,row,name,i){
+function shape(data,row,name,i,{push,contact}){
   const r=row*width,k=mirrored(name)?-1:1,lead=k===1?'L':'R',other=k===1?'R':'L'
   const joint=(n,q,t)=>new Quaternion().fromArray(data,r+index[n]).slerp(q,t).toArray(data,r+index[n])
   const leg=(s,angle,bend,ankle,side,t)=>{
@@ -75,12 +79,20 @@ function shape(data,row,name,i){
     joint('Spine',rot(-5),t*.65)
   }
   if(name.includes('jump_run')){
-    // Preload the stride and let the pelvis sink on the first landing step.
+    // Preload the stride.
     if(name.includes('jump_run_c19')){
-      data[r+body+1]+=.046*pulse(i,32,44,46,59)-.032*pulse(i,15,25,27,36)-.041*pulse(i,55,62,64,75)
+      data[r+body+1]+=.046*pulse(i,32,44,46,59)-.032*pulse(i,15,25,27,36)
     }
-    const t=pulse(i,5,20,54,74)
-    for(const s of ['L','R'])arm(s,.35,-.83,0,85,t*.56)
+    // The arms cross over as in any stride, against the legs, and stay there until she lands.
+    const t=pulse(i,push-8,push+8,contact+9,contact+30)
+    arm(lead,.3,-.68,.58,84,t*.85)
+    arm(other,.36,-.72,-.52,82,t*.85)
+    // These performers land on both feet. The leg that pushed off trails instead, so one foot
+    // lands and the other already swings through into the next stride.
+    if(name.includes('127_2')){
+      const trail=pulse(i,push+1,push+16,contact+9,contact+30)
+      leg(lead,4+8*ease(i,contact-9,contact),72+30*ease(i,contact-14,contact),-14,2*k,trail)
+    }
   }
   if(name.includes('slide')){
     const t=pulse(i,31,51,99,119),load=ease(i,48,102)

@@ -46,7 +46,7 @@ export function createMatcher(library,model,rig){
     const {low}=matcher
     let {acting}=matcher,armed=carrying()
     // An event plays to its exit mark; there the search takes over at once.
-    if(acting&&play.cursor>=acting.end){matcher.acting=acting=null;play.held=9;command.fresh=0;choice.release()}
+    if(acting&&play.cursor>=acting.end){choice.release(acting.lands);matcher.acting=acting=null;play.held=9;command.fresh=0}
     // In front of a wall leave a step to gather for a vault.
     const wall=acting?.vault?null:beside(matcher.wall,state)
     if(wall&&wall.side*z>0&&Math.abs(wall.z-state.z)<wall.half+1.05)z=0
@@ -65,6 +65,7 @@ export function createMatcher(library,model,rig){
     let i=Math.floor(play.cursor)
     const rate=choice.rate(dt,i,{acting,free,sight:root.sight})
     if(crouch.down&&!low&&play.held===0&&going&&crouch.blend<.5)play.keepVelocity(i,rate,state)
+    if(choice.landed)play.keepVelocity(i,rate,state)
     // Shorter, quicker steps in a sighted walk; the speed of the root stays the same.
     const stride=matcher.arms?.stepScale?.()??1
     // Out of a reversal the fall is never slowed down.
